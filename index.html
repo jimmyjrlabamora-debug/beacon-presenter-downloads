@@ -53,7 +53,11 @@
   .box h3 { margin:0 0 10px; color:#fff; }
   .box ul { margin:0; padding-left:20px; } .box li { margin:6px 0; }
   .note { margin-top:14px; background:rgba(212,167,44,.1); border:1px solid rgba(212,167,44,.35); border-radius:8px; padding:10px 14px; font-size:15px; }
-  #news[hidden] { display:none; }
+  #news[hidden], #macdl[hidden], #mac[hidden] { display:none; }
+  .btn.alt { background:#2a3448; color:#fff; border:1px solid #3d4b66; }
+  .btn.alt:hover, .btn.alt:focus-visible { background:#34405a; }
+  .dlrow { display:flex; flex-wrap:wrap; gap:12px; justify-content:center; }
+  #macdl { margin-top:18px; }
   kbd { border:1px solid #3a4760; border-bottom-width:3px; border-radius:5px; background:#1c2433; padding:0 6px; font:14px Consolas, Menlo, monospace; }
 
   footer { border-top:1px solid var(--line); padding:30px 0 44px; color:var(--muted); font-size:14px; }
@@ -82,6 +86,13 @@
     <p class="lead">Church presentation software for Windows. Songs, Bible verses, announcements, pictures, videos and PowerPoint on every screen, with a stage display, timers, NDI® and a lower third for your livestream.</p>
     <a class="btn dl" id="dl" href="https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/latest/download/BeaconPresenter-Setup.zip">⬇ Download for Windows</a>
     <p class="meta" id="ver">Windows 10 and 11 (64-bit)</p>
+    <div id="macdl" hidden>
+      <div class="dlrow">
+        <a class="btn alt" id="dlArm" href="#mac">⬇ Download for Mac (Apple Silicon)</a>
+        <a class="btn alt" id="dlIntel" href="#mac">⬇ Download for Mac (Intel)</a>
+      </div>
+      <p class="meta" id="macver">macOS 12 or newer · <a href="#mac">Which Mac do I have?</a></p>
+    </div>
     <p class="trial">Free to try on each computer. After the trial, a licence code keeps it working.</p>
     <div class="shot"><img src="img/hero.webp" alt="Beacon Presenter's main window with a song on the screen" width="2049" height="1152"></div>
   </div>
@@ -117,13 +128,23 @@
       </ol>
       <div class="note"><b>Updates:</b> Help ▸ Check for Updates ▸ <b>Update now</b> installs a new version for you. Songs, playlists, media and settings stay.</div>
       <p style="font-size:15px;color:var(--muted)">By installing or using Beacon Presenter you agree to its <a href="EULA.txt">licence agreement</a>.</p>
+      <div id="mac" hidden>
+        <h2 style="margin-top:34px">On a Mac</h2>
+        <ol class="steps">
+          <li><b>Which download?</b> Click the Apple menu ▸ <b>About This Mac</b>. <b>Chip: Apple M1, M2, M3, M4…</b> → <a id="dlArm2" href="#mac">Apple Silicon</a>. <b>Processor: … Intel</b> → <a id="dlIntel2" href="#mac">Intel</a>.</li>
+          <li>Open the downloaded <b>.dmg</b>, click <b>Agree</b>, then drag <b>Beacon Presenter</b> into the <b>Applications</b> folder.</li>
+          <li>Open Beacon Presenter from Applications. The first time, macOS says it cannot check it: click <b>Done</b>, open <b>System Settings ▸ Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>, then <b>Open</b>. (On macOS 12 to 14: Control-click the program, choose <b>Open</b>, then <b>Open</b>.) Only once.</li>
+        </ol>
+        <div class="note"><b>Updates on a Mac:</b> Help ▸ Check for Updates tells you when a new version is here. Download it and drag it into Applications again (click <b>Replace</b>). Songs, playlists, media and settings stay.</div>
+      </div>
     </div>
     <div class="box">
       <h3>What you need</h3>
       <ul>
-        <li>Windows 10 or 11, 64-bit.</li>
+        <li>Windows 10 or 11, 64-bit<span class="macneed" hidden>, or a Mac with macOS 12 (Monterey) or newer</span>.</li>
         <li>A second screen or projector for the people (a third for the stage, if you have one).</li>
         <li>For PowerPoint: Microsoft PowerPoint on the same computer.</li>
+        <li class="macneed" hidden>Videos on a Mac: MP4, MOV and M4V. Other kinds (WMV, AVI…) need to be changed into MP4 first.</li>
         <li>For NDI®: the free NDI Tools on the computers that receive it (<a href="https://ndi.video/tools/">ndi.video/tools</a>).</li>
         <li>The internet only to start the free trial and to renew a licence now and then. Services work without it.</li>
       </ul>
@@ -152,7 +173,7 @@
   <div class="wrap">
     <p><b>Beacon Presenter</b> is made by Beacon Christian Assembly. <a href="EULA.txt">Licence agreement</a>.</p>
     <p>NDI® is a registered trademark of Vizrt NDI AB. Beacon Presenter works with NDI®; it is not a product of Vizrt NDI AB. More about NDI: <a href="https://ndi.video/">ndi.video</a>.</p>
-    <p>Beacon Presenter includes FFmpeg, free software under the GNU General Public License v3. The source code of the copy inside: <a id="ffsrc" href="https://ffmpeg.org/download.html">ffmpeg.org</a> (the Windows build is from <a href="https://www.gyan.dev/ffmpeg/builds/">gyan.dev</a>). The licences of every part are in the program: Help ▸ About ▸ Licences.</p>
+    <p>Beacon Presenter includes FFmpeg, free software under the GNU General Public License v3. The source code of the copy inside: <a id="ffsrc" href="https://ffmpeg.org/download.html">ffmpeg.org</a> (the Windows build is from <a href="https://www.gyan.dev/ffmpeg/builds/">gyan.dev</a>; the Mac copies do not include FFmpeg). The licences of every part are in the program: Help ▸ About ▸ Licences.</p>
     <p>The Bibles included are free to give out. The song words in the pictures are hymns in the public domain.</p>
   </div>
 </footer>
@@ -163,6 +184,19 @@
   fetch("latest.json?t=" + Date.now(), { cache: "no-store" })
     .then((r) => (r.ok ? r.json() : Promise.reject()))
     .then((j) => {
+      // the Mac copies (built by hand, so they may be a version behind Windows): shown only when they are there
+      const find = (k) => (j.apps || []).find((a) => a.key === k && a.url);
+      const arm = find("presenter-mac-arm64"), intel = find("presenter-mac-x64");
+      if (arm || intel) {
+        [["dlArm", arm], ["dlArm2", arm], ["dlIntel", intel], ["dlIntel2", intel]].forEach(([id, m]) => { const a = document.getElementById(id); if (m) a.href = m.url; else a.removeAttribute("href"); });
+        const m = arm || intel;
+        document.getElementById("macver").innerHTML = ["Version " + m.version, "macOS 12 or newer", '<a href="#mac">Which Mac do I have?</a>'].join(" · ");
+        document.getElementById("macdl").hidden = false;
+        document.getElementById("mac").hidden = false;
+        document.querySelectorAll(".macneed").forEach((e) => { e.hidden = false; });
+        document.querySelector(".lead").textContent = document.querySelector(".lead").textContent.replace("for Windows.", "for Windows and Mac.");
+        document.title = "Beacon Presenter – church presentation software for Windows and Mac";
+      }
       const it = (j.apps || []).find((a) => a.key === "presenter");
       if (!it || !it.url) return;
       document.querySelectorAll("a.dl").forEach((a) => { a.href = it.url; });

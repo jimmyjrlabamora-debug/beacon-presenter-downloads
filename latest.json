@@ -1,17 +1,17 @@
 {
-  "updated": "2026-12-03T16:43:05Z",
+  "updated": "2026-12-03T23:20:42Z",
   "apps": [
     {
       "key": "presenter",
       "name": "Beacon Presenter",
-      "version": "0.2.35",
-      "tag": "v0.2.35",
+      "version": "0.2.36",
+      "tag": "v0.2.36",
       "file": "BeaconPresenter-Setup.zip",
-      "size": 125203971,
-      "sha256": "77a60e1ec4eafb094e0e531f8c7bc78e738b89010446f6ee38a7c0f1640d54ad",
+      "size": 125205346,
+      "sha256": "061fd95bd844f84f90a3bc1928611155e697a849f62262b560ddcd8273fdcb3d",
       "date": "2026-12-03",
-      "url": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/download/v0.2.35/BeaconPresenter-Setup.zip",
-      "whats_new": "Beacon Presenter 0.2.35\n- Phones: QR codes for the worship team, the speaker's tablet, the live screen and the remote, and a Wi-Fi code to join first",
+      "url": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/download/v0.2.36/BeaconPresenter-Setup.zip",
+      "whats_new": "Beacon Presenter 0.2.36\n- Mac: the public edition for Apple Silicon and Intel on the download page, built only when asked\n- CLAUDE.md: the public test copy on the church Mac\n- CLAUDE.md: how to make the Intel Mac (x64) church copy on the M1",
       "ffmpeg_source": "https://github.com/FFmpeg/FFmpeg/commit/e38092ef93"
     }
   ]
