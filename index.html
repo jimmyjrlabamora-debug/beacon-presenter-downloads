@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beacon Presenter – church presentation software for Windows</title>
+<meta name="description" content="Beacon Presenter shows songs, Bible verses, announcements, pictures, videos and PowerPoint on your church's screens, with a stage display, timers, NDI and a livestream lower third. Free to try on Windows.">
+<meta property="og:title" content="Beacon Presenter">
+<meta property="og:description" content="Church presentation software for Windows: songs, Bible, media, PowerPoint, stage display, NDI. Free to try.">
+<meta property="og:image" content="img/hero.webp">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+  :root { --bg:#0e131c; --panel:#151c28; --line:#263247; --text:#e7ecf4; --muted:#9ba8bb; --gold:#d4a72c; --lgold:#f2c14e; --link:#8fb8ff; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--text); font:17px/1.6 "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; }
+  a { color:var(--link); }
+  img { max-width:100%; height:auto; display:block; }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 20px; }
+
+  nav { position:sticky; top:0; z-index:5; background:rgba(14,19,28,.92); backdrop-filter:blur(6px); border-bottom:1px solid var(--line); }
+  nav .wrap { display:flex; align-items:center; gap:18px; height:58px; }
+  .brand { display:flex; align-items:center; gap:10px; color:#fff; text-decoration:none; font-weight:700; letter-spacing:.14em; font-size:15px; }
+  .brand svg { width:26px; height:26px; }
+  nav .links { margin-left:auto; display:flex; gap:20px; font-size:15px; }
+  nav .links a { color:var(--muted); text-decoration:none; }
+  nav .links a:hover { color:#fff; }
+  .btn { display:inline-block; background:var(--lgold); color:#111; text-decoration:none; font-weight:700; border-radius:10px; padding:14px 26px; font-size:18px; border:0; }
+  .btn:hover, .btn:focus-visible { background:#ffd56b; }
+  .btn.small { padding:8px 16px; font-size:15px; }
+
+  .hero { padding:56px 0 30px; text-align:center; background:radial-gradient(1200px 500px at 50% -10%, rgba(212,167,44,.16), transparent 70%); }
+  .hero h1 { font-size:clamp(34px, 5vw, 54px); line-height:1.1; margin:0 0 14px; color:#fff; }
+  .hero p.lead { font-size:clamp(17px, 2vw, 21px); color:#cfd7e4; max-width:780px; margin:0 auto 26px; }
+  .meta { color:var(--muted); font-size:15px; margin:12px 0 4px; }
+  .trial { color:#d9c58e; font-size:15px; margin:0; }
+  .shot { margin:36px auto 0; max-width:1060px; border:1px solid var(--line); border-radius:12px; overflow:hidden; box-shadow:0 20px 60px rgba(0,0,0,.5); }
+
+  section { padding:54px 0; border-top:1px solid var(--line); }
+  h2 { font-size:30px; margin:0 0 10px; color:#fff; }
+  .sub { color:var(--muted); margin:0 0 30px; max-width:760px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:22px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; overflow:hidden; display:flex; flex-direction:column; }
+  .card .pic { background:#0a0e15; border-bottom:1px solid var(--line); aspect-ratio:16/10; overflow:hidden; }
+  .card .pic img { width:100%; height:100%; object-fit:cover; object-position:top left; }
+  .card .txt { padding:16px 18px 18px; }
+  .card h3 { margin:0 0 6px; font-size:19px; color:var(--lgold); }
+  .card p { margin:0; color:#cbd3df; font-size:15.5px; }
+
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:30px; }
+  ol.steps { padding-left:22px; margin:0; } ol.steps li { margin:8px 0; }
+  .box { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:22px 24px; }
+  .box h3 { margin:0 0 10px; color:#fff; }
+  .box ul { margin:0; padding-left:20px; } .box li { margin:6px 0; }
+  .note { margin-top:14px; background:rgba(212,167,44,.1); border:1px solid rgba(212,167,44,.35); border-radius:8px; padding:10px 14px; font-size:15px; }
+  #news[hidden] { display:none; }
+  kbd { border:1px solid #3a4760; border-bottom-width:3px; border-radius:5px; background:#1c2433; padding:0 6px; font:14px Consolas, Menlo, monospace; }
+
+  footer { border-top:1px solid var(--line); padding:30px 0 44px; color:var(--muted); font-size:14px; }
+  footer p { margin:6px 0; max-width:900px; }
+
+  @media (max-width:760px) {
+    nav .links { display:none; }
+    .two { grid-template-columns:1fr; }
+    .hero { padding-top:36px; }
+    .grid { grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4 L38.5 25.5 L60 32 L38.5 38.5 L32 60 L25.5 38.5 L4 32 L25.5 25.5 Z" fill="#d4a72c"/></svg>BEACON PRESENTER</a>
+    <div class="links"><a href="#features">Features</a><a href="#install">Install</a><a href="#trial">Free trial</a><a href="guide/guide.html">User Guide</a></div>
+    <a class="btn small dl" href="https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/latest/download/BeaconPresenter-Setup.zip">Download</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <h1>Beacon Presenter</h1>
+    <p class="lead">Church presentation software for Windows. Songs, Bible verses, announcements, pictures, videos and PowerPoint on every screen, with a stage display, timers, NDI® and a lower third for your livestream.</p>
+    <a class="btn dl" id="dl" href="https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/latest/download/BeaconPresenter-Setup.zip">⬇ Download for Windows</a>
+    <p class="meta" id="ver">Windows 10 and 11 (64-bit)</p>
+    <p class="trial">Free to try on each computer. After the trial, a licence code keeps it working.</p>
+    <div class="shot"><img src="img/hero.webp" alt="Beacon Presenter's main window with a song on the screen" width="2049" height="1152"></div>
+  </div>
+</header>
+
+<section id="features">
+  <div class="wrap">
+    <h2>Everything for the service, in one window</h2>
+    <p class="sub">Prepare the service as a playlist, then click each slide when it is time to show it. Beacon Presenter sends the right picture to every screen: the people, the stage and the livestream.</p>
+    <div class="grid">
+      <div class="card"><div class="pic"><img src="guide/img/slides.webp" alt="The slides of a song" loading="lazy"></div><div class="txt"><h3>Songs and chords</h3><p>A song library with verses, choruses and arrangements. Chords for the band are kept with the words and shown on their phones and tablets.</p></div></div>
+      <div class="card"><div class="pic"><img src="guide/img/bible.webp" alt="The Bible panel" loading="lazy"></div><div class="txt"><h3>Bible verses</h3><p>Type a reference and show the verses, with two versions side by side. Free Bibles come with it (KJV, ASV, Ang Dating Biblia 1905, Greek), and you can add a Bible you have the right to use.</p></div></div>
+      <div class="card"><div class="pic"><img src="guide/img/playlist.webp" alt="A service playlist" loading="lazy"></div><div class="txt"><h3>The service in order</h3><p>Songs, Bible readings, announcements, pictures and videos in one playlist with headers. Next and Prev, or the arrow keys, run the whole service.</p></div></div>
+      <div class="card"><div class="pic"><img src="guide/img/screens.webp" alt="Screen configuration" loading="lazy"></div><div class="txt"><h3>Every screen its own look</h3><p>Audience screens, a stage screen and network screens, each with its own text size, Bible style, colours and corner pin. Works with projectors and TVs.</p></div></div>
+      <div class="card"><div class="pic"><img src="guide/img/stage.webp" alt="The stage layout editor" loading="lazy"></div><div class="txt"><h3>Stage display, timers, messages</h3><p>The singers see the current and next slide, a clock and a timer. Send a short message to the stage only ("5 minutes left").</p></div></div>
+      <div class="card"><div class="pic"><img src="guide/img/pictures.webp" alt="Pictures and their menu" loading="lazy"></div><div class="txt"><h3>Pictures, videos and cameras</h3><p>Backgrounds for one slide, a song or everything. Videos and live cameras behind the words, with smooth transitions.</p></div></div>
+      <div class="card"><div class="pic"><img src="guide/img/ndi.webp" alt="The NDI output window" loading="lazy"></div><div class="txt"><h3>Livestream: NDI® and lower third</h3><p>Send the screens over the network to OBS, vMix or Wirecast, with a transparent version for keying, and a lower third for the livestream, without cables.</p></div></div>
+      <div class="card"><div class="pic"><img src="guide/img/settings.webp" alt="Phones and tablets settings" loading="lazy"></div><div class="txt"><h3>Phones and tablets</h3><p>A remote control on a phone, the words with chords for the musicians, and a speaker view with notes, all on the church Wi-Fi.</p></div></div>
+      <div class="card"><div class="pic"><img src="guide/img/theme.webp" alt="The theme editor" loading="lazy"></div><div class="txt"><h3>Themes, PowerPoint and more</h3><p>Themes and transitions, props and masks, and your PowerPoint shown with its animations (Microsoft PowerPoint needed). It looks for updates by itself.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap two">
+    <div>
+      <h2>Install it</h2>
+      <ol class="steps">
+        <li>Click <b>Download for Windows</b> and open the downloaded <b>BeaconPresenter-Setup.zip</b>.</li>
+        <li>Double-click <b>BeaconPresenter-Public-Setup-….exe</b> inside it.</li>
+        <li>If Windows says <i>"Windows protected your PC"</i>, click <b>More info</b>, then <b>Run anyway</b>.</li>
+        <li>Follow the steps. Beacon Presenter is added to the Start menu and the desktop.</li>
+      </ol>
+      <div class="note"><b>Updates:</b> Help ▸ Check for Updates ▸ <b>Update now</b> installs a new version for you. Songs, playlists, media and settings stay.</div>
+      <p style="font-size:15px;color:var(--muted)">By installing or using Beacon Presenter you agree to its <a href="EULA.txt">licence agreement</a>.</p>
+    </div>
+    <div class="box">
+      <h3>What you need</h3>
+      <ul>
+        <li>Windows 10 or 11, 64-bit.</li>
+        <li>A second screen or projector for the people (a third for the stage, if you have one).</li>
+        <li>For PowerPoint: Microsoft PowerPoint on the same computer.</li>
+        <li>For NDI®: the free NDI Tools on the computers that receive it (<a href="https://ndi.video/tools/">ndi.video/tools</a>).</li>
+        <li>The internet only to start the free trial and to renew a licence now and then. Services work without it.</li>
+      </ul>
+      <p style="margin:14px 0 0">New to it? <a href="guide/guide.html">Read the User Guide</a> (also inside the program: <kbd>F1</kbd>).</p>
+    </div>
+  </div>
+</section>
+
+<section id="trial">
+  <div class="wrap two">
+    <div>
+      <h2>Free trial, then a licence code</h2>
+      <p>Every computer gets a free trial the first time Beacon Presenter opens (the internet is needed that first time). The menu bar shows how many days are left.</p>
+      <p>When the trial ends, enter a licence code in <b>Help ▸ License</b>. One code works on one computer, and it can be moved to a new computer when you change computers.</p>
+      <p>Get a code inside the program: <b>Help ▸ License ▸ Request a code</b> shows the price and the amount for your computers. Pay with GCash, Maya or a bank (scan the QR: the amount is already in it), send the request with the reference number or a picture of the receipt, and the code comes to your computer by itself once the payment is checked.</p>
+    </div>
+    <div class="box" id="news" hidden>
+      <h3 id="newsTitle">New in this version</h3>
+      <ul id="newsList"></ul>
+      <p style="margin:12px 0 0"><a href="https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases">Every version</a></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b>Beacon Presenter</b> is made by Beacon Christian Assembly. <a href="EULA.txt">Licence agreement</a>.</p>
+    <p>NDI® is a registered trademark of Vizrt NDI AB. Beacon Presenter works with NDI®; it is not a product of Vizrt NDI AB. More about NDI: <a href="https://ndi.video/">ndi.video</a>.</p>
+    <p>Beacon Presenter includes FFmpeg, free software under the GNU General Public License v3. The source code of the copy inside: <a id="ffsrc" href="https://ffmpeg.org/download.html">ffmpeg.org</a> (the Windows build is from <a href="https://www.gyan.dev/ffmpeg/builds/">gyan.dev</a>). The licences of every part are in the program: Help ▸ About ▸ Licences.</p>
+    <p>The Bibles included are free to give out. The song words in the pictures are hymns in the public domain.</p>
+  </div>
+</footer>
+
+<script>
+  // The newest version, from latest.json (written by GitHub's build next to this page): the number, date, size, what is new
+  // and the exact download. The buttons already work without it (they point to the newest Release).
+  fetch("latest.json?t=" + Date.now(), { cache: "no-store" })
+    .then((r) => (r.ok ? r.json() : Promise.reject()))
+    .then((j) => {
+      const it = (j.apps || []).find((a) => a.key === "presenter");
+      if (!it || !it.url) return;
+      document.querySelectorAll("a.dl").forEach((a) => { a.href = it.url; });
+      const when = it.date ? new Date(it.date + "T12:00:00").toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" }) : "";
+      const mb = it.size ? Math.round(it.size / 1048576) + " MB" : "";
+      document.getElementById("ver").textContent = ["Version " + it.version, when, mb, "Windows 10 and 11 (64-bit)"].filter(Boolean).join(" · ");
+      if (it.ffmpeg_source) { const a = document.getElementById("ffsrc"); a.href = it.ffmpeg_source; a.textContent = it.ffmpeg_source.replace(/^https:\/\//, ""); }
+      const items = String(it.whats_new || "").split(/\r?\n/).map((l) => l.trim()).filter((l) => l.startsWith("- ")).map((l) => l.slice(2)).slice(0, 10);
+      if (items.length) {
+        document.getElementById("newsTitle").textContent = "New in version " + it.version;
+        const ul = document.getElementById("newsList");
+        items.forEach((t) => { const li = document.createElement("li"); li.textContent = t; ul.appendChild(li); });
+        document.getElementById("news").hidden = false;
+      }
+    })
+    .catch(() => {});
+</script>
+</body>
+</html>

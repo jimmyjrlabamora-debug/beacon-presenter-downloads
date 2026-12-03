@@ -1,0 +1,78 @@
+BEACON PRESENTER - LICENCE AGREEMENT (public edition)
+=====================================================
+
+Please read this before you install or use Beacon Presenter. By installing or using it, you agree to it. If you do
+not agree, do not install or use it.
+
+"We" means Beacon Christian Assembly, who makes Beacon Presenter. "You" means the person, church or organisation that
+installs or uses it.
+
+
+1. What you may do
+   a. Free trial: you may install Beacon Presenter and use it free during the trial on each computer.
+   b. With a licence code: you may use it on the number of computers that your code allows (usually one). A code may be
+      moved to another computer as the program allows.
+   c. You may use it for your services, events and livestreams, and show anything you have the right to show with it.
+
+2. What you may not do
+   a. Sell, rent or give out copies of Beacon Presenter as your own, or give out licence codes to others.
+   b. Get around the free trial or the licence code, or help others to do so.
+   c. Change, reverse engineer, decompile or take apart Beacon Presenter, except where the law allows it even though
+      this agreement says otherwise, and except for the open-source parts named in section 4, which you may use under
+      their own licences.
+   d. Remove or change any notice of copyright, trademark or licence in the program.
+
+3. NDI(R)
+   Beacon Presenter includes the NDI(R) library of Vizrt NDI AB to send and receive video over the network.
+   NDI(R) is a registered trademark of Vizrt NDI AB. The NDI(R) SDK and library are copyright Vizrt NDI AB (formerly
+   NDI, Inc. / NewTek) and its licensors. https://ndi.video/
+   For the NDI(R) parts (the NDI SDK, the NDI library, NDI products, and the protocols they use, whether sent over a
+   network or used inside the computer), you agree:
+   a. not to modify them;
+   b. not to reverse engineer, disassemble or recompile them, or try to do so;
+   c. not to get around any technical limit in them;
+   d. not to remove, hide or change any notice or label of ownership in them;
+   e. that Vizrt NDI AB and its licensors give NO WARRANTY of any kind for them, and are not liable, as far as the law
+      allows, for any damage (direct, indirect, incidental or consequential) that comes from using Beacon Presenter;
+   f. to follow all export laws that apply, including those of the United States, and not to export Beacon Presenter
+      or any part of it against them.
+   Beacon Presenter is not a product of Vizrt NDI AB, and Vizrt NDI AB does not sponsor or support it.
+
+4. Open-source parts
+   Beacon Presenter includes free and open-source software, each under its own licence, in the folder that
+   Help > About > Licences opens:
+   - FFmpeg, under the GNU General Public License version 3. Nothing in this agreement limits the rights the GNU GPL
+     gives you for FFmpeg. Where its source code is: the file ffmpeg/README.txt in that folder, and
+     https://ffmpeg.org/download.html.
+   - Electron and Chromium, grandiose and the other parts listed there, under their own licences.
+   - The Bibles included are free to give out; Help > About names them with the credit each one asks for.
+
+5. Internet and your information
+   To start the free trial and to check or renew a licence code, Beacon Presenter sends to our licence server: a number
+   that identifies the computer, the computer's name, the program's version, and the code you enter. When you request a
+   code (Help > License > Request a code), it also sends what you type in that form: the church, your name, your email,
+   your phone number if you give it, the number of computers, how you paid, the payment's reference number or the
+   picture of the receipt you choose, and your note. We use these only to run the trials and codes and to handle your
+   request. Beacon Presenter does not send your songs, playlists, media or other files. To look for updates it reads
+   its download page.
+
+6. No warranty
+   Beacon Presenter is given "as is", without warranty of any kind, from us or from Vizrt NDI AB and its licensors, as
+   far as the law allows. You use it at your own risk. Always have a plan in case a computer or a screen fails during a
+   service.
+
+7. Limit of liability
+   As far as the law allows, neither we nor Vizrt NDI AB and its licensors are liable for any indirect, incidental,
+   special or consequential damage or loss (such as lost data, lost income or a service that could not be shown),
+   even if told it might happen. Where the law does not allow this limit, our liability is no more than what you paid
+   for your licence code.
+
+8. Ending
+   This agreement lasts while you use Beacon Presenter. It ends by itself if you break it; then you must stop using
+   Beacon Presenter and remove it. Sections 3, 6 and 7 continue after it ends.
+
+9. Changes
+   A newer version of Beacon Presenter may come with a newer version of this agreement; using the newer version means
+   you agree to it.
+
+Copyright (c) Beacon Christian Assembly. All rights reserved, except for the parts named in sections 3 and 4.

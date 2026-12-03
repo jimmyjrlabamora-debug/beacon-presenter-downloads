@@ -1,0 +1,18 @@
+{
+  "updated": "2026-12-03T09:04:02Z",
+  "apps": [
+    {
+      "key": "presenter",
+      "name": "Beacon Presenter",
+      "version": "0.2.34",
+      "tag": "v0.2.34",
+      "file": "BeaconPresenter-Setup.zip",
+      "size": 125073316,
+      "sha256": "ea1f02b3f9b3fa613252b49d5867c4e857d01e9eaf897495a4729080142e0eaf",
+      "date": "2026-12-03",
+      "url": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/download/v0.2.34/BeaconPresenter-Setup.zip",
+      "whats_new": "Beacon Presenter 0.2.34\n- Request a code pays like the church's giving page (needs Website Update 119)",
+      "ffmpeg_source": "https://github.com/FFmpeg/FFmpeg/commit/e38092ef93"
+    }
+  ]
+}
