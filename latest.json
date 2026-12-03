@@ -1,17 +1,17 @@
 {
-  "updated": "2026-12-03T09:04:02Z",
+  "updated": "2026-12-03T16:43:05Z",
   "apps": [
     {
       "key": "presenter",
       "name": "Beacon Presenter",
-      "version": "0.2.34",
-      "tag": "v0.2.34",
+      "version": "0.2.35",
+      "tag": "v0.2.35",
       "file": "BeaconPresenter-Setup.zip",
-      "size": 125073316,
-      "sha256": "ea1f02b3f9b3fa613252b49d5867c4e857d01e9eaf897495a4729080142e0eaf",
+      "size": 125203971,
+      "sha256": "77a60e1ec4eafb094e0e531f8c7bc78e738b89010446f6ee38a7c0f1640d54ad",
       "date": "2026-12-03",
-      "url": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/download/v0.2.34/BeaconPresenter-Setup.zip",
-      "whats_new": "Beacon Presenter 0.2.34\n- Request a code pays like the church's giving page (needs Website Update 119)",
+      "url": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/download/v0.2.35/BeaconPresenter-Setup.zip",
+      "whats_new": "Beacon Presenter 0.2.35\n- Phones: QR codes for the worship team, the speaker's tablet, the live screen and the remote, and a Wi-Fi code to join first",
       "ffmpeg_source": "https://github.com/FFmpeg/FFmpeg/commit/e38092ef93"
     }
   ]
