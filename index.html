@@ -173,7 +173,7 @@
   <div class="wrap">
     <p><b>Beacon Presenter</b> is made by Beacon Christian Assembly. <a href="EULA.txt">Licence agreement</a>.</p>
     <p>NDI® is a registered trademark of Vizrt NDI AB. Beacon Presenter works with NDI®; it is not a product of Vizrt NDI AB. More about NDI: <a href="https://ndi.video/">ndi.video</a>.</p>
-    <p>Beacon Presenter includes FFmpeg, free software under the GNU General Public License v3. The source code of the copy inside: <a id="ffsrc" href="https://ffmpeg.org/download.html">ffmpeg.org</a> (the Windows build is from <a href="https://www.gyan.dev/ffmpeg/builds/">gyan.dev</a>; the Mac copies do not include FFmpeg). The licences of every part are in the program: Help ▸ About ▸ Licences.</p>
+    <p>Beacon Presenter includes FFmpeg, free software under the GNU General Public License v3. The source code of the copy inside: <a id="ffsrc" href="https://ffmpeg.org/download.html">ffmpeg.org</a> (the Windows build is from <a href="https://www.gyan.dev/ffmpeg/builds/">gyan.dev</a><span id="macff">; the Mac copies do not include FFmpeg</span>). The licences of every part are in the program: Help ▸ About ▸ Licences.</p>
     <p>The Bibles included are free to give out. The song words in the pictures are hymns in the public domain.</p>
   </div>
 </footer>
@@ -196,6 +196,13 @@
         document.querySelectorAll(".macneed").forEach((e) => { e.hidden = false; });
         document.querySelector(".lead").textContent = document.querySelector(".lead").textContent.replace("for Windows.", "for Windows and Mac.");
         document.title = "Beacon Presenter – church presentation software for Windows and Mac";
+        // the Mac copies' own FFmpeg (LGPL, built from FFmpeg's source by us): its source code on our Release
+        if (m.ffmpeg_source && /^https:\/\/github\.com\//.test(m.ffmpeg_source)) {
+          const sp = document.getElementById("macff"), a = document.createElement("a");
+          a.href = m.ffmpeg_source; a.textContent = m.ffmpeg_source.replace(/^https:\/\//, "");
+          sp.textContent = "; the Mac copies carry their own FFmpeg, made by us from FFmpeg's source code without any GPL part, under the GNU LGPL v2.1 or later; its source code: ";
+          sp.appendChild(a);
+        }
       }
       const it = (j.apps || []).find((a) => a.key === "presenter");
       if (!it || !it.url) return;

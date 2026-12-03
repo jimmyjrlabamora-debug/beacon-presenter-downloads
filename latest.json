@@ -1,17 +1,17 @@
 {
-  "updated": "2026-12-03T23:24:01Z",
+  "updated": "2026-12-03T23:59:50Z",
   "apps": [
     {
       "key": "presenter",
       "name": "Beacon Presenter",
-      "version": "0.2.36",
-      "tag": "v0.2.36",
+      "version": "0.2.38",
+      "tag": "v0.2.38",
       "file": "BeaconPresenter-Setup.zip",
-      "size": 125205346,
-      "sha256": "061fd95bd844f84f90a3bc1928611155e697a849f62262b560ddcd8273fdcb3d",
+      "size": 125211697,
+      "sha256": "63187c6a3d6b47122bda6ecc34294d5446dcad7219bf7bc0fc3317f85a3416fb",
       "date": "2026-12-03",
-      "url": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/download/v0.2.36/BeaconPresenter-Setup.zip",
-      "whats_new": "Beacon Presenter 0.2.36\n- Mac: the public edition for Apple Silicon and Intel on the download page, built only when asked\n- CLAUDE.md: the public test copy on the church Mac\n- CLAUDE.md: how to make the Intel Mac (x64) church copy on the M1",
+      "url": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/download/v0.2.38/BeaconPresenter-Setup.zip",
+      "whats_new": "Beacon Presenter 0.2.38\n- Tests: the Bible library test works without Electron (GitHub's test step has none)\n- Get more Bibles and Ask for a version; the Mac copies get our own LGPL FFmpeg",
       "ffmpeg_source": "https://github.com/FFmpeg/FFmpeg/commit/e38092ef93"
     },
     {
