@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03T23:20:42Z",
+  "updated": "2026-12-03T23:24:01Z",
   "apps": [
     {
       "key": "presenter",
@@ -13,6 +13,32 @@
       "url": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/download/v0.2.36/BeaconPresenter-Setup.zip",
       "whats_new": "Beacon Presenter 0.2.36\n- Mac: the public edition for Apple Silicon and Intel on the download page, built only when asked\n- CLAUDE.md: the public test copy on the church Mac\n- CLAUDE.md: how to make the Intel Mac (x64) church copy on the M1",
       "ffmpeg_source": "https://github.com/FFmpeg/FFmpeg/commit/e38092ef93"
+    },
+    {
+      "key": "presenter-mac-arm64",
+      "name": "Beacon Presenter for Mac (Apple Silicon)",
+      "version": "0.2.36",
+      "tag": "mac-v0.2.36",
+      "file": "BeaconPresenter-Mac-AppleSilicon-0.2.36.dmg",
+      "size": 121681879,
+      "sha256": "eaaad6b6963a0d0dbad2236fd23ba187f9f4605a74f78c7396de851fb8863711",
+      "date": "2026-12-03",
+      "url": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/download/mac-v0.2.36/BeaconPresenter-Mac-AppleSilicon-0.2.36.dmg",
+      "whats_new": "Beacon Presenter 0.2.36\n- Mac: the public edition for Apple Silicon and Intel on the download page, built only when asked\n- CLAUDE.md: the public test copy on the church Mac\n- CLAUDE.md: how to make the Intel Mac (x64) church copy on the M1",
+      "macos": "12"
+    },
+    {
+      "key": "presenter-mac-x64",
+      "name": "Beacon Presenter for Mac (Intel)",
+      "version": "0.2.36",
+      "tag": "mac-v0.2.36",
+      "file": "BeaconPresenter-Mac-Intel-0.2.36.dmg",
+      "size": 128726572,
+      "sha256": "8db4385fdf278b2f30b6ac2d0eba00e202dfd1a51ab4db39b8b7998baa57ec3a",
+      "date": "2026-12-03",
+      "url": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/download/mac-v0.2.36/BeaconPresenter-Mac-Intel-0.2.36.dmg",
+      "whats_new": "Beacon Presenter 0.2.36\n- Mac: the public edition for Apple Silicon and Intel on the download page, built only when asked\n- CLAUDE.md: the public test copy on the church Mac\n- CLAUDE.md: how to make the Intel Mac (x64) church copy on the M1",
+      "macos": "12"
     }
   ]
 }
