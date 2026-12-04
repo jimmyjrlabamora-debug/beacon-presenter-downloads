@@ -1,17 +1,17 @@
 {
-  "updated": "2026-12-04T03:36:59Z",
+  "updated": "2026-12-04T03:59:04Z",
   "apps": [
     {
       "key": "presenter",
       "name": "Beacon Presenter",
-      "version": "0.2.40",
-      "tag": "v0.2.40",
+      "version": "0.2.42",
+      "tag": "v0.2.42",
       "file": "BeaconPresenter-Setup.zip",
-      "size": 125219198,
-      "sha256": "c1b189229381e238ce36445e2463ae9a2fcba8a82946d56eceb391f721702a10",
+      "size": 125219239,
+      "sha256": "7e02ad00735c6fca4da068b62350eaa41d35b7142ec689dbc11fe45566f170be",
       "date": "2026-12-04",
-      "url": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/download/v0.2.40/BeaconPresenter-Setup.zip",
-      "whats_new": "Beacon Presenter 0.2.40\n- Ask for another version needs your email address (Website Update 122)",
+      "url": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/download/v0.2.42/BeaconPresenter-Setup.zip",
+      "whats_new": "Beacon Presenter 0.2.42\n- Tests: read the workflow the same on Windows (CRLF)\n- Setup: one edition for everyone (free Bibles, a trial, then a code)\n- CLAUDE.md: Jimmy's Mac uses only the public edition (with a code); no church Mac copies\n- CLAUDE.md: the public test copy on the church Mac is 0.2.40; how to copy the folder for it",
       "ffmpeg_source": "https://github.com/FFmpeg/FFmpeg/commit/e38092ef93"
     },
     {
