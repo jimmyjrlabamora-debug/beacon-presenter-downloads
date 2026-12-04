@@ -1,6 +1,6 @@
 # Beacon Presenter – downloads
 
-Download page: **https://jimmyjrlabamora-debug.github.io/beacon-presenter-downloads/**
+Download page: **https://presenter.beaconassembly.org/**
 
 The newest Windows setup (always the newest version):
 https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/latest/download/BeaconPresenter-Setup.zip
