@@ -1,17 +1,17 @@
 {
-  "updated": "2026-12-04T00:02:55Z",
+  "updated": "2026-12-04T00:25:02Z",
   "apps": [
     {
       "key": "presenter",
       "name": "Beacon Presenter",
-      "version": "0.2.38",
-      "tag": "v0.2.38",
+      "version": "0.2.39",
+      "tag": "v0.2.39",
       "file": "BeaconPresenter-Setup.zip",
-      "size": 125211697,
-      "sha256": "63187c6a3d6b47122bda6ecc34294d5446dcad7219bf7bc0fc3317f85a3416fb",
-      "date": "2026-12-03",
-      "url": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/download/v0.2.38/BeaconPresenter-Setup.zip",
-      "whats_new": "Beacon Presenter 0.2.38\n- Tests: the Bible library test works without Electron (GitHub's test step has none)\n- Get more Bibles and Ask for a version; the Mac copies get our own LGPL FFmpeg",
+      "size": 125218711,
+      "sha256": "5a8816b507da1a19c08e112673912a150332aee270fcf9e6fdb0bc223f513f33",
+      "date": "2026-12-04",
+      "url": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/download/v0.2.39/BeaconPresenter-Setup.zip",
+      "whats_new": "Beacon Presenter 0.2.39\n- Move to Another Computer (save everything to a folder, bring it here); Request a code with a love gift",
       "ffmpeg_source": "https://github.com/FFmpeg/FFmpeg/commit/e38092ef93"
     },
     {
