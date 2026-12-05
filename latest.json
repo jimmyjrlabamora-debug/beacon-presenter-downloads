@@ -1,17 +1,17 @@
 {
-  "updated": "2026-12-04T14:06:35Z",
+  "updated": "2026-12-05T12:11:02Z",
   "apps": [
     {
       "key": "presenter",
       "name": "Beacon Presenter",
-      "version": "0.2.43",
-      "tag": "v0.2.43",
+      "version": "0.2.44",
+      "tag": "v0.2.44",
       "file": "BeaconPresenter-Setup.zip",
-      "size": 125219216,
-      "sha256": "d93250430a2787d0673db6f4497628640c05bff2f99fa6a1e5103a0a7c47d785",
-      "date": "2026-12-04",
-      "url": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/download/v0.2.43/BeaconPresenter-Setup.zip",
-      "whats_new": "Beacon Presenter 0.2.43\n- The public page is now at presenter.beaconassembly.org (Check for Updates reads it there; the old github.io address leads there)\n- README: one edition for everyone (0.2.42)",
+      "size": 125219119,
+      "sha256": "4a9444403431d7912bb87c5b023225171168f98da442cc80b68d06e6f6f42f2f",
+      "date": "2026-12-05",
+      "url": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/download/v0.2.44/BeaconPresenter-Setup.zip",
+      "whats_new": "Beacon Presenter 0.2.44\n- Public page: with our Mac FFmpeg, the Mac video line says every kind of video is changed into MP4 by itself",
       "ffmpeg_source": "https://github.com/FFmpeg/FFmpeg/commit/e38092ef93"
     },
     {

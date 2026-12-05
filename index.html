@@ -144,7 +144,7 @@
         <li>Windows 10 or 11, 64-bit<span class="macneed" hidden>, or a Mac with macOS 12 (Monterey) or newer</span>.</li>
         <li>A second screen or projector for the people (a third for the stage, if you have one).</li>
         <li>For PowerPoint: Microsoft PowerPoint on the same computer.</li>
-        <li class="macneed" hidden>Videos on a Mac: MP4, MOV and M4V. Other kinds (WMV, AVI…) need to be changed into MP4 first.</li>
+        <li class="macneed" id="macvid" hidden>Videos on a Mac: MP4, MOV and M4V. Other kinds (WMV, AVI…) need to be changed into MP4 first.</li>
         <li>For NDI®: the free NDI Tools on the computers that receive it (<a href="https://ndi.video/tools/">ndi.video/tools</a>).</li>
         <li>The internet only to start the free trial and to renew a licence now and then. Services work without it.</li>
       </ul>
@@ -202,6 +202,8 @@
           a.href = m.ffmpeg_source; a.textContent = m.ffmpeg_source.replace(/^https:\/\//, "");
           sp.textContent = "; the Mac copies carry their own FFmpeg, made by us from FFmpeg's source code without any GPL part, under the GNU LGPL v2.1 or later; its source code: ";
           sp.appendChild(a);
+          // with its own FFmpeg a Mac changes every kind of video into MP4 by itself (once, in the background)
+          document.getElementById("macvid").textContent = "Videos on a Mac: every kind (MP4, MOV, WMV, AVI, MKV…). Beacon Presenter changes a video the Mac cannot play into MP4 by itself, once, in the background.";
         }
       }
       const it = (j.apps || []).find((a) => a.key === "presenter");
