@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09T13:30:44Z",
+  "updated": "2026-12-09T17:01:18Z",
   "apps": [
     {
       "key": "presenter",
@@ -17,28 +17,28 @@
     {
       "key": "presenter-mac-arm64",
       "name": "Beacon Presenter for Mac (Apple Silicon)",
-      "version": "0.2.40",
-      "tag": "mac-v0.2.40",
-      "file": "BeaconPresenter-Mac-AppleSilicon-0.2.40.dmg",
-      "size": 132108342,
-      "sha256": "90639ffe512ef114777a72da879beff08b1f8b96907a9821c5cb6f9bf59d7f04",
-      "date": "2026-12-04",
-      "url": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/download/mac-v0.2.40/BeaconPresenter-Mac-AppleSilicon-0.2.40.dmg",
-      "whats_new": "Beacon Presenter 0.2.40\n- Ask for another version needs your email address (Website Update 122)",
+      "version": "0.2.45",
+      "tag": "mac-v0.2.45",
+      "file": "BeaconPresenter-Mac-AppleSilicon-0.2.45.dmg",
+      "size": 161350981,
+      "sha256": "5e239c9bde3fa2c7680fd2b12608b49efb292e4aece4d032d372a77710e328fc",
+      "date": "2026-12-09",
+      "url": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/download/mac-v0.2.45/BeaconPresenter-Mac-AppleSilicon-0.2.45.dmg",
+      "whats_new": "Beacon Presenter 0.2.45\n- Audience screen full screen by itself on a second monitor, Color Pads and Motion Loops, Watch Video Tutorials, hover notes",
       "macos": "12",
       "ffmpeg_source": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/tag/ffmpeg-mac-9.1"
     },
     {
       "key": "presenter-mac-x64",
       "name": "Beacon Presenter for Mac (Intel)",
-      "version": "0.2.40",
-      "tag": "mac-v0.2.40",
-      "file": "BeaconPresenter-Mac-Intel-0.2.40.dmg",
-      "size": 140248506,
-      "sha256": "909a83df74ce404df99c3f28cc749611c34811a6d1a45a3b087a6f72a6ac1b97",
-      "date": "2026-12-04",
-      "url": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/download/mac-v0.2.40/BeaconPresenter-Mac-Intel-0.2.40.dmg",
-      "whats_new": "Beacon Presenter 0.2.40\n- Ask for another version needs your email address (Website Update 122)",
+      "version": "0.2.45",
+      "tag": "mac-v0.2.45",
+      "file": "BeaconPresenter-Mac-Intel-0.2.45.dmg",
+      "size": 169447713,
+      "sha256": "aa27eb2426ca3a3a3daaaf59bd2e83069618e9e7ad006808fd9e8838c423ec4a",
+      "date": "2026-12-09",
+      "url": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/download/mac-v0.2.45/BeaconPresenter-Mac-Intel-0.2.45.dmg",
+      "whats_new": "Beacon Presenter 0.2.45\n- Audience screen full screen by itself on a second monitor, Color Pads and Motion Loops, Watch Video Tutorials, hover notes",
       "macos": "12",
       "ffmpeg_source": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/tag/ffmpeg-mac-9.1"
     }
