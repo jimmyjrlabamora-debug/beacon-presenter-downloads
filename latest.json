@@ -1,17 +1,17 @@
 {
-  "updated": "2026-12-05T12:11:02Z",
+  "updated": "2026-12-09T13:30:44Z",
   "apps": [
     {
       "key": "presenter",
       "name": "Beacon Presenter",
-      "version": "0.2.44",
-      "tag": "v0.2.44",
+      "version": "0.2.45",
+      "tag": "v0.2.45",
       "file": "BeaconPresenter-Setup.zip",
-      "size": 125219119,
-      "sha256": "4a9444403431d7912bb87c5b023225171168f98da442cc80b68d06e6f6f42f2f",
-      "date": "2026-12-05",
-      "url": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/download/v0.2.44/BeaconPresenter-Setup.zip",
-      "whats_new": "Beacon Presenter 0.2.44\n- Public page: with our Mac FFmpeg, the Mac video line says every kind of video is changed into MP4 by itself",
+      "size": 154357277,
+      "sha256": "b2cda5aca09d097289516798ee757656cc6e425e79ebbb22f59bcbfb16a7e585",
+      "date": "2026-12-09",
+      "url": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/download/v0.2.45/BeaconPresenter-Setup.zip",
+      "whats_new": "Beacon Presenter 0.2.45\n- Audience screen full screen by itself on a second monitor, Color Pads and Motion Loops, Watch Video Tutorials, hover notes",
       "ffmpeg_source": "https://github.com/FFmpeg/FFmpeg/commit/e38092ef93"
     },
     {

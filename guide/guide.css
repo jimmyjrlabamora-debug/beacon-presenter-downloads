@@ -73,3 +73,7 @@ mark { background:rgba(242,193,78,.35); color:inherit; border-radius:3px; }
   #page { padding:20px; }
   .two { grid-template-columns:1fr; }
 }
+
+/* the ▶ Watch the video tutorials button (main.js opens the church's YouTube playlist) */
+#toc .videos { display:block; text-align:center; padding:8px 10px; border-radius:8px; background:#3a2f0e; border:1px solid #D4A017; color:#F6E3B1; font-weight:600; text-decoration:none; }
+#toc .videos:hover { background:#4a3c12; }
