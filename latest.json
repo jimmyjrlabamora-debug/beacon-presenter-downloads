@@ -1,17 +1,17 @@
 {
-  "updated": "2026-12-09T17:01:18Z",
+  "updated": "2026-12-09T23:28:37Z",
   "apps": [
     {
       "key": "presenter",
       "name": "Beacon Presenter",
-      "version": "0.2.45",
-      "tag": "v0.2.45",
+      "version": "0.2.46",
+      "tag": "v0.2.46",
       "file": "BeaconPresenter-Setup.zip",
-      "size": 154357277,
-      "sha256": "b2cda5aca09d097289516798ee757656cc6e425e79ebbb22f59bcbfb16a7e585",
+      "size": 154361276,
+      "sha256": "5c3ca4dfcd35e2465e22f3448c328e872162258cf1aed0443766e81dc9dd9489",
       "date": "2026-12-09",
-      "url": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/download/v0.2.45/BeaconPresenter-Setup.zip",
-      "whats_new": "Beacon Presenter 0.2.45\n- Audience screen full screen by itself on a second monitor, Color Pads and Motion Loops, Watch Video Tutorials, hover notes",
+      "url": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/download/v0.2.46/BeaconPresenter-Setup.zip",
+      "whats_new": "Beacon Presenter 0.2.46\n- Move to Another Computer through Google Drive: Save Everything puts the copy in Google Drive, and Bring Everything Here on the other computer takes the newest one from there",
       "ffmpeg_source": "https://github.com/FFmpeg/FFmpeg/commit/e38092ef93"
     },
     {
