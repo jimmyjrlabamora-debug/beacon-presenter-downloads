@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09T23:28:37Z",
+  "updated": "2026-12-09T23:42:12Z",
   "apps": [
     {
       "key": "presenter",
@@ -17,28 +17,28 @@
     {
       "key": "presenter-mac-arm64",
       "name": "Beacon Presenter for Mac (Apple Silicon)",
-      "version": "0.2.45",
-      "tag": "mac-v0.2.45",
-      "file": "BeaconPresenter-Mac-AppleSilicon-0.2.45.dmg",
-      "size": 161350981,
-      "sha256": "5e239c9bde3fa2c7680fd2b12608b49efb292e4aece4d032d372a77710e328fc",
+      "version": "0.2.46",
+      "tag": "mac-v0.2.46",
+      "file": "BeaconPresenter-Mac-AppleSilicon-0.2.46.dmg",
+      "size": 161364753,
+      "sha256": "1cb0f7fc4af476f3c72499ea58b0e7407779678bcfeba01994f8c4a4fea05f5c",
       "date": "2026-12-09",
-      "url": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/download/mac-v0.2.45/BeaconPresenter-Mac-AppleSilicon-0.2.45.dmg",
-      "whats_new": "Beacon Presenter 0.2.45\n- Audience screen full screen by itself on a second monitor, Color Pads and Motion Loops, Watch Video Tutorials, hover notes",
+      "url": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/download/mac-v0.2.46/BeaconPresenter-Mac-AppleSilicon-0.2.46.dmg",
+      "whats_new": "Beacon Presenter 0.2.46\n- Move to Another Computer through Google Drive: Save Everything puts the copy in Google Drive, and Bring Everything Here on the other computer takes the newest one from there",
       "macos": "12",
       "ffmpeg_source": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/tag/ffmpeg-mac-9.1"
     },
     {
       "key": "presenter-mac-x64",
       "name": "Beacon Presenter for Mac (Intel)",
-      "version": "0.2.45",
-      "tag": "mac-v0.2.45",
-      "file": "BeaconPresenter-Mac-Intel-0.2.45.dmg",
-      "size": 169447713,
-      "sha256": "aa27eb2426ca3a3a3daaaf59bd2e83069618e9e7ad006808fd9e8838c423ec4a",
+      "version": "0.2.46",
+      "tag": "mac-v0.2.46",
+      "file": "BeaconPresenter-Mac-Intel-0.2.46.dmg",
+      "size": 169454364,
+      "sha256": "f3b1f39639c6edc1c7fc32af3d77181048579022fe911428ff560c383190e1b4",
       "date": "2026-12-09",
-      "url": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/download/mac-v0.2.45/BeaconPresenter-Mac-Intel-0.2.45.dmg",
-      "whats_new": "Beacon Presenter 0.2.45\n- Audience screen full screen by itself on a second monitor, Color Pads and Motion Loops, Watch Video Tutorials, hover notes",
+      "url": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/download/mac-v0.2.46/BeaconPresenter-Mac-Intel-0.2.46.dmg",
+      "whats_new": "Beacon Presenter 0.2.46\n- Move to Another Computer through Google Drive: Save Everything puts the copy in Google Drive, and Bring Everything Here on the other computer takes the newest one from there",
       "macos": "12",
       "ffmpeg_source": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/tag/ffmpeg-mac-9.1"
     }
