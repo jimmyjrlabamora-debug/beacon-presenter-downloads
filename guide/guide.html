@@ -7,12 +7,19 @@
   <link rel="stylesheet" href="guide.css">
 </head>
 <body>
-<!-- The User Guide (Help ▸ User Guide, F1). Every section is a <section id="…" data-title="…">: the list on the left is
-     made from them (guide.js). The pictures are made by scripts/guide-pictures.mjs from the real program; run it again
-     after changing a window the guide shows. Simple English: the operators read this during the week, not developers. -->
+<!-- The User Guide (Help ▸ User Guide, F1): the detailed tutorial since 2026-12-21. The PDF tutorial is made from this same page:
+       npx electron scripts/guide-pdf.cjs <out.pdf>
+     Every chapter is a <section id="…" data-title="…">; the first one of a part has data-part="…" (the part's name), and
+     data-also="…" has other words people may type in the search box. guide.js numbers the parts and the chapters, makes the list
+     on the left, and writes the number in every <a class="ch" href="#id">Chapter</a> and <a class="pt" href="#id">Part</a>: so a
+     chapter can be added or moved without changing any number.
+     Every picture has its words under it (<details class="desc">): for someone who cannot see it, and for the search.
+     The pictures are made by scripts/guide-pictures.mjs from the real program; run it again after changing a window the guide
+     shows. Simple English: the people who read this are church volunteers. -->
 <nav id="toc">
   <div class="brand"><span class="star">✦</span><div><b>BEACON PRESENTER</b><small>User Guide</small></div></div>
   <input id="find" type="search" placeholder="Search the guide…" aria-label="Search the guide">
+  <p id="hits" class="hidden" role="status"></p>
   <a id="videos" class="videos" href="https://beacon-presenter.invalid/videos" title="Short videos that show how to use Beacon Presenter (they open on YouTube)">▶ Watch the video tutorials</a>
   <ol id="tocList"></ol>
   <p class="tocfoot">Press <kbd>F1</kbd> in Beacon Presenter to open this guide.</p>
@@ -21,389 +28,929 @@
 <main id="page">
 <p id="noHits" class="hidden">Nothing in the guide matches that. Try another word.</p>
 
-<section id="start" data-title="The main window">
-  <h1>Welcome to Beacon Presenter</h1>
-  <p class="lead">Beacon Presenter shows songs, Bible verses, announcements, pictures, videos and PowerPoint on the church's
-    screens. You prepare the service as a <b>playlist</b>, then during the service you click each slide when it is time to show it.</p>
-  <h2>The main window</h2>
-  <figure><img src="img/main.webp" alt="The main window of Beacon Presenter with a song on the screen"><figcaption>A song on the screen. The numbers are explained below.</figcaption></figure>
-  <ol class="parts">
-    <li><b>Menu bar.</b> File, Edit, Presentation, Editor, Screens, View, Window and Help. Everything can be found here.</li>
-    <li><b>Toolbar.</b> <b>Show</b> is for running the service. <b>Edit</b> changes the look of one slide, <b>Reflow</b> changes all the words of a song at once, and <b>Bible</b> opens the Bible. On the left are Search, Text and Theme; on the right Timers, Messages, Props, NDI®, Stage and Settings.</li>
-    <li><b>Playlist and Library.</b> The Playlist is the order of the service. The Library holds every song.</li>
-    <li><b>Slides.</b> The slides of the song or item you chose. Click a slide to show it on the screen. Each colour bar names its part (Verse 1, Chorus…).</li>
-    <li><b>Live.</b> Exactly what the people see now.</li>
-    <li><b>Clear buttons.</b> Take things off the screen (see <a href="#service">Running the service</a>).</li>
-    <li><b>Media panel.</b> Pictures, videos, cameras, screen capture, music, PowerPoint and text. Drag the dots at its top to make it taller or shorter.</li>
-    <li><b>Media list.</b> Choose what the media panel shows. Click <b>MEDIA</b> to fold it away and give the playlist more room.</li>
-    <li><b>Prev / Next.</b> The previous and next slide. The arrow keys and the Space bar do the same.</li>
-  </ol>
-  <div class="tip"><b>Tip:</b> the panels can be made wider or narrower by dragging the thin lines between them. <b>View ▸ Reset Panel Sizes</b> puts them back.</div>
-  <div class="tip"><b>What is this button for?</b> Rest the mouse on a button or tab for a moment: a short note says what it does.
-    <b>Help ▸ Hover Notes</b> turns the notes off (and on again).</div>
-  <div class="tip"><b>Videos:</b> <b>Help ▸ Watch Video Tutorials</b> (or <b>▶ Watch the video tutorials</b> at the top of this guide)
-    opens short videos on YouTube that show how to use Beacon Presenter.</div>
+<section id="start" data-title="How to use this guide">
+<h1>Welcome to Beacon Presenter</h1>
+<p class="lead">Beacon Presenter shows song words, Bible verses, announcements, pictures, videos and PowerPoint on the church's screens. This guide explains every part of it, step by step, for someone who has <b>never</b> used a program like this before.</p>
+<div class="ways">
+  <a href="#what"><b>New here?</b> <span>Read Part 1 and Part 2, then do the practice near the end of this guide: your first service in 20 minutes.</span></a>
+  <a href="#service"><b>The service is soon?</b> <span>Go to Running the service: showing slides, and the Clear buttons.</span></a>
+  <a href="#problems"><b>Something is wrong?</b> <span>Find what you see, and what to do about it.</span></a>
+</div>
+<p>You do not need to know anything about projectors, slides or computers beyond using a mouse and a keyboard. Each part explains <b>what</b> a thing is, <b>why</b> you would use it, and <b>exactly which buttons to click</b>. Part 1 and Part 2 explain the ideas and the words that the rest of this guide uses; after them you can jump to any chapter.</p>
+<p class="screen"><b>Finding something.</b> Type a word in the search box at the top left: only the chapters with that word stay in the list, and the best one opens. <kbd>Enter</kbd> goes to the next place the word is found, and <kbd>Esc</kbd> shows the whole guide again.</p>
+<p><b>The pictures</b> were taken from the real program, with made-up sample content: old public-domain hymns (Amazing Grace, Blessed Assurance, It Is Well with My Soul and others), Bible verses from the King James Version, and coloured backgrounds. Some pictures have <b>gold numbered circles</b>; the list under them explains each number. Under every picture, a short text says in words what is in it<span class="screen"> (click <b>What this picture shows</b>)</span>, so this guide can be understood even without looking at the picture. <span class="screen">Click a picture to see it large.</span></p>
+<p><b>Names on the screen.</b> Buttons, menus and boxes are written in <span class="ui">bold</span>, exactly as they appear in the program. A path such as <span class="ui">File ▸ Import ▸ Text from Clipboard…</span> means: click the <span class="ui">File</span> menu, then point at <span class="ui">Import</span>, then click <span class="ui">Text from Clipboard…</span>. Keys on the keyboard look like this: <kbd>Esc</kbd>, <kbd>Ctrl</kbd>+<kbd>F</kbd>. On a Mac, use <kbd>Cmd</kbd> wherever this guide says <kbd>Ctrl</kbd>.</p>
+<p><b>Windows and Mac.</b> Beacon Presenter works on Windows 10 and 11 and on Macs with macOS 12 or newer. Almost everything is the same on both; where something is different, this guide says so.</p>
 </section>
 
-<section id="screens" data-title="Setting up the screens">
-  <h2>Setting up the screens</h2>
-  <p>Beacon Presenter has two kinds of screens. The <b>Audience</b> screen is the projector or TV the congregation sees.
-    The <b>Stage</b> screen is a monitor for the singers and the preacher: it shows the current and next slide, the clock, timers and messages.</p>
-  <figure><img src="img/screens.webp" alt="The Screen configuration window"></figure>
-  <ol class="steps">
-    <li>Connect the projector or TV to the computer and turn it on.</li>
-    <li>Click <b>Stage</b> in the toolbar (or <b>Screens ▸ Screen Configuration…</b>).</li>
-    <li>Turn on the switch beside <b>Audience</b>.</li>
-    <li>Under <b>Output</b>, choose the projector. <b>Auto (first other display)</b> uses the screen that is not the computer's own.
-      <b>Output target</b> is <b>Automatic</b>: full screen on the projector or TV, and a window on the computer's own screen while
-      nothing else is connected. Connect the projector later and the Audience screen moves there in full screen by itself (and
-      comes on if it was off). <b>Full screen</b> and <b>Window</b> keep it the way you choose (<b>Window</b> is for trying things out).</li>
-    <li>Not sure which screen is which? Click <b>Identify: Screens</b>: each screen shows its number for a moment.</li>
-    <li>Do the same for <b>Stage</b> if you have a stage monitor. Click <b>Done</b>.</li>
-  </ol>
-  <p>The tabs <b>Text</b>, <b>Bible</b>, <b>Colour</b> and <b>Corner Pin</b> change how each screen shows the slides. Corner Pin straightens the picture of a projector that is not set up straight.</p>
-  <div class="tip"><b>During the service:</b> the buttons <b>Audience</b>, <b>Stage</b> and <b>NDI</b> above the Live picture turn each screen on and off. The dot is lit when the screen is on.</div>
+<!-- ================= Part 1: Understanding the basics ================= -->
+<section id="what" data-title="What Beacon Presenter does" data-part="Understanding the basics">
+<h2>What Beacon Presenter does</h2>
+<p>Beacon Presenter is a program that puts words and pictures on the screens of a church: the <b>song words</b> the congregation sings, <b>Bible verses</b> for the reading and the sermon, <b>announcements</b>, <b>pictures</b>, <b>videos</b>, <b>live cameras</b> and <b>PowerPoint</b> slides. It is used during worship services, prayer meetings, weddings, funerals, youth fellowships and any other gathering where people need to read something together.</p>
+<p>The computer that runs Beacon Presenter is connected to one or more screens. One person, the <b>operator</b> (often called the “presentation”, “media” or “slides” volunteer), sits at the computer during the service. The operator sees a control window that nobody else sees. In that window the operator chooses what comes next, and with one click it appears on the big screen.</p>
+<p>The key idea is that the work is done in two moments:</p>
+<ol>
+  <li><b>Before the service (preparing).</b> During the week or before people arrive, you build a <b>playlist</b>: the list, in order, of everything that will be shown: the opening song, the welcome announcement, the Bible reading, the sermon points, the closing song.</li>
+  <li><b>During the service (running).</b> You follow the service and click the next slide at the right time: when the song leader starts the next verse, when the preacher says “let us read”, and so on.</li>
+</ol>
+<p>Beacon Presenter can also send a separate picture to a <b>stage screen</b> (a monitor that only the singers and the preacher see, showing the current and the next slide, a clock and a timer), send the picture over the network to a <b>livestream</b> (with NDI®), and show song words with chords on the <b>phones and tablets</b> of the musicians.</p>
+<div class="why">The congregation only ever sees what you deliberately send to the screen. You can look at, change and prepare anything in the control window without anyone seeing it, until you click a slide.</div>
+</section>
+<section id="words" data-title="Words you will meet">
+<h2>Words you will meet</h2>
+<p>These words are used everywhere in Beacon Presenter. It is worth reading them once now.</p>
+<dl class="glossary">
+  <dt>Slide</dt><dd>One “page” shown on the screen: for example two to four lines of a song, or one Bible verse. You move from slide to slide during the service.</dd>
+  <dt>Presentation</dt><dd>A set of slides that belong together. A song is a presentation (all its verses and choruses). A Bible reading is a presentation. An announcement can be a presentation of several slides.</dd>
+  <dt>Song</dt><dd>A presentation kept in the Library, with a title, an author, its words, and optionally chords and a key.</dd>
+  <dt>Group</dt><dd>One part of a song: Verse 1, Verse 2, Chorus, Bridge, Ending. A group can have one slide or several. Each group has a name and a colour bar under its slides.</dd>
+  <dt>Arrangement</dt><dd>The order in which the groups are sung, for example Verse 1, Chorus, Verse 2, Chorus, Chorus. One song can have several arrangements (a short one, a long one).</dd>
+  <dt>Library</dt><dd>The collection of all songs on this computer. You can have more than one library (for example English songs and Hiligaynon songs).</dd>
+  <dt>Playlist</dt><dd>The order of one service: songs, Bible readings, announcements, pictures, videos, PowerPoint files, in the order they will be shown. Each service usually has its own playlist (“Sunday Service”, “Prayer Meeting”).</dd>
+  <dt>Item</dt><dd>One line in a playlist: one song, one reading, one announcement.</dd>
+  <dt>Header</dt><dd>A title line in a playlist, such as WORSHIP, ANNOUNCEMENTS or THE WORD. It is not shown on the screen; it only helps you see where you are in the service.</dd>
+  <dt>Live</dt><dd>What the people see right now. The slide on the screen is “live”. In the control window it has a red frame, and the <span class="ui">Live</span> picture at the top right shows it.</dd>
+  <dt>Audience screen</dt><dd>The projector or TV that the congregation looks at.</dd>
+  <dt>Stage screen</dt><dd>An extra monitor facing the stage, for the singers, the musicians and the preacher. It can show the current slide, the next slide, the clock, timers and short messages.</dd>
+  <dt>Output</dt><dd>Where a screen's picture goes: which display, projector or network stream.</dd>
+  <dt>Background</dt><dd>The picture, video or colour behind the words.</dd>
+  <dt>Theme</dt><dd>The look of the words: font, size, colour, shadow, position, the background, and how one slide changes into the next.</dd>
+  <dt>Transition</dt><dd>The way one slide changes into the next (for example a soft dissolve, or a cut that changes at once).</dd>
+  <dt>Media</dt><dd>Pictures, videos, music, cameras, screen captures and PowerPoint files kept in Beacon Presenter's media panel.</dd>
+  <dt>Color pad</dt><dd>A ready-made background in one colour, two colours blending, or a soft glow. You can change them and make your own.</dd>
+  <dt>Motion loop</dt><dd>A moving background that comes with Beacon Presenter and plays again and again behind the words.</dd>
+  <dt>Clear</dt><dd>Taking something off the screen: the words, the background, the music, a message, or everything at once.</dd>
+  <dt>Look</dt><dd>A choice of which layers (words, background, camera, messages, props) each screen shows.</dd>
+  <dt>Mask</dt><dd>A picture laid over the screen to hide part of it (for example to shape the picture for an odd-shaped screen).</dd>
+  <dt>Prop</dt><dd>A logo, a small picture or a line of text that stays over the slides (for example the church logo in a corner).</dd>
+  <dt>Timer</dt><dd>A countdown (for example 30 minutes for the sermon), a countdown to a time of day, or a clock that counts up.</dd>
+  <dt>Message</dt><dd>A line of text shown over the slides, such as “Parents of Daniel, please come to the nursery”.</dd>
+  <dt>NDI®</dt><dd>A way to send video over the church's computer network (no cables) to livestream programs such as OBS, vMix or Wirecast.</dd>
+  <dt>Lower third</dt><dd>A bar with the words at the bottom of a livestream picture, over the camera, so people watching online can sing along.</dd>
+  <dt>Free trial and code</dt><dd>Every computer can use Beacon Presenter free for a number of days (usually 7). After that it needs a licence code, which is requested inside the program.</dd>
+</dl>
+</section>
+<section id="sunday" data-title="How a Sunday works with Beacon Presenter">
+<h2>How a Sunday works with Beacon Presenter</h2>
+<p>Here is the whole picture of a normal week, so you know where each part of this guide fits. Each step is explained in detail later.</p>
+<h3>During the week</h3>
+<ol>
+  <li>Get the song list from the worship leader and the Bible passages and sermon points from the preacher.</li>
+  <li>Open Beacon Presenter. Check that every song is in the Library; type or import any new song (<a class="pt" href="#library">Part</a>).</li>
+  <li>Make the playlist for Sunday: often the easiest way is to copy last Sunday's playlist and change what is different (<a class="ch" href="#playlist">Chapter</a>).</li>
+  <li>Add the songs, the Bible readings (<a class="pt" href="#bible">Part</a>), the announcements (<a class="ch" href="#text">Chapter</a>), and any pictures, videos or PowerPoint files (<a class="pt" href="#playlist">Part</a>).</li>
+  <li>Click through every item once to check spelling and that each slide fits on the screen.</li>
+</ol>
+<h3>Sunday, before the service (30 minutes early)</h3>
+<ol>
+  <li>Turn on the computer, the projector or TV and the stage monitor. Open Beacon Presenter.</li>
+  <li>Turn on the audience screen (and the stage screen) and check that the picture appears on the right display (<a class="pt" href="#projector">Part</a>).</li>
+  <li>Put a welcome slide or a countdown on the screen while people arrive.</li>
+  <li>Check the sound if you play music or videos.</li>
+</ol>
+<h3>During the service</h3>
+<ol>
+  <li>Click each playlist item when its time comes, and move through its slides with <kbd>→</kbd> or the Space bar (<a class="pt" href="#service">Part</a>).</li>
+  <li>Use <kbd>B</kbd> to take the words away (during prayer, for example) and <kbd>Esc</kbd> to clear everything.</li>
+  <li>Be ready for changes: a song the leader adds, a verse the preacher reads that was not planned (<a class="ch" href="#bible">Chapter</a> shows how to show any verse in seconds).</li>
+</ol>
+<h3>After the service</h3>
+<ol>
+  <li>Clear the screen, turn off the screens, close Beacon Presenter. Everything is saved by itself.</li>
+</ol>
+
 </section>
 
-<section id="songs" data-title="Songs and the Library">
-  <h2>Songs and the Library</h2>
-  <div class="two">
-    <figure class="narrow"><img src="img/library.webp" alt="The Library tab with songs"></figure>
-    <div>
-      <p>Click <b>Library</b> at the top of the left column to see every song.</p>
-      <ul>
-        <li><b>Find a song:</b> type in the box <b>Find a song</b> at the bottom of the list (title, words or author), or press <kbd>Ctrl</kbd>+<kbd>F</kbd>.</li>
-        <li><b>Put a song in the playlist:</b> click <b>+</b> beside it, or drag it onto the Playlist.</li>
-        <li><b>Change a song:</b> click the pencil ✎ beside it.</li>
-        <li><b>A new song:</b> click <b>+ Song</b>.</li>
-        <li><b>Libraries:</b> more than one library can be kept (for example English and Hiligaynon). <b>+</b> beside LIBRARIES makes a new one.</li>
-      </ul>
-    </div>
-  </div>
-  <h3>The song editor</h3>
-  <figure><img src="img/song-editor.webp" alt="The Edit song window"></figure>
-  <ul>
-    <li>Write the <b>Title</b> and the <b>Artist / author</b>.</li>
-    <li>Each <b>group</b> is one part of the song: Verse 1, Chorus, Bridge… Type its name in the box above its words.</li>
-    <li><b>A blank line inside a group starts a new slide.</b> <kbd>Ctrl</kbd>+<kbd>Enter</kbd> does it at the cursor.</li>
-    <li>Have the whole song as text? Use <b>Paste whole lyrics…</b>, then <b>Create groups from this text</b>.</li>
-    <li><b>Chords</b> go inside the words in square brackets: <code>A[G]mazing [C]grace</code>. The congregation never sees them; only screens set to show chords (and the Beacon Worship app) do. <b>♭ −</b> and <b>♯ +</b> change the key.</li>
-    <li><b>Arrangements</b> set the order the groups are sung in (for example Verse 1, Chorus, Verse 2, Chorus). Choose one above the slides.</li>
-    <li>Click <b>Save</b> (or <kbd>Ctrl</kbd>+<kbd>S</kbd>).</li>
-  </ul>
-  <h3>Bringing in songs</h3>
-  <p><b>File ▸ Import</b> brings in songs from a text file, from text you copied (<b>Text from Clipboard…</b>), from SongSelect files and from a ProPresenter library.
-    <b>File ▸ Export</b> saves a song, a playlist or the whole library to give to another computer.</p>
+<!-- ================= Part 2: Getting started ================= -->
+<section id="install" data-title="Installing Beacon Presenter" data-part="Getting started" data-also="download setup">
+<h2>Installing Beacon Presenter</h2>
+<p>Beacon Presenter is downloaded from its own web page: <b>https://presenter.beaconassembly.org/</b>. The page has a button for Windows and two for the Mac.</p>
+<h3>On Windows (Windows 10 or 11, 64-bit)</h3>
+<ol class="steps">
+  <li>Open <b>presenter.beaconassembly.org</b> in a web browser and click <span class="ui">Download for Windows</span>.</li>
+  <li>Open the downloaded file <b>BeaconPresenter-Setup.zip</b> (in your Downloads folder).</li>
+  <li>Inside it, double-click <b>BeaconPresenter-Public-Setup-….exe</b>.</li>
+  <li>If Windows shows a blue box saying <b>“Windows protected your PC”</b>, click <span class="ui">More info</span>, then <span class="ui">Run anyway</span>. (This happens because the setup is not “code-signed”, a paid certificate; it is safe.)</li>
+  <li>Read the licence agreement and follow the steps. Beacon Presenter is added to the Start menu and the desktop.</li>
+</ol>
+<h3>On a Mac (macOS 12 Monterey or newer)</h3>
+<ol class="steps">
+  <li>Find out which kind of Mac you have: click the Apple menu ▸ <span class="ui">About This Mac</span>. If it says <b>Chip: Apple M1, M2, M3, M4…</b>, you need <span class="ui">Download for Mac (Apple Silicon)</span>. If it says <b>Processor: … Intel</b>, you need <span class="ui">Download for Mac (Intel)</span>.</li>
+  <li>Open the downloaded <b>.dmg</b> file. A licence agreement appears: click <span class="ui">Agree</span>.</li>
+  <li>Drag <b>Beacon Presenter</b> into the <b>Applications</b> folder.</li>
+  <li>Open Beacon Presenter from Applications. The first time, macOS says it cannot check the program. Click <span class="ui">Done</span>, open <span class="ui">System Settings ▸ Privacy &amp; Security</span>, scroll down and click <span class="ui">Open Anyway</span>, then <span class="ui">Open</span>. (On macOS 12 to 14: hold <kbd>Control</kbd>, click the program, choose <span class="ui">Open</span>, then <span class="ui">Open</span>.) You only do this once.</li>
+</ol>
+<h3>What the computer needs</h3>
+<ul>
+  <li>Windows 10 or 11 (64-bit), or a Mac with macOS 12 or newer.</li>
+  <li>A second screen output for the projector or TV (almost every laptop has an HDMI port). A third output if you also want a stage monitor.</li>
+  <li>To play PowerPoint files with their animations: Microsoft PowerPoint installed on the same computer.</li>
+  <li>The internet only the first time (to start the free trial) and now and then to renew the licence. Services work without the internet.</li>
+</ul>
+</section>
+<section id="trial" data-title="The first start and the free trial">
+<h2>The first start and the free trial</h2>
+<p>The first time Beacon Presenter opens with the internet, the computer gets a <b>free trial</b>. Everything works during the trial. At the top right of the window a small gold button shows how many days are left.</p>
+<figure class="small"><img src="img/trial-badge.webp" alt="The free trial button at the top right of the window."><figcaption>The free trial button at the top right of the window.</figcaption>
+<details class="desc"><summary>What this picture shows</summary><p>The right end of the menu bar and toolbar. A gold-outlined button reads “Free trial · 7 days left — Enter code”. Below it are the toolbar buttons Props, NDI, Phones, Stage and Settings, and under them the screen switches Audience (green, on), Stage and NDI (grey, off), and a red “LIVE” label.</p></details></figure>
+<p>When the trial ends, Beacon Presenter needs a <b>licence code</b>. <a class="ch" href="#licence">Chapter</a> and <a class="ch" href="#request-code">Chapter</a> explain how to get one and how to enter it. You can click the trial button at any time to open the licence window.</p>
+<div class="tip">The first start needs the internet. If the computer is offline, Beacon Presenter waits up to 20 seconds and asks again next time. After the trial or code is active, it works without the internet for 30 days at a time.</div>
+</section>
+<section id="tour" data-title="A tour of the main window">
+<h2>A tour of the main window</h2>
+<p>Everything in Beacon Presenter happens in one main window, called the <b>control window</b>. Only the operator sees it. Take a few minutes to learn its parts; the rest of this guide refers to them by these names.</p>
+<figure><img src="img/main.webp" alt="The main window with a song on the screen. The gold numbers are explained below."><figcaption>The main window with a song on the screen. The gold numbers are explained below.</figcaption>
+<details class="desc"><summary>What this picture shows</summary><p>The whole control window. Across the top is the menu bar (File, Edit, Presentation, Editor, Screens, View, Window, Help) and under it a toolbar of buttons with small icons (Search, Text, Theme, Show, Edit, Reflow, Bible, More on the left; Timers, Messages, Props, NDI, Phones, Stage and Settings on the right). The left column shows the Playlist tab with a playlist called “Sunday Service”: headers WORSHIP, ANNOUNCEMENTS and THE WORD, and items Amazing Grace, Blessed Assurance, It Is Well with My Soul, Welcome and John 3:16-17. The middle shows four slides of “Amazing Grace”, each a dark blue picture with white words and a coloured label under it (Verse 1, Verse 2, Verse 3, Verse 4); Verse 2 has a red frame because it is on the screen. Under the slides is “NEXT Blessed Assurance”. At the top right, a gold-outlined button says “Free trial · 7 days left — Enter code”. Under it, “Audience” is green (the screen is on), and the Live picture has the words of Verse 2; then a red “Clear All” button with small buttons, Prev and Next, the Audio box, and Screens with a small copy of the Audience screen. At the bottom is the media panel showing six coloured background pictures (Morning Light, Sunrise, Still Waters, Purple Glow, Warm Gold, Night Sky), and on the bottom left the media list (Favorites, Pictures, Videos, Color Pads, Motion Loops, Cameras…).</p></details></figure>
+<ol class="parts">
+  <li><b>Menu bar.</b> File, Edit, Presentation, Editor, Screens, View, Window and Help. Every action of the program can be found in a menu (<a class="ch" href="#menus">Chapter</a>).</li>
+  <li><b>Toolbar.</b> The buttons you use most. <span class="ui">Show</span> is the normal mode for running a service. <span class="ui">Edit</span> opens the slide editor to change the look of one slide. <span class="ui">Reflow</span> changes all the words of a song or text at once. <span class="ui">Bible</span> opens the Bible panel. On the left are <span class="ui">Search</span>, <span class="ui">Text</span> (announcements) and <span class="ui">Theme</span>; on the right are <span class="ui">Timers</span>, <span class="ui">Messages</span>, <span class="ui">Props</span>, <span class="ui">NDI</span>, <span class="ui">Phones</span>, <span class="ui">Stage</span> (screen setup) and <span class="ui">Settings</span>.</li>
+  <li><b>Playlist and Library tabs.</b> The <span class="ui">Playlist</span> tab shows the order of the service. The <span class="ui">Library</span> tab shows every song.</li>
+  <li><b>Slides.</b> The slides of the item you chose in the playlist. Click a slide to put it on the screen. The coloured bar under each slide names its group (Verse 1, Chorus…).</li>
+  <li><b>Live.</b> A small copy of exactly what the people see now.</li>
+  <li><b>Clear buttons.</b> Take things off the screen (<a class="ch" href="#clear">Chapter</a>).</li>
+  <li><b>The media panel's handle.</b> Drag the dots at the top of the media panel up or down to make it taller or shorter.</li>
+  <li><b>Media list.</b> Chooses what the media panel shows: Favorites, Pictures, Videos, Color Pads, Motion Loops, Cameras, Screens, Audio, PowerPoint, Text. Click <span class="ui">MEDIA</span> to fold the list away and give the playlist more room.</li>
+  <li><b>Prev / Next.</b> Go to the previous or the next slide. The arrow keys and the Space bar do the same.</li>
+</ol>
+<div class="tip">The panels can be made wider or narrower by dragging the thin lines between them. If the window gets messy, <span class="ui">View ▸ Reset Panel Sizes</span> puts everything back.</div>
+
+<h3>What is this button for?</h3>
+<p>Rest the mouse on a button or a tab for a moment: a short note says what it is for. <span class="ui">Help ▸ Hover Notes</span> turns the notes off, and on again.</p>
+<figure class="small"><img src="img/hover-note.webp" alt="A hover note."><figcaption>A hover note.</figcaption>
+<details class="desc"><summary>What this picture shows</summary><p>The left part of the toolbar: Search, Text, Theme, then Show, Edit, Reflow, Bible and More. The mouse rests on Reflow, and a small box under it says: “Reflow: change all the words of this song or text at once.”</p></details></figure>
+
+<h3>The slides area close up</h3>
+<figure><img src="img/slides.webp" alt="The slides of a song, with the bar above and below them."><figcaption>The slides of a song, with the bar above and below them.</figcaption>
+<details class="desc"><summary>What this picture shows</summary><p>The middle of the window. At the top: the song title “Amazing Grace”, an <b>Arrangement</b> menu (Default), a <b>Theme</b> menu (Default), an <b>Auto-advance</b> tick box with a number of seconds (8) and <b>loop</b> ticked. Below are four slides; the second (Verse 2) has a red frame, which means it is live. Each slide has a blue label at the bottom left (Verse 1, Verse 2, Verse 3, Verse 4) and a number at the bottom right. Under the slides: “NEXT Blessed Assurance”. At the very bottom: <b>+ Slide</b>, a <b>Dissolve</b> button with a slider set to 0.4 s (the transition), and <b>View</b> buttons for grid or list with a size slider.</p></details></figure>
+<ul>
+  <li><span class="ui">Arrangement</span> chooses the order of the groups for this song (<a class="ch" href="#groups">Chapter</a>).</li>
+  <li><span class="ui">Theme</span> chooses the look for this song or presentation only (<a class="ch" href="#theme">Chapter</a>).</li>
+  <li><span class="ui">Auto-advance</span> moves to the next slide by itself every few seconds; with <span class="ui">loop</span> it starts again after the last slide. This is useful for announcements before the service.</li>
+  <li><span class="ui">NEXT</span> shows the first slides of the next playlist item, so you can go straight on after the last slide.</li>
+  <li><span class="ui">+ Slide</span> adds a slide; <span class="ui">Dissolve</span> and the slider set the transition (<a class="ch" href="#transitions">Chapter</a>); <span class="ui">View</span> switches between big slide pictures (grid) and a list, and the slider makes the pictures bigger or smaller.</li>
+</ul>
+</section>
+<section id="menus" data-title="The menus">
+<h2>The menus</h2>
+<p>You can do most things with the toolbar and right-clicking, but every action is also in the menus at the top. This chapter shows each menu once, so you know where to look.</p>
+<figure class="small"><img src="img/menu-file.webp" alt="The File menu with the Import list open."><figcaption>The File menu with the Import list open.</figcaption>
+<details class="desc"><summary>What this picture shows</summary><p>The File menu is open: New Presentation (Ctrl+N), New Playlist, New Library, Import, Export, Move to Another Computer, Print… (Ctrl+P), Exit (Alt+F4). “Import” is highlighted and its list is open to the right: File… (Ctrl+Shift+I), Text from Clipboard…, PowerPoint…, SongSelect…, Pictures…, Videos…, Audio…, Bible…, Get more Bibles…, ProPresenter Library….</p></details></figure>
+<p><b>File</b> makes new things and brings things in or out:</p>
+<ul>
+  <li><span class="ui">New Presentation</span> (a new song), <span class="ui">New Playlist</span>, <span class="ui">New Library</span>.</li>
+  <li><span class="ui">Import</span>: songs from a file, from copied text, from PowerPoint, from SongSelect files, pictures, videos, music, a Bible file, free Bibles, or a ProPresenter library (<a class="ch" href="#import">Chapter</a>).</li>
+  <li><span class="ui">Export</span>: save a song, a playlist, the whole library, or slides as PowerPoint or pictures (<a class="ch" href="#export">Chapter</a>).</li>
+  <li><span class="ui">Move to Another Computer</span>: take everything to a new computer (<a class="ch" href="#move">Chapter</a>).</li>
+  <li><span class="ui">Print…</span> prints the song or presentation.</li>
+</ul>
+<figure class="small"><img src="img/menu-edit.webp" alt="The Edit menu."><figcaption>The Edit menu.</figcaption>
+<details class="desc"><summary>What this picture shows</summary><p>The Edit menu: Undo (Ctrl+Z), Redo (Ctrl+Y), Cut, Copy, Paste, Select All, Find in Library (Ctrl+F) and Preferences….</p></details></figure>
+<p><b>Edit</b> has Undo, Redo, Cut, Copy, Paste, <span class="ui">Find in Library</span> (<kbd>Ctrl</kbd>+<kbd>F</kbd>, jumps to the song search box) and <span class="ui">Preferences…</span> (the Settings window).</p>
+<figure class="small"><img src="img/menu-presentation.webp" alt="The Presentation menu."><figcaption>The Presentation menu.</figcaption>
+<details class="desc"><summary>What this picture shows</summary><p>The Presentation menu: Show, Edit Slides (Ctrl+E), Reflow…, Next Slide (→), Previous Slide (←), Clear Slide (B), Clear All (Esc), Edit Song Text….</p></details></figure>
+<p><b>Presentation</b> runs the slides: Show, Edit Slides, Reflow, Next and Previous slide, Clear Slide, Clear All, and <span class="ui">Edit Song Text…</span> (opens the song editor for the song on the screen).</p>
+<p><b>Editor</b> is used inside the slide editor (<a class="ch" href="#editor">Chapter</a>): Add Text Box, Add Image…, Duplicate Object, Delete Object, Close Editor.</p>
+<figure class="small"><img src="img/menu-screens.webp" alt="The Screens menu."><figcaption>The Screens menu.</figcaption>
+<details class="desc"><summary>What this picture shows</summary><p>The Screens menu: Stage Editor, Theme Editor, Props Editor, Mask Editor, Screen Configuration…, Looks…, Audience Screen (with a tick, because it is on), Stage Screen, Identify Screens.</p></details></figure>
+<p><b>Screens</b> sets up the screens: the Stage Editor, Theme Editor, Props Editor, Mask Editor, <span class="ui">Screen Configuration…</span> (<a class="ch" href="#screens">Chapter</a>), <span class="ui">Looks…</span> (<a class="ch" href="#looks">Chapter</a>), switches for the Audience and Stage screens, and <span class="ui">Identify Screens</span> (each screen shows its number).</p>
+<figure class="small"><img src="img/menu-view.webp" alt="The View menu."><figcaption>The View menu.</figcaption>
+<details class="desc"><summary>What this picture shows</summary><p>The View menu: Slide Size (with a small arrow for a list), Grid View, List View, Reset Panel Sizes, Full Screen (F11), Reload Window (Ctrl+R), Restart Beacon (Ctrl+Shift+R).</p></details></figure>
+<p><b>View</b> changes the control window: the size of the slide pictures (Small, Medium, Large), grid or list, <span class="ui">Reset Panel Sizes</span>, <span class="ui">Full Screen</span>, and two rescue commands: <span class="ui">Reload Window</span> (<kbd>Ctrl</kbd>+<kbd>R</kbd>, reloads only the control window while the screens keep showing) and <span class="ui">Restart Beacon</span> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd>).</p>
+<figure class="tiny"><img src="img/menu-window.webp" alt="The Window menu."><figcaption>The Window menu.</figcaption>
+<details class="desc"><summary>What this picture shows</summary><p>The Window menu: Bible, Favorites, Pictures, Videos, Color Pads, Motion Loops, Cameras, Screens, Audio, PowerPoint, Text, then Timers…, Messages…, Props…, then Phones and Tablets (QR codes)…, then Theme….</p></details></figure>
+<p><b>Window</b> opens any panel or window: the Bible, each media tab, Timers, Messages, Props, the Phones and Tablets window and the Theme window.</p>
+<figure class="small"><img src="img/help-menu.webp" alt="The Help menu."><figcaption>The Help menu.</figcaption>
+<details class="desc"><summary>What this picture shows</summary><p>The Help menu: User Guide (F1), Watch Video Tutorials, Hover Notes (with a tick, because the notes are on), Keyboard Shortcuts, Show the Log File, Request a Feature…, Check for Updates…, License…, About Beacon Presenter.</p></details></figure>
+<p><b>Help</b> has this <span class="ui">User Guide</span> (<kbd>F1</kbd>), <span class="ui">Watch Video Tutorials</span> (short videos on YouTube), <span class="ui">Hover Notes</span> (turns the short notes on the buttons on or off), the list of keyboard shortcuts, the log file (for when something goes wrong), <span class="ui">Request a Feature…</span> (<a class="ch" href="#feature">Chapter</a>), <span class="ui">Check for Updates…</span>, <span class="ui">License…</span> and <span class="ui">About Beacon Presenter</span> (<a class="ch" href="#help">Chapter</a>).</p>
+
 </section>
 
-<section id="playlist" data-title="Preparing the service (playlist)">
-  <h2>Preparing the service (the playlist)</h2>
-  <div class="two">
-    <figure class="narrow"><img src="img/playlist.webp" alt="A playlist for a Sunday service"></figure>
-    <div>
-      <p>A playlist is the order of one service: the songs, the Bible reading, the announcements.</p>
-      <ol class="steps">
-        <li>Click <b>Playlist</b> at the top of the left column.</li>
-        <li>Choose the service in the list at the top, or click <b>+</b> for a new playlist. The buttons beside it rename ✎, copy ⧉ and delete 🗑 a playlist.</li>
-        <li>Add songs from the <a href="#songs">Library</a>, verses from the <a href="#bible">Bible</a>, <a href="#text">announcements</a>, <a href="#media">pictures and videos</a> and <a href="#ppt">PowerPoint</a>.</li>
-        <li><b>+ Header</b> adds a title line such as Worship, The Word or Offering, to keep the service easy to follow.</li>
-        <li>Drag the items up or down to change the order. <b>×</b> takes an item out of the playlist (the song stays in the Library).</li>
-      </ol>
-      <div class="tip"><b>Tip:</b> copy last Sunday's playlist with ⧉ and change only what is different.</div>
-    </div>
-  </div>
+<!-- ================= Part 3: Setting up the screens ================= -->
+<section id="projector" data-title="Connecting a projector or TV" data-part="Setting up the screens" data-also="tv hdmi extend duplicate monitor">
+<h2>Connecting a projector or TV</h2>
+<p>Before Beacon Presenter can show anything, the computer must see the projector or TV as a <b>second screen</b> that is <b>separate</b> from the laptop's own screen. This is done once in the computer's own settings.</p>
+<ol class="steps">
+  <li>Connect the projector or TV to the computer with an HDMI cable (or the adapter your laptop needs) and turn it on.</li>
+  <li><b>On Windows:</b> press <kbd>Windows</kbd>+<kbd>P</kbd> and choose <b>Extend</b>. Do not choose “Duplicate”: then the people would see your control window.</li>
+  <li><b>On a Mac:</b> open <span class="ui">System Settings ▸ Displays</span> and make sure the projector is used as a separate display, not “Mirror”.</li>
+  <li>The laptop screen now shows your desktop, and the projector shows an empty desktop. That is correct: Beacon Presenter will fill the projector.</li>
+</ol>
+<div class="why">With “Extend”, the operator's window stays on the laptop and only the slides go to the projector. With “Duplicate” or “Mirror”, the congregation would see everything you do, including menus and mistakes.</div>
+</section>
+<section id="screens" data-title="Screen configuration" data-also="projector tv monitor display output fullscreen full screen">
+<h2>Screen configuration</h2>
+<p>Beacon Presenter has three kinds of screens:</p>
+<ul>
+  <li><b>Audience</b>: the projector or TV for the congregation.</li>
+  <li><b>Stage</b>: a monitor for the people on stage, showing the current slide, the next slide, a clock, timers and messages.</li>
+  <li><b>NDI</b>: a picture sent over the network to a livestream computer (<a class="ch" href="#ndi">Chapter</a>).</li>
+</ul>
+<p>Open the screen setup with <span class="ui">Stage</span> in the toolbar, or <span class="ui">Screens ▸ Screen Configuration…</span>.</p>
+<figure><img src="img/screens.webp" alt="The Screen configuration window."><figcaption>The Screen configuration window.</figcaption>
+<details class="desc"><summary>What this picture shows</summary><p>On the left, a list of screens: Audience (its switch is on, and there is a +) with the entry “Audience, 1680 × 1050 · automatic (a window until a second monitor is connected)”, Stage (switch off, and a +) with a Stage entry, and NDI (switch off, and a +), “None — add one with +”. In the middle, the Audience screen is chosen: a gold box shows the computer's only display, “1”, and there are tabs Hardware, Text, Bible, Colour and Corner Pin. On the Hardware tab: Output “Auto (first other display)”; Output target “Automatic”, with the note “Now: a window, because there is only one monitor. It goes full screen by itself when a second monitor (projector or TV) is connected, and comes on if it was off.”; Resolution / shape “Auto: same shape as the monitor”, a tick box “Play video sound on this screen”, and a tick box “Also send this screen on the network as an NDI® source”. At the bottom left are “Identify: Screens, Outputs” buttons and a red “Delete screen” button; on the right a Live preview with the words that are on the screen now, and a Done button.</p></details></figure>
+<h3>The audience screen</h3>
+<p>In a new installation the audience screen is already on, and it finds the projector by itself. To check it or change it:</p>
+<ol class="steps">
+  <li>Click <span class="ui">Stage</span> in the toolbar.</li>
+  <li>Look at the switch beside <span class="ui">Audience</span>: blue means on. Click it if it is off.</li>
+  <li>Under <span class="ui">Output</span>, choose the projector. <span class="ui">Auto (first other display)</span> uses whichever screen is not the computer's own, which is right in most churches.</li>
+  <li><span class="ui">Output target</span> is <span class="ui">Automatic</span>, which is right for almost every church: the slides fill the projector or TV, and while no second screen is connected they show in a window on the computer's own screen. Connect the projector later, and the audience screen moves there in full screen by itself (and comes on if it was off). <span class="ui">Full screen</span> and <span class="ui">Window</span> keep it the way you choose; <span class="ui">Window</span> is only for trying things out.</li>
+  <li>Not sure which screen is which? Click <span class="ui">Identify: Screens</span>: every screen shows its number for a moment.</li>
+  <li>If you have a stage monitor, do the same for <span class="ui">Stage</span>. Click <span class="ui">Done</span>.</li>
+</ol>
+<p>The tabs change how each screen shows the slides, separately for every screen (audience screens have Text and Bible tabs; stage screens have a Stage Layout tab instead):</p>
+<ul>
+  <li><span class="ui">Hardware</span>: which display, full screen or window, the shape (resolution), video sound, and NDI.</li>
+  <li><span class="ui">Text</span>: the text size and style for this screen (for example bigger words on a far-away screen), and whether this screen shows chords.</li>
+  <li><span class="ui">Bible</span>: how Bible verses look on this screen.</li>
+  <li><span class="ui">Colour</span>: brightness and colour corrections for a projector that looks too dark or too blue.</li>
+  <li><span class="ui">Corner Pin</span>: straightens the picture of a projector that hangs at an angle, by moving each corner of the picture.</li>
+  <li><span class="ui">Stage Layout</span> (stage screens): which stage layout this screen uses (<a class="ch" href="#timers">Chapter</a>).</li>
+</ul>
+<p><b>During the service</b>, the small switches <span class="ui">Audience</span>, <span class="ui">Stage</span> and <span class="ui">NDI</span> above the Live picture turn each screen on and off quickly. The name is green when that screen is on.</p>
+<div class="tip">If you have two projectors (for example left and right of the stage), click <span class="ui">+</span> beside Audience to add a second audience screen. Each one can have its own output, text size and corner pin.</div>
+</section>
+<section id="looks" data-title="Looks and masks" data-also="layers mask">
+<h2>Looks and masks</h2>
+<p>A <b>Look</b> decides which layers appear on each screen. For example, the livestream (NDI) may need the words without the background picture, or the stage screen may not need the props. The <span class="ui">Default</span> look shows everything on every screen.</p>
+<figure><img src="img/looks.webp" alt="The Looks window."><figcaption>The Looks window.</figcaption>
+<details class="desc"><summary>What this picture shows</summary><p>On the left, “Live: Default” and “Presets” with one preset “Default” marked LIVE. In the middle, for the Audience screen: Mask (none, Choose picture…), and switches for Messages &amp; timers, Props, Slide, Media (pictures &amp; video) and Video input (camera / capture), all on. Below, the same for the Stage screen. On the right, a Live preview of a slide of Amazing Grace. Text at the bottom explains that a Look chooses which layers appear on each screen, for example a Sermon look with no Media on the NDI feed.</p></details></figure>
+<ol class="steps">
+  <li>Open <span class="ui">Screens ▸ Looks…</span>.</li>
+  <li>Click <span class="ui">+</span> beside <span class="ui">Presets</span> to make a new look and give it a name (for example “Livestream”).</li>
+  <li>For each screen, switch the layers on or off: Messages &amp; timers, Props, Slide (the words), Media (backgrounds), Video input (cameras). A <span class="ui">Mask</span> picture can hide part of a screen.</li>
+  <li>Choose the look during the service in the <span class="ui">Look</span> menu under the Live picture.</li>
+</ol>
+
 </section>
 
-<section id="service" data-title="Running the service">
-  <h2>Running the service</h2>
-  <ol class="steps">
-    <li>Make sure <b>Show</b> is chosen in the toolbar.</li>
-    <li>Click an item in the playlist. Its slides appear in the middle; nothing is on the screen yet.</li>
-    <li>Click a slide: it goes on the screen at once. It has a red frame while it is live.</li>
-    <li>Go on with <b>Next ▸</b>, the <kbd>→</kbd> key or the <kbd>Space</kbd> bar. Back with <b>◂ Prev</b> or <kbd>←</kbd>.
-      After the last slide, <b>NEXT</b> under the slides shows what comes after in the playlist.</li>
-  </ol>
-  <figure><img src="img/slides.webp" alt="The slides of a song, the second one on the screen"></figure>
-  <div class="two">
-    <figure class="narrow"><img src="img/live.webp" alt="The Live picture, the Clear buttons and Prev / Next"></figure>
-    <div>
-      <ol class="parts">
-        <li><b>Live:</b> what the people see now.</li>
-        <li><b>Clear All</b> (<kbd>Esc</kbd>) takes everything off the screen.</li>
-        <li><b>Clear Slide</b> (<kbd>B</kbd>) takes only the words away; the background stays.
-          The small buttons between them clear one thing each: the music (it fades out), the messages, the props, the timers, the background picture or video, and the camera.</li>
-        <li><b>Look</b> chooses which layers each screen shows (for example a mask, or the camera).</li>
-        <li><b>◂ Prev / Next ▸</b>: the previous and next slide.</li>
-      </ol>
-      <p>Below them: the <b>Audio</b> player (volume, output, fade out), the <b>Screens</b> that are on, and the <b>Stage msg</b> box, a short message only the stage screen shows ("5 minutes left").</p>
-    </div>
-  </div>
-  <div class="tip"><b>Auto-advance</b> (above the slides) moves to the next slide by itself every few seconds, with <b>loop</b> to start again: good for announcements before the service.</div>
+<!-- ================= Part 4: Songs ================= -->
+<section id="library" data-title="The Library" data-part="Songs">
+<h2>The Library</h2>
+<p>The <b>Library</b> holds every song on this computer. Click <span class="ui">Library</span> at the top of the left column to see it.</p>
+<figure class="tiny"><img src="img/library.webp" alt="The Library with six songs."><figcaption>The Library with six songs.</figcaption>
+<details class="desc"><summary>What this picture shows</summary><p>The left column on the Library tab. At the top, “LIBRARIES” with one library “Default” and a + button. Then “6 SONGS” with a gold “+ Song” button, and the list: Amazing Grace (John Newton), Blessed Assurance (Fanny Crosby), Holy, Holy, Holy (Reginald Heber), It Is Well with My Soul (Horatio G. Spafford), Rock of Ages (Augustus Toplady), What a Friend We Have in Jesus. Each line has a + and a pencil. At the bottom: a search box “Find a song (title, words, author)”, and the media list.</p></details></figure>
+<ul>
+  <li><b>Find a song:</b> type in the box <span class="ui">Find a song</span> at the bottom of the list. You can type part of the title, some words from the song, or the author. <kbd>Ctrl</kbd>+<kbd>F</kbd> jumps to this box.</li>
+  <li><b>Put a song in the playlist:</b> click <span class="ui">+</span> beside it, or drag it onto the playlist.</li>
+  <li><b>Change a song:</b> click the pencil <span class="ui">✎</span> beside it.</li>
+  <li><b>A new song:</b> click <span class="ui">+ Song</span>.</li>
+  <li><b>More libraries:</b> click <span class="ui">+</span> beside LIBRARIES (for example one library for English songs and one for Hiligaynon or Tagalog songs).</li>
+</ul>
+<div class="tip">Clicking a song in the Library shows its slides in the middle without adding it to the playlist. That is a quick way to check a song, or to show a song the leader starts without warning.</div>
+</section>
+<section id="new-song" data-title="Typing a new song" data-also="lyrics write make create hymn">
+<h2>Typing a new song</h2>
+<p>Click <span class="ui">+ Song</span> in the Library (or <span class="ui">File ▸ New Presentation</span>, <kbd>Ctrl</kbd>+<kbd>N</kbd>). The song editor opens.</p>
+<figure><img src="img/song-editor.webp" alt="The song editor with “Amazing Grace”."><figcaption>The song editor with “Amazing Grace”.</figcaption>
+<details class="desc"><summary>What this picture shows</summary><p>The “Edit song” window. At the top: Title “Amazing Grace”, Artist / author “John Newton”, Key (empty, e.g. G) with ♭ and ♯ buttons and a Convert button, and Folder “(none)”. Under “Groups” is a short help line: each group is a verse, chorus, etc.; a blank line inside a group starts a new slide; Ctrl+Enter starts a new slide at the cursor; Ctrl+Z undo; Ctrl+S save; chords go inside the words in square brackets, for example [G]Amazing [C]grace. Then the groups: “Verse 1” (1 slide) with the words containing chords like A[G]mazing grace! How [C]sweet the [G]sound; “Verse 2” and “Verse 3” with plain words. Each group has small buttons on the right (move up, move down, copy, colour, delete). At the bottom: a red “Delete song” button, “Cancel” and a gold “Save”.</p></details></figure>
+<ol class="steps">
+  <li>Type the <span class="ui">Title</span> and the <span class="ui">Artist / author</span>. (The author helps you find the song later.)</li>
+  <li>Each <b>group</b> is one part of the song. Type its name in the box above its words: Verse 1, Chorus, Verse 2, Bridge…</li>
+  <li>Type or paste the words of the group. A <b>blank line</b> inside a group starts a <b>new slide</b>. <kbd>Ctrl</kbd>+<kbd>Enter</kbd> does the same at the cursor.</li>
+  <li>Add the next group with the button under the last group, and repeat for each part.</li>
+  <li>Have the whole song as text (for example from a website or an email)? Use <span class="ui">Paste whole lyrics…</span>, paste everything, then <span class="ui">Create groups from this text</span>. Lines such as “Verse 1” or “Chorus” in the text become group names.</li>
+  <li>Click <span class="ui">Save</span> (or <kbd>Ctrl</kbd>+<kbd>S</kbd>).</li>
+</ol>
+<div class="tip">How many lines per slide? Two to four short lines read best from the back of the room. If a slide is too full, put a blank line in the middle of it to split it in two.</div>
+</section>
+<section id="groups" data-title="Groups, slides, arrangements and chords" data-also="verse chorus bridge chord key transpose order">
+<h2>Groups, slides, arrangements and chords</h2>
+<h3>Why groups matter</h3>
+<p>A chorus is often sung several times. With groups you type the chorus <b>once</b>, and the <b>arrangement</b> says when it comes back. If you correct a word in the chorus, it is correct everywhere.</p>
+<h3>Arrangements</h3>
+<p>An arrangement is the order of the groups, for example: Verse 1, Chorus, Verse 2, Chorus, Verse 3, Chorus, Chorus. Make one in the song editor and choose it in the <span class="ui">Arrangement</span> menu above the slides. A song can keep several arrangements, so the same song can be sung short at a prayer meeting and long on Sunday.</p>
+<h3>Chords</h3>
+<p>Chords go <b>inside the words</b> in square brackets, just before the syllable where the chord changes: <b>A[G]mazing [C]grace, how [G]sweet the sound</b>. The congregation <b>never</b> sees chords. Only screens set to show chords (Screen configuration ▸ the screen ▸ Text ▸ “Show chords on this screen”) and the musicians' phones and tablets (<a class="ch" href="#phones">Chapter</a>) show them.</p>
+<p>The <span class="ui">♭</span> and <span class="ui">♯</span> buttons change the key of the whole song (all chords move together). <span class="ui">Key</span> records the key the song is written in.</p>
+<h3>Colours</h3>
+<p>Each group has a colour (the bar under its slides). The colour button on each group changes it. Many churches use one colour for verses, another for choruses and another for bridges, so the operator can see the shape of the song at a glance.</p>
+</section>
+<section id="import" data-title="Bringing in songs" data-also="copy paste songselect ccli propresenter lyrics">
+<h2>Bringing in songs</h2>
+<p>You do not have to type every song. <span class="ui">File ▸ Import</span> brings songs in from:</p>
+<ul>
+  <li><span class="ui">File…</span>: text files and Beacon song files.</li>
+  <li><span class="ui">Text from Clipboard…</span>: text you copied from anywhere (a website, a document, an email).</li>
+  <li><span class="ui">PowerPoint…</span>: a PowerPoint file turned into slides.</li>
+  <li><span class="ui">SongSelect…</span>: song files downloaded from CCLI SongSelect (if your church has a SongSelect licence).</li>
+  <li><span class="ui">ProPresenter Library…</span>: songs from a church that used ProPresenter before.</li>
+</ul>
+<h3>Example: importing a song you copied</h3>
+<ol class="steps">
+  <li>Copy the song words (select them and press <kbd>Ctrl</kbd>+<kbd>C</kbd>).</li>
+  <li>In Beacon Presenter choose <span class="ui">File ▸ Import ▸ Text from Clipboard…</span>. The words appear in the Import window, and the first line is used as the title.</li>
+  <li>Check the <span class="ui">Title</span>. Under <span class="ui">Parsing</span>, choose how slides are made (by blank lines, or a fixed number of lines per slide).</li>
+  <li>Under <span class="ui">Destination</span>, choose the library and, if you like, a playlist to add the song to at once.</li>
+  <li>Click <span class="ui">Import</span>.</li>
+</ol>
+<figure class="small"><img src="img/import-text.webp" alt="The Import window with a pasted hymn."><figcaption>The Import window with a pasted hymn.</figcaption>
+<details class="desc"><summary>What this picture shows</summary><p>The “Import” window. A Text box contains the words of “Great Is Thy Faithfulness”: the title, then “Verse 1” and its lines (the Chorus is further down). Title: Great Is Thy Faithfulness. Parsing: “Slides delimited by: Line Break” and “2 line(s) per slide”. Presentation: Size 1920 × 1080, Theme Default. Destination: Library Default, Playlist None. Buttons: Edit, Cancel, and a gold Import.</p></details></figure>
+<div class="warn">Song words are usually protected by copyright. Show only songs your church has the right to use (for example with a CCLI licence), or songs in the public domain such as old hymns.</div>
+</section>
+<section id="reflow" data-title="Reflow: changing all the words at once">
+<h2>Reflow: changing all the words at once</h2>
+<p><span class="ui">Reflow</span> in the toolbar opens the whole text of the song (or text item) in one box, to change many slides at once. A line in square brackets such as <b>[Chorus]</b> starts a group; a blank line starts a new slide. Pictures and backgrounds you set on groups are kept.</p>
+<figure class="small"><img src="img/reflow.webp" alt="Reflow for “Amazing Grace”."><figcaption>Reflow for “Amazing Grace”.</figcaption>
+<details class="desc"><summary>What this picture shows</summary><p>The “Reflow — Amazing Grace” window: one large text box with [Verse 2], [Verse 3] and [Verse 4], each followed by four lines of the hymn. At the bottom: “4 groups”, Cancel and a gold Apply.</p></details></figure>
+<div class="tip">Reflow is the fastest way to fix a song that was split badly, for example slides with too many lines: put blank lines where new slides should start and click <span class="ui">Apply</span>.</div>
+</section>
+<section id="export" data-title="Exporting and printing">
+<h2>Exporting and printing</h2>
+<figure class="small"><img src="img/menu-file-export.webp" alt="File ▸ Export."><figcaption>File ▸ Export.</figcaption>
+<details class="desc"><summary>What this picture shows</summary><p>The File menu with Export open: Presentation as Text…, Presentation as Beacon Song File…, Playlist…, Library (all songs)…, Slides to PowerPoint or Pictures….</p></details></figure>
+<ul>
+  <li><span class="ui">Presentation as Text…</span> saves the words of a song as a text file.</li>
+  <li><span class="ui">Presentation as Beacon Song File…</span> saves one song to give to another Beacon Presenter.</li>
+  <li><span class="ui">Playlist…</span> saves a whole service (with its songs) for another computer.</li>
+  <li><span class="ui">Library (all songs)…</span> saves every song.</li>
+  <li><span class="ui">Slides to PowerPoint or Pictures…</span> makes a PowerPoint file, or one picture per slide, that looks exactly like the audience screen.</li>
+</ul>
+<figure class="small"><img src="img/export-slides.webp" alt="Export slides to PowerPoint or pictures."><figcaption>Export slides to PowerPoint or pictures.</figcaption>
+<details class="desc"><summary>What this picture shows</summary><p>The “Export slides” window. A short explanation: PowerPoint makes one picture of each slide so it looks the same on any computer; Pictures makes one PNG (1920 × 1080) per slide. A choice between the playlist “Sunday Service” (14 slides) and the open presentation “Amazing Grace” (4 slides). “14 of 14 slides ticked” with All and None buttons, and a list of every slide with a tick box, grouped by item: Amazing Grace, Blessed Assurance, It Is Well with My Soul, Welcome. At the bottom: PowerPoint (.pptx) or Pictures (PNG), Close and Export.</p></details></figure>
+<p><span class="ui">File ▸ Print…</span> (<kbd>Ctrl</kbd>+<kbd>P</kbd>) prints the words of the song on the screen, for example for the singers.</p>
+
 </section>
 
-<section id="bible" data-title="Bible verses">
-  <h2>Bible verses</h2>
-  <figure><img src="img/bible.webp" alt="The Bible panel with John 3:16-17"></figure>
-  <ol class="steps">
-    <li>Click <b>Bible</b> in the toolbar.</li>
-    <li>Type the start of the book, a space, the chapter, a space and the verses, for example <code>john 3 16-17</code>, then press <kbd>Enter</kbd>. The book lights up as you type; the Space bar chooses it.
-      The verses go on the screen at once. You can also click the book, the chapter and the verses.</li>
-    <li>To keep it for the service instead, click <b>+ Add to playlist</b> (it is not shown yet). <b>▶ Show on screen</b> shows it without adding it.</li>
-  </ol>
-  <ul>
-    <li><b>One verse per slide</b>: tick it for long readings; untick it to put the verses together.</li>
-    <li><b>2nd version</b> shows the same verse in a second Bible under the first, for two languages (for example English and Hiligaynon).</li>
-    <li><b>Version ▾</b> lists every Bible. Click ☆ beside a version to keep it on the strip for one click.</li>
-    <li><b>🔍 Words</b> finds verses by their words (“love one another”), in the whole Bible, one Testament or one book.</li>
-    <li><b>🅰 Style…</b> sets the font, size, colour and reference of the verses on the screen.</li>
-    <li>More Bibles: <b>Settings ▸ Bible ▸ Import Bible file…</b> (VideoPsalm <code>.vpc</code> or <code>.sqlite3</code> files). Use only Bibles your church has the right to use.</li>
-    <li><b>Get more Bibles…</b> (at the bottom of <b>All versions</b>, or File ▸ Import): free Bibles (public domain or an open licence) to add with one click: <b>Add</b> downloads it once, then it works without the internet. A version that is not there: type its name and your email address (so the church can write to you) under <b>Ask for another version</b> and click <b>Check and Ask</b>. Beacon looks first in your versions and in the free list (then it is added at once); otherwise the request is sent. When the version is added, it comes to Beacon by itself with the message “… was added to your Bible versions.” Copyrighted versions (NIV, ESV, NLT, NKJV, NASB, AMP, MSG…) cannot be sent: Beacon says so at once, with the reason.</li>
-  </ul>
-  <p class="note">The public edition comes with free Bibles only (KJV, ASV, Ang Dating Biblia 1905 and the Greek texts). Their credits are in <b>Help ▸ About Beacon Presenter</b>.</p>
+<!-- ================= Part 5: The Bible ================= -->
+<section id="bible" data-title="Showing Bible verses" data-part="The Bible" data-also="scripture passage reading verse">
+<h2>Showing Bible verses</h2>
+<p>Click <span class="ui">Bible</span> in the toolbar. The Bible panel opens in the middle of the window.</p>
+<figure><img src="img/bible.webp" alt="The Bible panel with John 3:16-17."><figcaption>The Bible panel with John 3:16-17.</figcaption>
+<details class="desc"><summary>What this picture shows</summary><p>The Bible panel. At the top: a box with “John 3:16-17” typed, a “Words” button, a clear ✕ and Settings. A note says there are no favourite versions yet. Below, three columns: the books of the Bible as coloured buttons (Song of Songs, Isaiah, Jeremiah… Matthew, Mark, Luke, John highlighted…), the CHAPTER numbers (3 highlighted) and the VERSE numbers (16 and 17 highlighted). On the right, “John 3:16-17 (KJV)” with verse 16 “For God so loved the world, that he gave his only begotten Son…” and verse 17 “For God sent not his Son into the world to condemn the world…”, both highlighted in blue. A “KJV ▾ All versions” button sits above them.</p></details></figure>
+<h3>The fastest way: type the reference</h3>
+<ol class="steps">
+  <li>Click <span class="ui">Bible</span> in the toolbar.</li>
+  <li>Type the start of the book name, a space, the chapter, a space and the verses: <b>john 3 16-17</b>, then press <kbd>Enter</kbd>. You do not need capital letters or the colon. The book lights up as you type; the Space bar chooses the lit book.</li>
+  <li>The verses go on the screen at once.</li>
+</ol>
+<p>You can also click the book, then the chapter, then the verse (hold <kbd>Shift</kbd> and click a second verse to choose several).</p>
+<h3>Keep it for later, or show it now</h3>
+<ul>
+  <li><span class="ui">+ Add to playlist</span> keeps the reading in the playlist for the service. Nothing is shown yet. This is what you do when preparing.</li>
+  <li><span class="ui">▶ Show on screen</span> shows it now without adding it to the playlist. This is what you do when the preacher reads a verse that was not planned.</li>
+</ul>
+<h3>Other choices</h3>
+<ul>
+  <li><span class="ui">One verse per slide</span>: tick it for long readings (each verse its own slide); untick it to put several verses on one slide.</li>
+  <li><span class="ui">2nd version</span>: shows the same verse in a second Bible under the first, for a service in two languages (for example English with Ang Dating Biblia 1905). <span class="ui">Up and down</span> or side by side chooses how they are placed.</li>
+  <li><span class="ui">Version ▾ / All versions</span> lists every Bible on the computer. Click <span class="ui">☆</span> beside a version to keep it on the strip for one click.</li>
+  <li><span class="ui">🔍 Words</span> finds verses by their words (“love one another”) in the whole Bible, one Testament or one book. It works in Bibles you imported yourself (<a class="ch" href="#more-bibles">Chapter</a>).</li>
+</ul>
+<p>Here is a Bible reading on the screen, run from the playlist:</p>
+<figure><img src="img/main-bible-live.webp" alt="The reading John 3:16-17 live from the playlist."><figcaption>The reading John 3:16-17 live from the playlist.</figcaption>
+<details class="desc"><summary>What this picture shows</summary><p>The main window with the playlist item “John 3:16-17” chosen (at the bottom of the playlist, under THE WORD). The middle shows two slides: verse 16 and verse 17, each with the reference “JOHN 3:16 · KJV” or “JOHN 3:17 · KJV” in gold under the words. The second slide has a red frame and appears in the Live picture at the top right: “For God sent not his Son into the world to condemn the world; but that the world through him might be saved. JOHN 3:17 · KJV”.</p></details></figure>
+<div class="try">Click <span class="ui">Bible</span>, type <b>ps 23 1-3</b> and press Enter. Then type <b>rom 8 28</b> and press Enter. Notice how fast you can change verses when a preacher jumps around.</div>
+</section>
+<section id="bible-style" data-title="How the verses look">
+<h2>How the verses look</h2>
+<p><span class="ui">🅰 Style…</span> in the Bible panel opens the Bible verse style window: the background behind verses, the font, size and colour of the verse text, a band (a coloured bar behind the words), how the reference looks, and how the second version looks.</p>
+<figure><img src="img/bible-style.webp" alt="The Bible verse style window."><figcaption>The Bible verse style window.</figcaption>
+<details class="desc"><summary>What this picture shows</summary><p>The “Bible verse style” window. On the left: General, Verse text, Band, Reference, Second version. The General page shows “Background for Bible verses: None (the slide / theme background)”, “Theme for Bible verses: Same as the lyrics / presentation theme”, and a tick box “Use this style for Bible verses”. On the right, a Live preview: “For God so loved the world, that He gave His only begotten Son.” with “JOHN 3:16 · KJV” in gold. Buttons Reset and Done.</p></details></figure>
+<div class="tip">Many churches give Bible verses a different background from songs, so people notice “this is God's Word”. Set it once here and every reading gets it.</div>
+</section>
+<section id="more-bibles" data-title="More Bibles" data-also="translation version niv esv tagalog download">
+<h2>More Bibles</h2>
+<p>Beacon Presenter comes with free Bibles: <b>KJV</b> (King James Version), <b>ASV</b> (American Standard Version), <b>ADB1905</b> (Ang Dating Biblia 1905, Tagalog), and the Greek New Testament texts <b>SBLGNT</b> and <b>TR1550</b>. There are two ways to add more.</p>
+<h3>Get more Bibles (free, one click)</h3>
+<p>Choose <span class="ui">File ▸ Import ▸ Get more Bibles…</span> (or <span class="ui">Get more Bibles…</span> at the bottom of All versions). A list of free Bibles appears: public domain Bibles and Bibles with an open licence, put online by the church that makes Beacon Presenter.</p>
+<figure><img src="img/bibles.webp" alt="Get more Bibles: the free list."><figcaption>Get more Bibles: the free list.</figcaption>
+<details class="desc"><summary>What this picture shows</summary><p>The “Get more Bibles” window. A line explains that these are free Bibles, downloaded once with Add, then working without the internet. A search box “Search the free Bibles…”. A list: BBE Bible in Basic English · English; LSG Louis Segond 1910 · Français; RVR1909 Reina-Valera 1909 · Español; WEB World English Bible · English; YLT Young's Literal Translation · English. Each says “Public domain · 4.0 MB” and has a blue Add button. Below is the section “Ask for another version” with boxes Version, Language and Your email (needed), a Note box and a gold “Check and Ask” button. A line at the bottom says that only free versions can be sent; copyrighted versions (NIV, ESV, NLT, NKJV, NASB, AMP, MSG…) need the publisher's permission.</p></details></figure>
+<ol class="steps">
+  <li>Click <span class="ui">Add</span> beside the Bible you want. It is downloaded once (about 4 MB) and checked; then it works without the internet.</li>
+  <li>The new version appears in <span class="ui">All versions</span> in the Bible panel. Its credit appears in <span class="ui">Help ▸ About Beacon Presenter</span>.</li>
+</ol>
+<h3>Ask for a version that is not in the list</h3>
+<figure><img src="img/bibles-ask.webp" alt="Asking for another version."><figcaption>Asking for another version.</figcaption>
+<details class="desc"><summary>What this picture shows</summary><p>The same window with the “Ask for another version” boxes filled in: Version “Tagalog Ang Biblia 1905”, Language empty, Your email “secretary@ourchurch.org”, Note “For our Filipino service”. The gold “Check and Ask” button is ready to click.</p></details></figure>
+<ol class="steps">
+  <li>Under <span class="ui">Ask for another version</span>, type the name of the version (and its language if you like).</li>
+  <li>Type <b>your email address</b>. It is needed, so the church can write to you about this Bible. It is remembered for next time.</li>
+  <li>Click <span class="ui">Check and Ask</span>. Beacon Presenter first looks on your computer and in the free list. If it finds the version there, it is added at once.</li>
+  <li>If the version is copyrighted (NIV, ESV, NLT, NKJV, NASB, AMP, MSG, MBB and others), Beacon Presenter says at once that it cannot be sent, and why.</li>
+  <li>Otherwise the request is sent. When the church adds the Bible, it comes to your computer by itself with the message “… was added to your Bible versions”.</li>
+</ol>
+<h3>Importing your own Bible file</h3>
+<p>If your church has the right to use a Bible and has it as a file (VideoPsalm <b>.vpc</b> or <b>.sqlite3</b>), choose <span class="ui">Settings ▸ Bible ▸ Import Bible file…</span> (or <span class="ui">File ▸ Import ▸ Bible…</span>).</p>
+<figure><img src="img/settings-bible.webp" alt="Settings ▸ Bible."><figcaption>Settings ▸ Bible.</figcaption>
+<details class="desc"><summary>What this picture shows</summary><p>The Settings window on the Bible page: “Default version: King James Version (KJV)”, a gold “Import Bible file…” button with the note “Choose .vpc (VideoPsalm) or .sqlite3 Bible files”, a “Get more Bibles…” button with the note “Free Bibles to add with one click, or ask for another version”, and “Manage imported Bibles”.</p></details></figure>
+<div class="warn">Use only Bibles your church has the right to use. Most modern translations are copyrighted and their publishers do not allow them to be shared.</div>
+
 </section>
 
-<section id="media" data-title="Pictures, videos and cameras">
-  <h2>Pictures, videos and cameras</h2>
-  <figure><img src="img/pictures.webp" alt="The Pictures panel with a picture's right-click menu"></figure>
-  <ol class="steps">
-    <li>Choose <b>Pictures</b> (or <b>Videos</b>) in the Media list on the left.</li>
-    <li>Click <b>+ Pictures</b> or <b>+ Folder</b> to bring them in. <b>+ New folder</b> keeps them in order; drag a picture onto a folder to file it.</li>
-    <li><b>Right-click</b> a picture for everything you can do with it:
-      <ul>
-        <li><b>Use as background ▸</b> this slide, its group, the whole presentation, or all slides.</li>
-        <li><b>Default background ▸</b> the background every song (or every Bible verse) gets unless it has its own.</li>
-        <li><b>Add to Playlist</b> (a picture or video as its own item), <b>Add to Favorites</b> ★, <b>Move to folder</b>.</li>
-      </ul>
-    </li>
-    <li><b>Double-click</b> a picture, video or camera to keep it behind every slide that has no background of its own. Double-click again to stop.</li>
-  </ol>
-  <ul>
-    <li><b>Remove bg from:</b> Slide, Presentation or Everything takes a background off again.</li>
-    <li><b>+ Slideshow…</b> turns pictures into slides that move on by themselves (announcements).</li>
-    <li><b>Cameras</b> shows the cameras and capture cards, and NDI sources on the network. <b>Screens</b> shows another window or display (for example a video call); ▣ <b>Region…</b> shows only part of it.</li>
-    <li>Videos in a format the computer cannot play are changed into one it can, once, in the background.</li>
-  </ul>
+<!-- ================= Part 6: Preparing the service ================= -->
+<section id="playlist" data-title="The playlist" data-part="Preparing the service" data-also="service order">
+<h2>The playlist</h2>
+<p>A <b>playlist</b> is the order of one service: the songs, the Bible readings, the announcements, the pictures, videos and PowerPoint files, in the order they will be shown. Preparing a good playlist is the most important thing you can do to have a calm service.</p>
+<figure class="tiny"><img src="img/playlist.webp" alt="The playlist “Sunday Service”."><figcaption>The playlist “Sunday Service”.</figcaption>
+<details class="desc"><summary>What this picture shows</summary><p>The Playlist tab. At the top, the playlist menu “Sunday Service” and buttons: + (new playlist), ✎ (rename), ⧉ (copy) and a bin (delete). Then “5 ITEMS” with “+ Header” and a gold “+ Song” button. The list: the header WORSHIP, then Amazing Grace (highlighted), Blessed Assurance and It Is Well with My Soul; the header ANNOUNCEMENTS with Welcome; the header THE WORD with John 3:16-17. Each line has an × on the right.</p></details></figure>
+<ol class="steps">
+  <li>Click <span class="ui">Playlist</span> at the top of the left column.</li>
+  <li>Choose the service in the menu at the top, or click <span class="ui">+</span> for a new playlist and give it a name (for example “Sunday Service, 14 December”).</li>
+  <li>Add headers with <span class="ui">+ Header</span>: for example WORSHIP, ANNOUNCEMENTS, THE WORD, OFFERING, CLOSING.</li>
+  <li>Add songs from the Library (<span class="ui">+</span> beside a song, or drag it), Bible readings from the Bible panel (<span class="ui">+ Add to playlist</span>), announcements (<a class="ch" href="#text">Chapter</a>), pictures, videos and PowerPoint files (right-click ▸ <span class="ui">Add to Playlist</span>).</li>
+  <li>Drag items up or down to change the order.</li>
+  <li><span class="ui">×</span> takes an item out of the playlist. The song stays in the Library.</li>
+</ol>
+<div class="tip">Copy last Sunday's playlist with <span class="ui">⧉</span> and change only what is different. The buttons beside the playlist menu rename (<span class="ui">✎</span>), copy (<span class="ui">⧉</span>) and delete (<span class="ui">🗑</span>) a playlist.</div>
+<div class="why">During the service you will be listening, watching and clicking at the same time. With a complete playlist in the right order, you only need <kbd>→</kbd>. Without one, you will be searching while everyone waits.</div>
+</section>
+<section id="text" data-title="Announcements (text slides)" data-also="announcement welcome notice slides">
+<h2>Announcements (text slides)</h2>
+<p>Announcements are made as <b>text slides</b>. Choose <span class="ui">Text</span> in the media list (or click <span class="ui">Text</span> in the toolbar).</p>
+<figure><img src="img/text.webp" alt="Typing an announcement."><figcaption>Typing an announcement.</figcaption>
+<details class="desc"><summary>What this picture shows</summary><p>The media panel on the Text tab: a box with “Youth Fellowship / Saturday, 3:00 PM” and more lines, a title box “This week”, and a gold “Add to playlist” button.</p></details></figure>
+<ol class="steps">
+  <li>Type the announcement in the big box. A <b>blank line</b> starts a new slide.</li>
+  <li>Give it a title if you like (it is the name in the playlist).</li>
+  <li>Click <span class="ui">Add to playlist</span>.</li>
+</ol>
+<figure><img src="img/main-text-live.webp" alt="An announcement on the screen."><figcaption>An announcement on the screen.</figcaption>
+<details class="desc"><summary>What this picture shows</summary><p>The playlist item “Welcome” is chosen. Its two slides are in the middle: “Welcome to our Sunday Service / Please set your phone to silent” and “Prayer Meeting / Friday, 7:00 PM”; the second has a red frame and is in the Live picture. Under them, NEXT shows John 3:16-17. The media panel at the bottom is on the Text tab.</p></details></figure>
+<p>To change the words later, choose the item in the playlist and click <span class="ui">Reflow</span>, or right-click one slide ▸ <span class="ui">Quick Edit</span>. Double-clicking a slide opens it in the slide editor to change its look.</p>
+<div class="tip">Before the service, choose the announcements item, tick <span class="ui">Auto-advance</span> above the slides (for example every 8 seconds) and <span class="ui">loop</span>, and click the first slide. The announcements then go round by themselves while people arrive.</div>
+</section>
+<section id="pictures" data-title="Pictures and backgrounds" data-also="image photo background wallpaper">
+<h2>Pictures and backgrounds</h2>
+<p>No pictures yet? <b>Color Pads</b> and <b>Motion Loops</b> are ready to use (<a class="ch" href="#pads">Chapter</a>). To use your own, choose <span class="ui">Pictures</span> in the media list. Click <span class="ui">+ Pictures</span> or <span class="ui">+ Folder</span> to bring pictures in from the computer. <span class="ui">+ New folder</span> keeps them in order; drag a picture onto a folder to file it.</p>
+<figure><img src="img/pictures.webp" alt="A picture's right-click menu."><figcaption>A picture's right-click menu.</figcaption>
+<details class="desc"><summary>What this picture shows</summary><p>The main window with the media panel on Pictures. Six background pictures are shown. A menu has opened over one of them with: Add to Playlist, Play to live (same as double-click), Add to Favorites, Move to folder, Default background, Use as background, Remove from Media.</p></details></figure>
+<p><b>Right-click a picture</b> for everything you can do with it:</p>
+<ul>
+  <li><span class="ui">Use as background ▸</span> this slide, its group, the whole presentation, or all slides.</li>
+  <li><span class="ui">Default background ▸</span> the background every song (or every Bible verse) gets unless it has its own.</li>
+  <li><span class="ui">Add to Playlist</span> (the picture as its own item, for example a poster), <span class="ui">Add to Favorites</span>, <span class="ui">Move to folder</span>, <span class="ui">Remove from Media</span>.</li>
+  <li><span class="ui">Play to live</span> (or double-click) keeps the picture behind every slide that has no background of its own. Double-click again to stop.</li>
+</ul>
+<p><span class="ui">Remove bg from: Slide, Presentation or Everything</span> (above the pictures) takes a background off again. <span class="ui">+ Slideshow…</span> turns several pictures into slides that move on by themselves.</p>
+<div class="tip">Choose calm, dark backgrounds for song words. Busy or bright pictures make words hard to read. The theme's text shadow (<a class="ch" href="#theme">Chapter</a>) helps too.</div>
+</section>
+<section id="pads" data-title="Color Pads and Motion Loops" data-also="colour color background moving video loop">
+<h2>Color Pads and Motion Loops</h2>
+<p>Beacon Presenter comes with backgrounds you can use at once, so you do not need your own pictures or videos to start. Both are in the media list on the left.</p>
+<h3>Color Pads</h3>
+<figure><img src="img/tab-colors.webp" alt="The Color Pads."><figcaption>The Color Pads.</figcaption>
+<details class="desc"><summary>What this picture shows</summary><p>the media panel on Color Pads: a gold “+ New color pad” button and “Restore ready-made pads”, a short help text, and the pads as coloured tiles with their names: Black, Beacon Navy, Royal Blue, Deep Purple, Maroon and Forest Green. More pads are in the rows below, one colour each or two colours blending.</p></details></figure>
+<p>A <b>color pad</b> is a plain colour, two colours blending into each other, or a soft glow in the middle. Use one like a picture:</p>
+<ul>
+  <li><b>Double-click</b> a pad to keep it behind every slide that has no background of its own. Double-click again to stop.</li>
+  <li>The buttons under a pad put it behind the slide, the presentation or all slides. <b>Right-click</b> it for the same choices, and for <span class="ui">Default background ▸</span> (every song, or every Bible verse).</li>
+</ul>
+<p>To change a pad or make your own:</p>
+<figure class="small"><img src="img/pad-edit.webp" alt="Changing a color pad."><figcaption>Changing a color pad.</figcaption>
+<details class="desc"><summary>What this picture shows</summary><p>the “Change color pad” window: a small picture of the pad (dark blue going to black), Name “Navy Night”, Style “Two colours, blending”, First colour (dark blue), Second colour (black), Direction “Top to bottom”, and the buttons Cancel and Save.</p></details></figure>
+<ol class="steps">
+  <li>Click <span class="ui">✎</span> under a pad (or right-click it ▸ <span class="ui">Edit color pad…</span>). For a new one, click <span class="ui">+ New color pad</span> above the pads.</li>
+  <li>Give it a name, choose its style (one colour, two colours blending, or a glow in the middle), its colours, and the direction of the blend. The picture at the top shows how it will look on the screen.</li>
+  <li>Click <span class="ui">Save</span>. Slides that already use the pad keep their old colours; use the pad on them again to change them too.</li>
+</ol>
+<p>Right-click a pad to make a copy of it (<span class="ui">Duplicate color pad</span>) or to delete it. <span class="ui">Restore ready-made pads</span> brings back the ready-made pads you deleted; your own pads stay.</p>
+<h3>Motion Loops</h3>
+<figure><img src="img/tab-motion.webp" alt="The Motion Loops."><figcaption>The Motion Loops.</figcaption>
+<details class="desc"><summary>What this picture shows</summary><p>the media panel on Motion Loops: a short help text, and the eight moving backgrounds with a play sign on each: Gold Bokeh (soft golden lights), Light Rays, Color Flow (purple and blue), Silk Waves, Aurora (green light over hills) and Starry Night; in the second row Blue Dust and Cross Glow (a cross in golden light).</p></details></figure>
+<p><b>Motion Loops</b> are eight moving backgrounds made for Beacon Presenter: Gold Bokeh, Light Rays, Color Flow, Silk Waves, Aurora, Starry Night, Blue Dust and Cross Glow. Each one plays for 20 seconds and starts again without a jump. Use them like a video: double-click, or right-click for every choice. They are free to use in your services and livestreams.</p>
+<div class="tip">Do you have a favourite pad or loop? Click its <span class="ui">☆</span> to keep it in <span class="ui">Favorites</span> too (<a class="ch" href="#favorites">Chapter</a>).</div>
+</section>
+<section id="video" data-title="Videos" data-also="movie clip mp4 background">
+<h2>Videos</h2>
+<figure><img src="img/tab-videos.webp" alt="The Videos tab."><figcaption>The Videos tab.</figcaption>
+<details class="desc"><summary>What this picture shows</summary><p>The media panel on Videos: buttons “+ Import videos”, “+ Import folder”, “+ New folder”, “Unfiled”, “Remove bg from: Slide, Presentation, Everything”, and the message “No videos yet — use + Import videos”.</p></details></figure>
+<p>Choose <span class="ui">Videos</span> in the media list and click <span class="ui">+ Import videos</span>. Videos work like pictures: right-click for the same choices. A video can be a <b>moving background</b> behind the words (a slow, quiet video loop is best; eight come with Beacon Presenter, <a class="ch" href="#pads">Chapter</a>), or its own item in the playlist (for example a church announcement video, played with its sound).</p>
+<p>A video in a format the computer cannot play is changed into one it can, once, in the background. The sound of a video plays on the screen chosen in Screen configuration (“Play video sound on this screen”).</p>
+</section>
+<section id="music" data-title="Music" data-also="audio sound song mp3">
+<h2>Music</h2>
+<figure><img src="img/tab-audio.webp" alt="The Audio tab."><figcaption>The Audio tab.</figcaption>
+<details class="desc"><summary>What this picture shows</summary><p>The media panel on Audio: “+ Audio files”, “+ Folder”, “+ New folder”, “Unfiled”, a speakers menu (Default speakers), the message “No audio yet — use + Audio files”, and a player bar: back, play, stop, next, a time 0:00 with a position slider, Vol with a volume slider, “No repeat” and “Fade out”.</p></details></figure>
+<p>Choose <span class="ui">Audio</span> in the media list. <span class="ui">+ Audio files</span> or <span class="ui">+ Folder</span> brings in music; double-click a song to play it. The buttons below play, stop and skip; <span class="ui">No repeat / Repeat all / Repeat one</span> and <span class="ui">Fade out</span> are beside them. The <span class="ui">Audio</span> box in the right column has the volume, the speakers to use (<span class="ui">Output</span>) and how long a fade takes.</p>
+<div class="tip">Soft music before the service, then <span class="ui">Fade out</span> (or the ♫ button beside Clear All) when the leader goes up: the music ends gently instead of stopping suddenly.</div>
+</section>
+<section id="ppt" data-title="PowerPoint" data-also="powerpoint pptx sermon slides">
+<h2>PowerPoint</h2>
+<figure><img src="img/tab-ppt.webp" alt="The PowerPoint tab."><figcaption>The PowerPoint tab.</figcaption>
+<details class="desc"><summary>What this picture shows</summary><p>The media panel on PowerPoint: “+ Import PowerPoint files”, “+ Import folder”, “+ New folder”, “Unfiled”, a help line “Double-click a deck to play it on the screen. Right-click for the playlist, for importing it as editable slides, or to remove it”, and “No PowerPoint files yet”.</p></details></figure>
+<ol class="steps">
+  <li>Choose <span class="ui">PowerPoint</span> in the media list and click <span class="ui">+ Import PowerPoint files</span>.</li>
+  <li>Double-click a presentation to play it on the audience screen with its animations. Microsoft PowerPoint must be installed on this computer. <span class="ui">Next ▸</span> and the arrow keys move it on; <span class="ui">Exit slideshow</span> above the slides ends it.</li>
+  <li>Right-click a presentation to add it to the playlist, or to bring it in as editable slides (pictures and words you can change in Beacon Presenter, which then also work on the stage screen and over NDI).</li>
+</ol>
+<p>The slide notes appear under <b>SLIDE NOTES</b> in the right column and on the speaker's tablet (<a class="ch" href="#phones">Chapter</a>). On a Mac, PowerPoint plays in a window on the audience screen. If a show does not start, click <span class="ui">📋 Copy details</span> above the slides and send the text to the person who helps you.</p>
+<div class="tip">Ask preachers to send their PowerPoint before Sunday. Import it and click through it once, so surprises (a missing font, a video that does not play) are found early.</div>
+</section>
+<section id="cameras" data-title="Cameras and screen capture" data-also="camera capture zoom window screen share">
+<h2>Cameras and screen capture</h2>
+<figure><img src="img/tab-cameras.webp" alt="The Cameras tab (sample names)."><figcaption>The Cameras tab (sample names).</figcaption>
+<details class="desc"><summary>What this picture shows</summary><p>The media panel on Cameras: “CAMERAS &amp; CAPTURE INPUTS” with a Refresh button and six tiles with a camera icon, named USB Camera, HDMI Capture Card, Document Camera, Laptop Camera, PTZ Camera and Webcam (these are sample names; your computer shows its own). Below: “NDI® SOURCES ON THE NETWORK” with “Looking for NDI sources…”.</p></details></figure>
+<p><span class="ui">Cameras</span> shows every camera and capture card connected to the computer, and NDI cameras on the network. Double-click a camera to show it live behind the slides (for example the preacher on a big screen), or right-click it for more choices. The camera button beside Clear All takes it off again.</p>
+<p><span class="ui">Screens</span> (screen capture) shows the other windows and displays of the computer, for example a video call, a website or another program. Double-click one to show it. <span class="ui">▣ Region…</span> shows only part of it: drag a box over the part you want. Never capture the audience screen itself (it would show itself again and again).</p>
+</section>
+<section id="favorites" data-title="Favorites">
+<h2>Favorites</h2>
+<figure><img src="img/tab-favs.webp" alt="The Favorites tab."><figcaption>The Favorites tab.</figcaption>
+<details class="desc"><summary>What this picture shows</summary><p>The media panel on Favorites, with the help text: “Favorites: click ☆ on any media to keep it here. Double-click plays it, right-click has the rest.” and “No favorites yet. Click the ☆ on any picture, video, camera, screen, NDI source, audio file or PowerPoint deck (or right-click it ▸ Add to Favorites), or drag it onto Favorites in the Media list.”</p></details></figure>
+<p>Keep the things you use every week in Favorites: your usual song background, the offering video, the welcome picture, the main camera. Click <span class="ui">☆</span> on any media, or right-click ▸ <span class="ui">Add to Favorites</span>. Everything is then one click away under <span class="ui">Favorites</span>.</p>
+
 </section>
 
-<section id="pads" data-title="Color Pads and Motion Loops">
-  <h2>Color Pads and Motion Loops</h2>
-  <p>No pictures or videos yet? Beacon Presenter comes with backgrounds you can use at once. Both are in the Media list on the left.</p>
-  <ul>
-    <li><b>Color Pads</b> 🎨: plain colours, two colours blending, and soft glows. Use one like a picture: the buttons under it put it
-      behind the slide, the presentation or all slides, and a double-click keeps it behind every slide.</li>
-    <li><b>✎ Edit</b> (or right-click ▸ <b>Edit color pad…</b>) changes a pad: its name, its kind (one colour, two colours blending, or a
-      glow from the middle), its colours and the direction of the blend. <b>Save</b> keeps it. Slides that already use the pad keep
-      their old colours; use the pad on them again to change them too.</li>
-    <li><b>＋ New color pad</b> makes your own. Right-click a pad to make a copy of it or to delete it. <b>Restore ready-made pads</b>
-      brings back the ready-made pads you deleted (your own pads stay).</li>
-    <li><b>Motion Loops</b> ✨: eight moving backgrounds made for Beacon Presenter: Gold Bokeh, Light Rays, Color Flow, Silk Waves,
-      Aurora, Starry Night, Blue Dust and Cross Glow. Each one plays for 20 seconds and starts again without a jump. They are free to
-      use in your services and livestreams. Use them like a video.</li>
-  </ul>
-  <div class="tip">A favourite pad or loop? Click its ☆ to keep it in <b>Favorites</b> too.</div>
+<!-- ================= Part 7: Making it look good ================= -->
+<section id="theme" data-title="Themes" data-part="Making it look good" data-also="font size colour color letters bigger smaller">
+<h2>Themes</h2>
+<p>A <b>theme</b> is the look of the slides: the font, the size, the colours, the background, the bar behind the words and the change between slides. The <b>Default</b> theme is used everywhere unless you choose another one. Click <span class="ui">Theme</span> in the toolbar.</p>
+<figure><img src="img/theme.webp" alt="The Theme window."><figcaption>The Theme window.</figcaption>
+<details class="desc"><summary>What this picture shows</summary><p>The “Theme” window. On the left: Text, Background, Text bar, Band size, Transition. At the top: the theme menu “Default”, “+ New theme” and “+ From preset…”. The Text page has: Font Montserrat, Text colour white, Standard text size 120, Lines per lyric slide 4, Long lines “Wrap onto a second line”, Text alignment Centre, Vertical position Middle, Line spacing 1.18, Text outline 0 px, Outline colour, “ALL CAPITALS” (not ticked) and “Text shadow” (ticked). On the right, a Live preview of “Amazing grace, how sweet the sound…”.</p></details></figure>
+<ul>
+  <li><span class="ui">Text</span>: font, size, colour, lines per slide, alignment, position, line spacing, outline, shadow and ALL CAPITALS. The <b>Live preview</b> on the right shows the result at once.</li>
+  <li><span class="ui">Background</span>: a colour or a picture behind every slide.</li>
+  <li><span class="ui">Text bar</span>: a coloured bar behind the words, which makes them easier to read over busy pictures.</li>
+  <li><span class="ui">Band size</span>: the size of that bar.</li>
+  <li><span class="ui">Transition</span>: how one slide changes into the next.</li>
+</ul>
+<p><span class="ui">+ New theme</span> or <span class="ui">+ From preset…</span> makes another theme. Choose it for one song or presentation in the <span class="ui">Theme</span> menu above its slides.</p>
+<div class="tip">Big, simple and high-contrast is best: white words with a shadow on a dark background, centred, four lines or fewer. People at the back, and older eyes, will thank you.</div>
+</section>
+<section id="transitions" data-title="Transitions">
+<h2>Transitions</h2>
+<p>A <b>transition</b> is how one slide changes into the next. The choices are <b>Cut</b> (changes at once), <b>Dissolve</b> (a soft fade, the most common), <b>Fade Through Black</b>, <b>Move In</b>, <b>Push</b>, <b>Wipe</b>, <b>Zoom</b> and <b>Slide Up</b>, with a <b>duration</b> (for example 0.4 seconds).</p>
+<ul>
+  <li>For everything: the <span class="ui">Transition</span> page of the theme.</li>
+  <li>For one presentation or one slide: the <span class="ui">⇄</span> (Dissolve) button under the slides, or right-click a slide ▸ <span class="ui">Transitions…</span>. This window opens:</li>
+</ul>
+<figure class="small"><img src="img/transitions.webp" alt="The Transitions window."><figcaption>The Transitions window.</figcaption>
+<details class="desc"><summary>What this picture shows</summary><p>On the left, the list Cut, Dissolve (chosen), Fade Through Black, Move In, Push, Wipe, Zoom and Slide Up. On the right, a Duration slider at 0.4 s; “Apply to” with This slide, Whole presentation (chosen) and Everything (Theme default); a small picture that shows the change, with a Preview button; and Done.</p></details></figure>
+<p>Choose the transition and how long it takes, click <span class="ui">Preview</span> to see it, and choose what it is for: <span class="ui">This slide</span>, <span class="ui">Whole presentation</span>, or <span class="ui">Everything (Theme default)</span>.</p>
+<div class="tip">A short dissolve (0.3 to 0.5 seconds) feels smooth without distracting. Save the fancy ones for special moments, or not at all.</div>
+</section>
+<section id="editor" data-title="The slide editor">
+<h2>The slide editor</h2>
+<p>To change the look of a <b>single slide</b> (move the words, add a text box, add a picture or a shape), choose the slide and click <span class="ui">Edit</span> in the toolbar. <span class="ui">Show</span> brings you back.</p>
+<figure><img src="img/editor.webp" alt="The slide editor."><figcaption>The slide editor.</figcaption>
+<details class="desc"><summary>What this picture shows</summary><p>The slide editor. On the left, the slides of Amazing Grace (Verse 1 chosen, Verse 2, Verse 3) and an “Objects” list with one “Text” object. At the top, a toolbar with Show, Text, Shape, Image and buttons to arrange objects, and “Preview builds”. In the middle, a large slide with the words of Verse 1 in big white letters on blue, with rulers on the top and left. On the right, tabs Shape, Text, Build and Slide, with the note “Select an object on the slide, or add one from the toolbar”. At the bottom, a Zoom slider (44%).</p></details></figure>
+<ol class="steps">
+  <li>Click an object (for example the text box) to choose it. Drag it to move it; drag the small squares at its corners to resize it.</li>
+  <li>The tabs on the right change the chosen object: <span class="ui">Shape</span> (position, size, fill, border), <span class="ui">Text</span> (font, size, colour), <span class="ui">Build</span> (objects that appear one after another) and <span class="ui">Slide</span> (the slide's own background).</li>
+  <li>The toolbar adds a <span class="ui">Text</span> box, a <span class="ui">Shape</span> or an <span class="ui">Image</span>.</li>
+  <li>Click <span class="ui">Show</span> when you are done.</li>
+</ol>
+<div class="warn">For changes to all slides, use the theme instead (<a class="ch" href="#theme">Chapter</a>). Changing slides one by one is slow and makes them look different from each other.</div>
+</section>
+<section id="props" data-title="Props">
+<h2>Props</h2>
+<p><b>Props</b> are logos, “live” bugs or lines of text shown over the slides, such as the church logo in a corner during the livestream. Click <span class="ui">Props</span> in the toolbar.</p>
+<figure class="small"><img src="img/props.webp" alt="The Props window."><figcaption>The Props window.</figcaption>
+<details class="desc"><summary>What this picture shows</summary><p>The “Props” window with the text “No props yet. Props are logos, “live” bugs or text shown over the slide.” and the buttons “+ Picture prop…”, “+ Text prop” and “Hide all”.</p></details></figure>
+<p><span class="ui">+ Picture prop…</span> adds a picture (for example a logo with a clear background), <span class="ui">+ Text prop</span> adds a line of text. Each prop can be shown or hidden; <span class="ui">Hide all</span> takes all of them away. The props button beside Clear All clears them during the service. <span class="ui">Screens ▸ Props Editor</span> places them on the screen.</p>
+
 </section>
 
-<section id="text" data-title="Announcements (text slides)">
-  <h2>Announcements (text slides)</h2>
-  <figure><img src="img/text.webp" alt="The Text panel with an announcement typed in"></figure>
-  <ol class="steps">
-    <li>Choose <b>Text</b> in the Media list (or click <b>Text</b> in the toolbar).</li>
-    <li>Type the announcement. <b>A blank line starts a new slide.</b></li>
-    <li>Give it a title if you like, then click <b>Add to playlist</b>.</li>
-  </ol>
-  <p>To change the words later, choose it in the playlist and click <b>Reflow</b> in the toolbar (all the words at once), or right-click one slide ▸ <b>Quick Edit</b>. Double-clicking a slide opens it in the slide editor, to change its look. For many announcements before the service, tick <b>Auto-advance</b> above the slides.</p>
+<!-- ================= Part 8: Running the service ================= -->
+<section id="service" data-title="Showing slides live" data-part="Running the service">
+<h2>Showing slides live</h2>
+<ol class="steps">
+  <li>Make sure <span class="ui">Show</span> is chosen in the toolbar.</li>
+  <li>Click an item in the playlist. Its slides appear in the middle. <b>Nothing is on the screen yet.</b></li>
+  <li>Click a slide: it goes on the screen at once. It has a <b>red frame</b> while it is live, and the Live picture shows it.</li>
+  <li>Go on with <span class="ui">Next ▸</span>, the <kbd>→</kbd> key or the Space bar. Go back with <span class="ui">◂ Prev</span> or <kbd>←</kbd>.</li>
+  <li>After the last slide, <span class="ui">NEXT</span> under the slides shows what comes after in the playlist; <kbd>→</kbd> goes on to it.</li>
+</ol>
+<figure class="small"><img src="img/live.webp" alt="The right column: Live picture, Clear buttons and controls."><figcaption>The right column: Live picture, Clear buttons and controls.</figcaption>
+<details class="desc"><summary>What this picture shows</summary><p>The right column. At the top: Audience in green (on), Stage and NDI with grey dots (off), and a red “● LIVE” label (gold number 1). The Live picture shows Verse 2 of Amazing Grace. Under it a red “Clear All” button (number 2) and a row of small icon buttons ending with a slide icon (number 3). Then the Look menu, “Default” (number 4), “◂ Prev” and a gold “Next ▸” (number 5). Under that the AUDIO box: a volume slider at 80%, Output “Default speakers”, Fade out 2.0 s with a Fade button, play buttons and “No repeat”. Then SCREENS “1 ACTIVE” with a small copy of the Audience screen.</p></details></figure>
+<ol class="parts">
+  <li><b>Live</b>: what the people see now. The dots beside Audience, Stage and NDI show which screens are on.</li>
+  <li><b>Clear All</b> (<kbd>Esc</kbd>) takes everything off the screen.</li>
+  <li><b>Clear Slide</b> (<kbd>B</kbd>) takes only the words away; the background stays.</li>
+  <li><b>Look</b> chooses which layers each screen shows (<a class="ch" href="#looks">Chapter</a>). The <b>Audio</b> box has the volume, the speakers and the fade.</li>
+  <li><b>◂ Prev / Next ▸</b>: the previous and the next slide.</li>
+</ol>
+<p>Below these: the <b>Audio</b> player (volume, output, fade out), <b>Screens</b> (which screens are on), and the <b>Stage msg</b> box, a short message only the stage screen shows (“5 minutes left”).</p>
+<div class="tip">Click the next slide just <b>before</b> the singers reach it, as they sing the last word or two of the slide on the screen. People read ahead; a late slide makes them stop singing.</div>
+</section>
+<section id="clear" data-title="The Clear buttons" data-also="blank black hide">
+<h2>The Clear buttons</h2>
+<p>The buttons between <span class="ui">Clear All</span> and <span class="ui">Clear Slide</span> clear one thing each:</p>
+<table>
+  <tr><th>Button</th><th>What it takes off the screen</th><th>When to use it</th></tr>
+  <tr><td>Clear All (<kbd>Esc</kbd>)</td><td>Everything: words, background, video, camera, messages</td><td>Between parts of the service; when something wrong is on the screen</td></tr>
+  <tr><td>♫ (music)</td><td>The music, fading out gently</td><td>When the service starts after music</td></tr>
+  <tr><td>Messages</td><td>The messages over the slides</td><td>After a nursery call or a welcome message</td></tr>
+  <tr><td>Props</td><td>Logos and text props</td><td>When the logo is not wanted</td></tr>
+  <tr><td>Timers</td><td>The timers on the screen</td><td>After a countdown has ended</td></tr>
+  <tr><td>Picture (media)</td><td>The background picture or video</td><td>To show words on plain black</td></tr>
+  <tr><td>Camera</td><td>The live camera</td><td>When the camera is no longer needed</td></tr>
+  <tr><td>Clear Slide (<kbd>B</kbd>)</td><td>Only the words; the background stays</td><td>During prayer, or when the preacher speaks between songs</td></tr>
+</table>
+<div class="warn">If the words are on the screen but the background has disappeared, the <b>Clear Media</b> button (the picture icon) may be on. Click it again to bring the background back.</div>
+</section>
+<section id="timers" data-title="Timers, messages and the stage screen" data-also="countdown clock message nursery">
+<h2>Timers, messages and the stage screen</h2>
+<h3>Timers</h3>
+<figure class="small"><img src="img/timers.webp" alt="The Timers window."><figcaption>The Timers window.</figcaption>
+<details class="desc"><summary>What this picture shows</summary><p>The “Timers” window with one timer named “Service” showing 1:00:00. Type “Countdown”, Length 60 min 0 sec, Show on “Stage”, a ticked box “Keep counting past zero (red)”, and Start and Reset buttons. At the bottom a gold “+ Timer” button and the note “Shown on the stage screen; tick Audience to show it on the audience screen too.”</p></details></figure>
+<p>Click <span class="ui">Timers</span> in the toolbar, then <span class="ui">+ Timer</span>. A timer can be:</p>
+<ul>
+  <li><b>Countdown</b>: for example 30 minutes for the sermon. With “Keep counting past zero (red)” it goes on in red after zero, so the preacher sees how far over they are.</li>
+  <li><b>Countdown to a time</b>: until 9:00 AM, for a countdown on the audience screen before the service starts.</li>
+  <li><b>Elapsed (count up)</b>: counts up from zero.</li>
+</ul>
+<p><span class="ui">Start</span> and <span class="ui">Reset</span> control it; <span class="ui">Show on</span> chooses the stage screen, the audience screen or both.</p>
+<h3>Messages</h3>
+<figure class="small"><img src="img/messages.webp" alt="The Messages window."><figcaption>The Messages window.</figcaption>
+<details class="desc"><summary>What this picture shows</summary><p>The “Messages” window with one message named “Welcome” and the text “Welcome to Beacon Christian Assembly”, a Show button and a delete button. Position “Bottom”, Show on “Audience + stage”, Text size 5, two colours (dark blue and gold). At the bottom “+ Message”, “Hide all”, and the note “Type {Timer name} inside a message to show a timer.”</p></details></figure>
+<p>Click <span class="ui">Messages</span> in the toolbar. A message is a line of text over the slides, such as a welcome or “Parents of Daniel, please come to the nursery”. Click <span class="ui">Show</span>; <span class="ui">Hide all</span> takes them away. Type <b>{Timer name}</b> inside a message to show that timer in it (for example “The service starts in {Countdown}”).</p>
+<h3>Stage message</h3>
+<p>The <b>Stage msg</b> box at the bottom of the right column sends a quick note that <b>only the stage screen</b> shows (“2 more songs”, “Pastor, 5 minutes”). It appears as you type; empty the box to take it away.</p>
+<h3>Designing the stage screen</h3>
+<figure><img src="img/stage.webp" alt="The Stage Editor."><figcaption>The Stage Editor.</figcaption>
+<details class="desc"><summary>What this picture shows</summary><p>The Stage Editor. On the left, “Stage Layouts”: “1. Current/Next Stacked” (chosen) and “2. Current Only”, and an Objects list: Current Slide Text, Next Slide Text, Slide Notes, Presentation Title, Slide Number, Clock, Timer, Message, Text Label. In the middle, the stage layout: “Current Slide Text” in big white letters at the top, “Next Slide Text” in gold below, a Timer “12:34” and a Clock “12:34:56”, and a gold bar “Stage message” at the bottom. On the right, the Layout properties (Name, Background, Size). At the bottom a Zoom slider and “Close editor”.</p></details></figure>
+<p><span class="ui">Screens ▸ Stage Editor</span> designs what the stage screen shows. Choose a layout on the left (for example <b>Current/Next Stacked</b>), click an object in the Objects list to add it (current slide, next slide, notes, clock, timer, message…), drag it into place and resize it with the squares. <span class="ui">Close editor</span> when done. Each stage screen uses the layout chosen for it in Screen configuration (choose the stage screen, then the Stage Layout tab).</p>
+<div class="why">Singers who see the <b>next</b> slide never have to guess the next line, and a preacher who sees the timer does not have to look at a watch.</div>
+
 </section>
 
-<section id="audio" data-title="Music">
-  <h2>Music</h2>
-  <p>Choose <b>Audio</b> in the Media list. <b>+ Audio files</b> or <b>+ Folder</b> brings in music; double-click a song to play it.
-    The buttons below play, stop and skip; <b>No repeat / Repeat all / Repeat one</b> and <b>Fade out</b> are beside them.
-    The <b>Audio</b> box in the right column has the volume, the speakers to use (<b>Output</b>) and how long a fade takes.</p>
-  <div class="tip"><b>Tip:</b> the ♫ button beside <b>Clear All</b> fades the music out gently.</div>
+<!-- ================= Part 9: Phones, tablets and the livestream ================= -->
+<section id="phones" data-title="Phones and tablets" data-part="Phones, tablets and the livestream" data-also="ipad tablet qr remote chords musicians wifi wi-fi">
+<h2>Phones and tablets</h2>
+<p>Phones and tablets on the <b>same Wi-Fi</b> as the computer can show the song with its chords (for the musicians), the speaker's notes, the live screen, or work as a remote control. Nobody types an address: they scan a QR code with the phone's camera.</p>
+<figure><img src="img/phones.webp" alt="The Phones and tablets window."><figcaption>The Phones and tablets window.</figcaption>
+<details class="desc"><summary>What this picture shows</summary><p>The “Phones and tablets” window with five cards. Card 1 “Join the Wi-Fi” has a QR code and “Wi-Fi: Church Wi-Fi”, a warning that anyone who scans it can join, and a Change… button. Cards marked 2: “Worship team” (On ticked, a QR code, the address http://192.168.1.20:7072/worship, “6 following”, “The song on the screen, live, with its chords, on each musician's phone or tablet”), “Speaker's tablet” (On ticked, QR code, address …/speaker, “1 watching”, “The PowerPoint slide that is up, its notes in large letters, and the next slide”), “Live screen” (Off) and “Remote — the operator only” (Off). At the bottom a gold “Show large” button and Done.</p></details></figure>
+<p>Click <span class="ui">Phones</span> in the toolbar (or <span class="ui">Window ▸ Phones and Tablets (QR codes)…</span>, or <span class="ui">Settings ▸ Phones &amp; tablets ▸ Show the QR codes…</span>).</p>
+<ol class="steps">
+  <li><b>Join the Wi-Fi.</b> The first time, type the name and password of the Wi-Fi this computer is on and click <span class="ui">Save</span>. They are kept only on this computer. A phone that scans this code joins the Wi-Fi by itself (iPhone, and Android 10 or newer). Show it only to your team: anyone who scans it can join the Wi-Fi. A phone that is already on that Wi-Fi can skip this step.</li>
+  <li><b>Tick On</b> for what is needed today, and its code appears:
+    <ul>
+      <li><b>Worship team</b>: the singers and musicians see the song live, with chords. Each one can change the key for their instrument or turn the chords off.</li>
+      <li><b>Speaker's tablet</b>: the PowerPoint slide that is up, its notes in large letters, and the next slide.</li>
+      <li><b>Live screen</b>: what the congregation sees, PowerPoint included, for an overflow room or a helper.</li>
+      <li><b>Remote</b> (the operator only): Next, Previous and the playlist from a phone. This code carries the PIN, so show it only to the person running the slides.</li>
+    </ul></li>
+  <li>To scan, open the phone's camera and point it at the code (iPhone: tap the link that appears; Android: the Camera or Google Lens).</li>
+  <li><span class="ui">Show large</span> puts the codes side by side, big enough to scan from a few steps away. Click one code to show only that one large. <kbd>Esc</kbd> closes it.</li>
+</ol>
+<figure><img src="img/settings.webp" alt="Settings ▸ Phones &amp; tablets."><figcaption>Settings ▸ Phones &amp; tablets.</figcaption>
+<details class="desc"><summary>What this picture shows</summary><p>The Settings window on “Phones &amp; tablets”: a gold “Show the QR codes…” button; tick boxes “Remote server on” (PIN 7865, New PIN), “Worship team live feed (Beacon Worship app)”, “Live screen on phones” with a Smoothness menu (Normal — 6 a second), “Speaker view on a tablet” and “The speaker can turn the slides (Next / Previous)”.</p></details></figure>
+<p>The same switches are in <span class="ui">Settings ▸ Phones &amp; tablets</span>, with the remote's PIN (<span class="ui">New PIN</span> changes it) and <span class="ui">The speaker can turn the slides</span>, which lets the preacher move on from the tablet.</p>
+<div class="warn">If a phone cannot open the page: check that it is on the same Wi-Fi (not mobile data). If the window shows more than one address of this computer, choose the next one and scan again. Some guest Wi-Fi networks keep phones apart; use the church's main Wi-Fi.</div>
+</section>
+<section id="ndi" data-title="NDI and the lower third (livestream)" data-also="obs vmix livestream stream broadcast facebook youtube">
+<h2>NDI and the lower third (livestream)</h2>
+<figure><img src="img/ndi.webp" alt="The NDI output window."><figcaption>The NDI output window.</figcaption>
+<details class="desc"><summary>What this picture shows</summary><p>The “NDI output” window: a green line “NDI is ready. No screen is sending yet.” Two rows: Audience (switch off, name “Beacon Presenter - Audience”, 30 fps, “Same as screen”, Alpha key) and Stage (switch off, name “Beacon Presenter - Stage”, 30 fps, “Same as screen”). A help text: in OBS add an NDI Source, in vMix Add Input ▸ NDI, and pick the name shown; the free NDI Tools are needed. A Done button.</p></details></figure>
+<p><b>NDI</b> sends the screens over the network to livestream programs (OBS, vMix, Wirecast), without cables.</p>
+<ol class="steps">
+  <li>Install the free <b>NDI Tools</b> on the livestream computer. They are on <a href="https://ndi.video/">ndi.video</a>.</li>
+  <li>In Beacon Presenter click <span class="ui">NDI</span> and switch on <span class="ui">Audience</span> (or Stage).</li>
+  <li>In OBS add an <b>NDI Source</b> and choose “Beacon Presenter - Audience”; in vMix <b>Add Input ▸ NDI</b>.</li>
+  <li><span class="ui">Alpha key</span> sends the words with a see-through background, to lay them over the camera picture.</li>
+</ol>
+<h3>The lower third</h3>
+<figure><img src="img/settings-lower-third.webp" alt="Settings ▸ Lower third."><figcaption>Settings ▸ Lower third.</figcaption>
+<details class="desc"><summary>What this picture shows</summary><p>The Settings window on “Lower third”: “A text bar for the livestream, added in OBS as a browser source.” A tick box “Lower third server on”, Position “Bottom”, Text size 52, Bar opacity slider. On the right a Live preview: a grey “camera picture” area with a blue bar at the bottom reading “Amazing grace, how sweet the sound / That saved a wretch like me”, and the note “The server is off — switch it on to use it in OBS.”</p></details></figure>
+<p>A <b>lower third</b> puts the words at the bottom of the livestream picture, over the camera, so people at home can sing along. Turn on <span class="ui">Settings ▸ Lower third ▸ Lower third server on</span>, then in OBS add a <b>Browser Source</b> with the address shown there. Position, text size and the bar's opacity are set on the same page.</p>
+
 </section>
 
-<section id="ppt" data-title="PowerPoint">
-  <h2>PowerPoint</h2>
-  <ul>
-    <li>Choose <b>PowerPoint</b> in the Media list and click <b>+ Import PowerPoint files</b>.</li>
-    <li><b>Double-click</b> a presentation to play it on the audience screen with its animations (Microsoft PowerPoint must be installed on this computer). <b>Next ▸</b> and the arrow keys move it on; <b>Exit slideshow</b> above the slides ends it.</li>
-    <li><b>Right-click</b> a presentation to add it to the playlist, or to bring it in as editable slides (pictures and words you can change here, also on screens and over NDI).</li>
-    <li>The slide notes appear under <b>SLIDE NOTES</b> in the right column, and on the speaker's tablet (see <a href="#phones">Phones and tablets</a>).</li>
-  </ul>
-  <p class="note">On a Mac, PowerPoint plays in a window on the audience screen. If a show does not start, click <b>📋 Copy details</b> above the slides and send the text to the person who helps you.</p>
+<!-- ================= Part 10: Settings ================= -->
+<section id="settings" data-title="The Settings window" data-part="Settings" data-also="preferences options hotkeys">
+<h2>The Settings window</h2>
+<p>Click <span class="ui">Settings</span> at the right of the toolbar (or <span class="ui">Edit ▸ Preferences…</span>). The pages are on the left.</p>
+<figure><img src="img/settings-appearance.webp" alt="Settings ▸ Appearance."><figcaption>Settings ▸ Appearance.</figcaption>
+<details class="desc"><summary>What this picture shows</summary><p>The Settings window. On the left: Appearance (chosen), Hotkeys, Lower third, Chords, Phones &amp; tablets, Bible. The Appearance page: “The accent colour of Beacon Presenter itself”, a row of colour circles (gold, yellow, orange, red, pink, purple, blue, teal, green, grey…) and a Custom accent colour. On the right a preview of buttons and a list in the chosen accent.</p></details></figure>
+<ul>
+  <li><b>Appearance</b>: the accent colour of the control window (the colour of buttons and highlights). It does not change the slides.</li>
+  <li><b>Hotkeys</b>: change the keyboard keys for each action (below).</li>
+  <li><b>Lower third</b>: the livestream text bar (<a class="ch" href="#ndi">Chapter</a>).</li>
+  <li><b>Chords</b>: how chords look on screens that show them (position, colour, size, font, bold, brackets).</li>
+  <li><b>Phones &amp; tablets</b>: <a class="ch" href="#phones">Chapter</a>.</li>
+  <li><b>Bible</b>: the default version, importing Bible files, Get more Bibles (<a class="ch" href="#more-bibles">Chapter</a>).</li>
+</ul>
+<figure><img src="img/settings-hotkeys.webp" alt="Settings ▸ Hotkeys."><figcaption>Settings ▸ Hotkeys.</figcaption>
+<details class="desc"><summary>What this picture shows</summary><p>The Hotkeys page: “Click a box and press the keys you want, like OBS. A red box means the same key is used twice.” A list under “Presenting”: Next slide (Space, Right, Down, PageDown), Previous slide (Left, Up, PageUp), First slide (Home), Last slide (End), Next playlist item (none), Previous playlist item (none), Clear slide (blank) (B), Clear all (Esc), Clear stage message (none). Each has × to remove, + to add another key and ↺ to reset. A “Reset all hotkeys” button.</p></details></figure>
+<p>To change a key: click its box and press the new key. <span class="ui">+</span> adds a second key for the same action; <span class="ui">↺</span> puts the default back. A red box means the same key is used twice. Many presentation clickers send PageDown and PageUp, which already move the slides.</p>
+<figure><img src="img/settings-chords.webp" alt="Settings ▸ Chords."><figcaption>Settings ▸ Chords.</figcaption>
+<details class="desc"><summary>What this picture shows</summary><p>The Chords page: Position “Above the words”, Colour gold, Size 70 % of the words, Font “Same as the words”, Bold ticked, Italic not ticked, “# and ♭ signs” and “Brackets (in-line position)”. A note says which screens show chords is set in Screens ▸ the screen ▸ Text. On the right a Live preview: “Amazing grace, how sweet the sound” with gold chords G, C above the words.</p></details></figure>
+
 </section>
 
-<section id="theme" data-title="Themes and transitions">
-  <h2>Themes and transitions</h2>
-  <figure><img src="img/theme.webp" alt="The Theme window"></figure>
-  <p>Click <b>Theme</b> in the toolbar. The <b>Default</b> theme is used everywhere: the font, the size, the colours, the background, the bar behind the words and the change between slides.</p>
-  <ul>
-    <li><b>Text:</b> font, size, colour, lines per slide, alignment, outline and shadow. The Live preview on the right shows the result at once.</li>
-    <li><b>Background:</b> a colour or a picture behind every slide.</li>
-    <li><b>+ New theme</b> or <b>+ From preset…</b> makes another theme. Choose it for one song or presentation in the <b>Theme</b> menu above its slides.</li>
-    <li><b>Transition:</b> how one slide changes into the next (dissolve, slide, zoom, cut) and how long it takes. The <b>⇄</b> button under the slides sets it for one slide or one presentation.</li>
-  </ul>
-  <p>To change the look of a single slide (move the words, add a box or a picture), choose the slide and click <b>Edit</b> in the toolbar. <b>Show</b> brings you back.</p>
+<!-- ================= Part 11: Codes, updates and help ================= -->
+<section id="licence" data-title="Free trial and codes" data-part="Codes, updates and help" data-also="license activate deactivate serial">
+<h2>Free trial and codes</h2>
+<p>Each computer gets a free trial the first time Beacon Presenter opens with the internet. During the trial, everything works and the menu bar shows how many days are left. After the trial, Beacon Presenter needs a <b>licence code</b>.</p>
+<figure class="small"><img src="img/licence.webp" alt="The licence window (Help ▸ License…)."><figcaption>The licence window (Help ▸ License…).</figcaption>
+<details class="desc"><summary>What this picture shows</summary><p>The Beacon Presenter licence window. “Free trial: 7 days left. Everything works during the trial. Enter a code to keep using Beacon Presenter after it.” A box “Your code” with the example ABCD-EFGH-JKLM and an “Activate” button, and the note “One code works on one computer. To use it on another computer, choose Deactivate this computer here first, or move it when you enter it there.” A card “No code yet? Ask the church for a code here: it comes to this computer by itself.” with a “Request a code…” button. At the bottom “This computer: CHURCH-PC” and Close.</p></details></figure>
+<ol class="steps">
+  <li>Choose <span class="ui">Help ▸ License…</span> (or click the trial button in the menu bar). When the trial has ended, this window opens by itself.</li>
+  <li>Type your code (for example ABCD-EFGH-JKLM) and click <span class="ui">Activate</span>. The computer needs the internet once.</li>
+  <li>If the code is already used on another computer, Beacon Presenter asks <b>Move it to this computer?</b> The other computer stops using it the next time it goes online. A code can move 3 times in 30 days.</li>
+</ol>
+<ul>
+  <li><b>Giving the computer away?</b> <span class="ui">Help ▸ License… ▸ Deactivate this computer</span> frees the code for another computer.</li>
+  <li>Beacon Presenter works <b>without the internet for 30 days</b> after it was last online, and renews by itself whenever there is internet.</li>
+  <li>One code works on one computer (a code can also be made for several computers).</li>
+</ul>
+</section>
+<section id="request-code" data-title="Requesting a code" data-also="license buy pay gcash love gift price">
+<h2>Requesting a code</h2>
+<p>Codes are requested inside the program: <span class="ui">Help ▸ License… ▸ Request a code…</span>. The church that makes Beacon Presenter decides whether a code has a price for each computer, or is given for <b>a love gift</b> (any amount you wish, or none). The window shows which.</p>
+<figure class="small"><img src="img/buy.webp" alt="Request a code (here: a love gift)."><figcaption>Request a code (here: a love gift).</figcaption>
+<details class="desc"><summary>What this picture shows</summary><p>The “Request a code” window. At the top: “A love gift: any amount you wish, or none” with a thank-you note and three steps (if you wish, send a love gift to one of the accounts; send the request; the church approves it and the code comes to this computer by itself). A form: Church “Grace Community Church”, Your name “Maria Santos”, Email “maria@gracechurch.org”, Phone (if you wish), Computers 1. A box “Love gift (if you wish)” with “Your love gift (₱)” and the example 500, “Send it through: GCash | Bank”, and the GCash account: Number 0917 000 0000 with a Copy button, Account name SAMPLE CHURCH, Amount “any amount”. A box “If you gave”: Reference number and “Choose a picture…” for a screenshot of the receipt. A Note box. Buttons Cancel and “Send request”. (The account shown is a sample.)</p></details></figure>
+<ol class="steps">
+  <li>Fill in your church, your name and your email (and your phone if you like), and how many computers need a code.</li>
+  <li><b>With a price:</b> the window shows the price for each computer and the total. <b>With a love gift:</b> type the amount you wish to give, or leave it empty for none.</li>
+  <li>Under <span class="ui">Pay</span> / <span class="ui">Send it through</span>, choose how to send it (for example GCash or a bank). Scan the QR with GCash or your bank app (the name and the amount are filled in), or send to the number shown; the <span class="ui">Copy</span> buttons copy the number and the amount.</li>
+  <li>After you pay, type the <b>reference number</b>, or click <span class="ui">Choose a picture…</span> and choose a screenshot of the receipt. (With a love gift and no gift, nothing is needed here.)</li>
+  <li>Click <span class="ui">Send request</span>.</li>
+  <li>The church looks at the request and approves it. The code then comes to this computer <b>by itself</b>: within a minute while the window is open, within a few minutes while Beacon Presenter is open, or else the next time it opens with the internet. You do not have to type it.</li>
+</ol>
+<figure class="small"><img src="img/code-came.webp" alt="The code has come."><figcaption>The code has come.</figcaption>
+<details class="desc"><summary>What this picture shows</summary><p>The same window after the church approved the request: “Your code has come”, the code in large letters (here the example ABCD-EFGH-JKLM), and “This computer now uses it. Keep the code in a safe place: you need it to move Beacon Presenter to another computer (Help ▸ License).” Buttons “Copy code” and “Close”.</p></details></figure>
+<p>Sometimes the church lets codes for a love gift go out by themselves: then the code comes a moment after you send the request. If the window is already closed when the code comes, a note in the corner of the main window tells you.</p>
+<div class="tip">Write the code down, or click <span class="ui">Copy code</span> and keep it in a safe place. You need it when you move to another computer (<a class="ch" href="#move">Chapter</a>).</div>
+<p>If the request is not approved, the window says why, and you can send a new one. <span class="ui">Take back the request</span> cancels a request that is still waiting.</p>
+</section>
+<section id="updates" data-title="Updates" data-also="upgrade new version">
+<h2>Updates</h2>
+<figure class="small"><img src="img/updates.webp" alt="The Updates window."><figcaption>The Updates window.</figcaption>
+<details class="desc"><summary>What this picture shows</summary><p>The “Updates” window: “This copy: Beacon Presenter 0.2.47 · Public edition”, in green “Version 0.2.48 is ready (168 MB, December 28, 2026)”, “What is new” with a short list, the Mac instructions (open the download page, download, drag into Applications and click Replace), a ticked box “Look for a new version by itself when Beacon Presenter opens”, and buttons “Open the download page”, “Check again” and “Close”. (This picture was taken on a Mac; on Windows there is an “Update now” button.)</p></details></figure>
+<p>Half a minute after it opens (and twice a day), Beacon Presenter looks for a new version by itself. When there is one, a green <b>Update … ready</b> button appears in the menu bar. It never opens a window in the middle of a service.</p>
+<h3>On Windows</h3>
+<ol class="steps">
+  <li>When nothing needs to be on the screen, choose <span class="ui">Help ▸ Check for Updates…</span> (or click the green button).</li>
+  <li>Read <b>What is new</b>, then click <span class="ui">Update now</span>. Beacon Presenter downloads the new version, closes, installs it and opens again (about a minute). The screens go dark while it installs.</li>
+</ol>
+<h3>On a Mac</h3>
+<ol class="steps">
+  <li>The window tells you about the new version. Click <span class="ui">Open the download page</span>.</li>
+  <li>Download the one for your Mac (Apple Silicon or Intel), open it and drag Beacon Presenter into Applications (click <span class="ui">Replace</span>).</li>
+</ol>
+<p>Your songs, playlists, pictures and settings stay in both cases. If the window says that this copy cannot install updates by itself, install the new version once by hand from the page it opens; after that, <span class="ui">Update now</span> works.</p>
+<div class="warn">Never update just before or during a service. Update after the service, or during the week, and open the program once to check it.</div>
+</section>
+<section id="move" data-title="Moving to another computer" data-also="backup copy transfer google drive usb new laptop">
+<h2>Moving to another computer</h2>
+<p>Everything can go to another computer at once: the songs, playlists, themes, settings, Bibles and the pictures, videos and music they use. It goes through <b>Google Drive</b>, or on a <b>USB flash drive</b>.</p>
+<figure class="small"><img src="img/menu-file-move.webp" alt="File ▸ Move to Another Computer."><figcaption>File ▸ Move to Another Computer.</figcaption>
+<details class="desc"><summary>What this picture shows</summary><p>The File menu with “Move to Another Computer” highlighted and its list open: “Save Everything…” and “Bring Everything Here…”.</p></details></figure>
+<h3>Through Google Drive (no flash drive)</h3>
+<p>Install <a href="https://www.google.com/drive/download/">Google Drive for desktop</a> (free, from Google) on both computers, and sign in with the <b>same Google account</b>. Beacon Presenter finds it by itself.</p>
+<ol class="steps">
+  <li><b>On the old computer:</b> <span class="ui">File ▸ Move to Another Computer ▸ Save Everything…</span>, then <span class="ui">Google Drive</span>. The copy goes to <b>My Drive ▸ Beacon Presenter</b>. Keep the computer on and connected until Google Drive says it is up to date (videos take a while).</li>
+  <li><b>On the new computer:</b> install Beacon Presenter and open it. Choose <span class="ui">File ▸ Move to Another Computer ▸ Bring Everything Here…</span>, then <span class="ui">From Google Drive</span>. Beacon Presenter takes the newest copy by itself. If Google Drive has not brought all of it yet, Beacon Presenter says so: wait a little, then try again.</li>
+</ol>
+<h3>With a USB flash drive</h3>
+<ol class="steps">
+  <li><b>On the old computer:</b> <span class="ui">File ▸ Move to Another Computer ▸ Save Everything…</span>, then <span class="ui">Choose a Folder…</span>. Choose the flash drive and keep <b>Also the pictures, videos and music</b> ticked. A folder “Beacon Presenter backup …” is made there.</li>
+  <li>Take the flash drive to the new computer (or copy the folder there). Install Beacon Presenter and open it.</li>
+  <li><b>On the new computer:</b> <span class="ui">File ▸ Move to Another Computer ▸ Bring Everything Here…</span>, then <span class="ui">Choose a Folder…</span>, and choose that folder.</li>
+</ol>
+<h3>What happens then</h3>
+<p>Either way, the pictures, videos and music go to <b>Documents ▸ Beacon Presenter Media</b>, and Beacon Presenter starts again with everything in place. Do it again whenever the other computer should have the newest songs.</p>
+<p>What was on the new computer before is not deleted: it is kept in Beacon Presenter's data folder (“before-restore …”). A Windows backup works on a Mac and a Mac backup on Windows.</p>
+<p>Two things stay with the old computer: the <b>code</b> (on the new computer choose <span class="ui">Help ▸ License…</span>, type your code and <span class="ui">Activate</span>; it moves there) and the <b>Wi-Fi password</b> of the Phones window (type it again). Check <span class="ui">Screen configuration</span> too: the new computer may have other displays.</p>
+<div class="tip">“Save Everything…” is also a good <b>backup</b>. Do it once a month, in Google Drive or onto a flash drive, so nothing is lost if the computer breaks.</div>
+</section>
+<section id="help" data-title="Help, hover notes and videos" data-also="log about video tutorial notes tooltip">
+<h2>Help, hover notes and videos</h2>
+<ul>
+  <li><span class="ui">Help ▸ User Guide</span> (<kbd>F1</kbd>) opens this guide in its own window. It works without the internet and can stay open during the service.</li>
+  <li><span class="ui">Help ▸ Watch Video Tutorials</span> opens short videos on YouTube that show how to use Beacon Presenter. The same button is at the top of this guide.</li>
+  <li><span class="ui">Help ▸ Hover Notes</span> turns off the short notes that show when the mouse rests on a button, and turns them on again.</li>
+  <li><span class="ui">Help ▸ Keyboard Shortcuts</span> shows the most useful keys. The whole list is in <a class="ch" href="#keys">Chapter</a>.</li>
+  <li><span class="ui">Help ▸ Show the Log File</span> opens the file where Beacon Presenter writes what happened. Send it to the person who helps you when something goes wrong, with the time it happened.</li>
+</ul>
+<figure class="small"><img src="img/shortcuts.webp" alt="Help ▸ Keyboard Shortcuts."><figcaption>Help ▸ Keyboard Shortcuts.</figcaption>
+<details class="desc"><summary>What this picture shows</summary><p>The “Keyboard shortcuts” box: → ↓ Space Next slide; ← ↑ Previous slide; B Clear the slide; Esc Clear everything; Ctrl+N New presentation; Ctrl+Shift+I Import file; Ctrl+E Edit slides; Ctrl+F Find in library; Ctrl+P Print; and an OK button.</p></details></figure>
+<h3>About Beacon Presenter</h3>
+<figure class="small"><img src="img/about.webp" alt="Help ▸ About Beacon Presenter."><figcaption>Help ▸ About Beacon Presenter.</figcaption>
+<details class="desc"><summary>What this picture shows</summary><p>the “Beacon Presenter” box: “Version 0.2.47 · Public edition”, one line about what the program does, “Free Bibles included” (Ang Dating Biblia 1905, American Standard Version, King James Version, and two Greek New Testaments, each with its licence), “Made with” (NDI®, FFmpeg, Electron and Chromium), a “Licences…” button, and OK.</p></details></figure>
+<p><span class="ui">Help ▸ About Beacon Presenter</span> shows the version, the credits of the free Bibles, and the other software inside Beacon Presenter: NDI® (sends the screens over the network), FFmpeg (free software that changes videos into a kind every computer can play; its source code is on <a href="https://ffmpeg.org/download.html">ffmpeg.org</a>), and Electron. <span class="ui">Licences…</span> there opens the folder with their licences.</p>
+</section>
+<section id="feature" data-title="Request a Feature" data-also="suggest idea wish ask contact email">
+<h2>Request a Feature</h2>
+<p>Is there something you wish Beacon Presenter could do? Tell the church that makes it. Many things in Beacon Presenter started as a request.</p>
+<figure class="small"><img src="img/feature.webp" alt="Help ▸ Request a Feature…"><figcaption>Help ▸ Request a Feature…</figcaption>
+<details class="desc"><summary>What this picture shows</summary><p>the “Request a Feature” window. It says: “What would you like Beacon Presenter to do? Write it in your own words…”. The large box has an example: “A countdown with our own picture behind it, for the ten minutes before the service. We start at 9:00, and people come in while the music plays.” Under it, “144 of 1000” counts the letters. Two boxes: “Your name or church” (Maria Santos, Grace Community Church) and “Your email (needed)” (maria@gracechurch.org). A note says that the email address is only used to answer, and that the request also carries the computer's name and the version of Beacon Presenter, never songs or files. Buttons Close and Send.</p></details></figure>
+<ol class="steps">
+  <li>Choose <span class="ui">Help ▸ Request a Feature…</span>.</li>
+  <li>Write what you would like, in your own words: what you want to do, and when in the service you need it. You do not need to know how it would work.</li>
+  <li>Type your name or your church if you like, and <b>your email address</b>. It is needed so we can answer you, and it is used for nothing else.</li>
+  <li>Click <span class="ui">Send</span>. The computer needs the internet for this. Your words stay in the window until they are sent.</li>
+</ol>
+<div class="tip">One idea in each request is best. If something does not <b>work</b>, look in <a class="ch" href="#problems">Chapter</a> first.</div>
+
 </section>
 
-<section id="stage" data-title="Stage screen, timers and messages">
-  <h2>Stage screen, timers and messages</h2>
-  <figure><img src="img/stage.webp" alt="The Stage Editor"></figure>
-  <p><b>Screens ▸ Stage Editor</b> designs what the stage screen shows. Choose a layout on the left (for example <b>Current/Next Stacked</b>),
-    click an object in the <b>Objects</b> list to add it (current slide, next slide, notes, clock, timer, message…), drag it into place and resize it with the squares. <b>Close editor</b> when you are done.
-    Each stage screen uses the layout chosen for it in <a href="#screens">Screen configuration</a> (choose the stage screen, then the <b>Stage Layout</b> tab).</p>
-  <div class="two">
-    <figure class="narrow"><img src="img/timers.webp" alt="The Timers window"></figure>
-    <figure class="narrow"><img src="img/messages.webp" alt="The Messages window"></figure>
-  </div>
-  <ul>
-    <li><b>Timers</b> (toolbar): a <b>Countdown</b> (for example 5 minutes for the sermon), a <b>Countdown to a time</b> (until 9:00 AM) or <b>Elapsed (count up)</b>. <b>Start</b> and <b>Reset</b>. <b>Show on</b> chooses the stage screen, the audience screen or both.</li>
-    <li><b>Messages</b> (toolbar): a line of text over the slides, such as a welcome or "Parents of Daniel, please come to the nursery". Click <b>Show</b>; <b>Hide all</b> takes them away. Type <code>{Timer name}</code> inside a message to show that timer in it.</li>
-    <li><b>Stage msg</b> (bottom of the right column): a quick note only the stage screen shows. It appears as you type; empty the box (or use the messages button beside Clear All) to take it away.</li>
-  </ul>
+<!-- ================= Part 12: Practice and problems ================= -->
+<section id="practice" data-title="Practice: your first service in 20 minutes" data-part="Practice and problems">
+<h2>Practice: your first service in 20 minutes</h2>
+<p>Do this exercise once at home or in the church office, with or without a projector. When you have done it, you know enough to run a real service.</p>
+<h3>A. Prepare (10 minutes)</h3>
+<ol class="steps">
+  <li>Open Beacon Presenter. Click <span class="ui">Playlist</span>, then <span class="ui">+</span>, and name the new playlist “Practice”.</li>
+  <li>Click <span class="ui">+ Header</span> and name it WORSHIP.</li>
+  <li>Click <span class="ui">+ Song</span> in the Library and type a short song you know: a title, a <b>Verse 1</b> group and a <b>Chorus</b> group, with a blank line in the middle of each group. Click <span class="ui">Save</span>. Add it to the playlist with <span class="ui">+</span>.</li>
+  <li>Click <span class="ui">+ Header</span> and name it ANNOUNCEMENTS. Choose <span class="ui">Text</span> in the media list, type “Welcome!”, a blank line, then “Prayer meeting on Friday at 7 PM”, and click <span class="ui">Add to playlist</span>.</li>
+  <li>Click <span class="ui">+ Header</span> and name it THE WORD. Click <span class="ui">Bible</span>, type <b>john 3 16-17</b>, press Enter, then click <span class="ui">+ Add to playlist</span>. Click <span class="ui">Bible</span> again to close the Bible panel.</li>
+  <li>Choose <span class="ui">Motion Loops</span> in the media list (or <span class="ui">Color Pads</span>, or a picture of your own). Right-click one you like ▸ <span class="ui">Default background ▸ For all songs</span>.</li>
+</ol>
+<h3>B. Set up the screen (3 minutes)</h3>
+<ol class="steps">
+  <li>Click <span class="ui">Stage</span> in the toolbar, and see that the switch beside <span class="ui">Audience</span> is on (blue). Leave <span class="ui">Output</span> on Auto and <span class="ui">Output target</span> on Automatic: with a projector the slides fill it, and without one a window shows what the people would see.</li>
+  <li>Click <span class="ui">Done</span>.</li>
+</ol>
+<h3>C. Run it (7 minutes)</h3>
+<ol class="steps">
+  <li>Click the song in the playlist, then click its first slide. It is live (red frame).</li>
+  <li>Press <kbd>→</kbd> to go through the song. Press <kbd>B</kbd>: the words go, the picture stays. Press <kbd>→</kbd> again to bring the next slide.</li>
+  <li>After the last slide, press <kbd>→</kbd> again: the announcements start. Tick <span class="ui">Auto-advance</span> and watch them go round. Untick it.</li>
+  <li>Press <kbd>→</kbd> until the Bible verses show. Now, “the preacher” asks for Psalm 23: click <span class="ui">Bible</span>, type <b>ps 23 1</b>, press Enter. It is on the screen at once.</li>
+  <li>Press <kbd>Esc</kbd>: the screen is empty. The service is over.</li>
+</ol>
+<div class="try">Do the exercise again tomorrow without reading the steps. The second time takes half as long.</div>
+</section>
+<section id="checklist" data-title="The Sunday checklist">
+<h2>The Sunday checklist</h2>
+<table>
+  <tr><th class="w28">When</th><th>Check</th></tr>
+  <tr><td>During the week</td><td>Song list received · new songs typed and checked · playlist made (copied from last week) · Bible readings added · announcements updated · PowerPoint received and tested · spelling checked by clicking through every slide</td></tr>
+  <tr><td>30 minutes before</td><td>Computer on and plugged in (not on battery) · projector, TV and stage monitor on · Beacon Presenter open · Audience (and Stage) switched on · picture on the right screen · Windows “Extend” (not Duplicate) · sound tested · today's playlist chosen</td></tr>
+  <tr><td>15 minutes before</td><td>Welcome slide or countdown on the screen · announcements going round with Auto-advance · soft music playing · phones and tablets codes shown to the worship team if they use them</td></tr>
+  <tr><td>During the service</td><td>Follow the leader, click slightly early · <kbd>B</kbd> for prayer · <kbd>Esc</kbd> if something is wrong · the Bible panel ready for surprise verses · timer for the sermon started</td></tr>
+  <tr><td>After the service</td><td>Clear everything (<kbd>Esc</kbd>) · write down songs or verses that were added, for next time · close Beacon Presenter · turn off the screens · once a month: File ▸ Move to Another Computer ▸ Save Everything… as a backup (<a class="ch" href="#move">Chapter</a>)</td></tr>
+</table>
+</section>
+<section id="problems" data-title="When something goes wrong" data-also="trouble error fix not working black projector">
+<h2>When something goes wrong</h2>
+<table>
+  <tr><th class="w34">What you see</th><th>What to do</th></tr>
+  <tr><td>Nothing shows on the projector.</td><td>Check that <span class="ui">Audience</span> (above the Live picture) is green; click it to turn the screen on. Then open <span class="ui">Stage</span> (Screen configuration): is the right Output chosen? <span class="ui">Identify: Screens</span> shows which screen is which. Check that Windows is set to <b>Extend</b> (<kbd>Windows</kbd>+<kbd>P</kbd>) and that the projector is on the right input.</td></tr>
+  <tr><td>The audience screen is only a window on my own screen.</td><td>Beacon Presenter sees no second screen. Check the cable and that the projector is on, then press <kbd>Windows</kbd>+<kbd>P</kbd> and choose <b>Extend</b> (on a Mac: System Settings ▸ Displays). With <span class="ui">Output target</span> on <span class="ui">Automatic</span> (<a class="ch" href="#screens">Chapter</a>), the slides then fill the projector by themselves.</td></tr>
+  <tr><td>The people see my control window.</td><td>The computer is in Duplicate (mirror) mode. Press <kbd>Windows</kbd>+<kbd>P</kbd> and choose <b>Extend</b> (on a Mac: System Settings ▸ Displays, stop mirroring).</td></tr>
+  <tr><td>The wrong slide is on the screen.</td><td>Click the right slide; it replaces the wrong one at once. If you need a moment, press <kbd>B</kbd> (words off) or <kbd>Esc</kbd> (everything off).</td></tr>
+  <tr><td>The words are on the screen, but the background is gone.</td><td>The Clear Media button (the picture icon beside Clear All) may be on. Click it again to bring the background back.</td></tr>
+  <tr><td>The words are too small or too big, or run off the slide.</td><td>Change the theme (<a class="ch" href="#theme">Chapter</a>): text size, lines per slide. For one screen only: Screen configuration ▸ Text. For one song: add blank lines to split slides (Reflow).</td></tr>
+  <tr><td>The window stopped responding.</td><td><span class="ui">View ▸ Reload Window</span> (<kbd>Ctrl</kbd>+<kbd>R</kbd>) reloads only the control window; the screens keep showing what they show. If that does not help, <span class="ui">View ▸ Restart Beacon</span> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd>).</td></tr>
+  <tr><td>A Bible verse is not found.</td><td>Check the version chosen with <span class="ui">Version ▾</span>, and type the reference as book, space, chapter, space, verses (<b>john 3 16</b>).</td></tr>
+  <tr><td>No sound from music or a video.</td><td>Check the volume in the Audio box and the <b>Output</b> (speakers). For videos: Screen configuration ▸ “Play video sound on this screen” on the screen that is connected to the speakers. Check the computer's own volume.</td></tr>
+  <tr><td>A PowerPoint does not start.</td><td>Microsoft PowerPoint must be installed. Click <span class="ui">📋 Copy details</span> above the slides and send the text to the person who helps you. Or right-click the file and import it as editable slides.</td></tr>
+  <tr><td>A phone cannot open the page.</td><td>Same Wi-Fi as the computer (not mobile data); try the next address in the Phones window; use the main Wi-Fi, not a guest Wi-Fi.</td></tr>
+  <tr><td>“The trial has ended” or a code problem.</td><td><span class="ui">Help ▸ License…</span>: enter your code, or <span class="ui">Request a code…</span>. The computer needs the internet once.</td></tr>
+  <tr><td>I asked for a code and it has not come.</td><td>The church looks at each request, so it can take a day or two. <span class="ui">Help ▸ License… ▸ See the request…</span> shows how it stands, and <span class="ui">Check now</span> looks for the code. The computer needs the internet.</td></tr>
+  <tr><td>Something else went wrong.</td><td><span class="ui">Help ▸ Show the Log File</span> opens the file where Beacon Presenter writes what happened. Send it to the person who helps you, with the time it happened.</td></tr>
+</table>
+</section>
+<section id="questions" data-title="Questions people ask">
+<h2>Questions people ask</h2>
+<h4>Do I need the internet during the service?</h4>
+<p>No. The internet is needed only to start the free trial, to activate a code, to download free Bibles and updates, and once every 30 days to renew the licence. Services run without it.</p>
+<h4>Will I lose my songs when I update?</h4>
+<p>No. Updates keep songs, playlists, pictures, videos, music and settings.</p>
+<h4>Can two people prepare on two computers?</h4>
+<p>Each computer has its own songs and playlists. Use <span class="ui">File ▸ Export ▸ Playlist…</span> on one and <span class="ui">File ▸ Import ▸ File…</span> on the other to share a service, or <span class="ui">Library (all songs)…</span> to share every song.</p>
+<h4>Can I show two languages at the same time?</h4>
+<p>For Bible verses, yes: <span class="ui">2nd version</span> in the Bible panel. For songs, type both languages in the same group (for example two lines English, two lines Hiligaynon), or make two songs.</p>
+<h4>What is the difference between Clear Slide and Clear All?</h4>
+<p><kbd>B</kbd> (Clear Slide) takes only the words away; the background stays, so the screen still looks nice. <kbd>Esc</kbd> (Clear All) takes everything away, leaving the screen black.</p>
+<h4>Why is a song shown with chords on one screen and not another?</h4>
+<p>Chords are only shown on screens set to show them (Screen configuration ▸ Text) and on the worship team's phones. The audience screen normally never shows chords.</p>
+<h4>Can I use a wireless presentation clicker?</h4>
+<p>Yes. Most clickers send PageDown and PageUp (or the arrow keys), which move the slides. Other keys can be set in <span class="ui">Settings ▸ Hotkeys</span>.</p>
+<h4>Which Bibles can I use?</h4>
+<p>The free Bibles that come with it, the free Bibles in Get more Bibles, and any Bible file your church has the right to use. Copyrighted translations (NIV, ESV, NLT, NKJV and others) cannot be shared by the church that makes Beacon Presenter.</p>
+<h4>Can Beacon Presenter do something that is not in this guide?</h4>
+<p>Tell us what you need: <span class="ui">Help ▸ Request a Feature…</span> (<a class="ch" href="#feature">Chapter</a>).</p>
+<h4>I have no pictures or videos. What can I put behind the words?</h4>
+<p>Color Pads and Motion Loops come with Beacon Presenter and are free to use (<a class="ch" href="#pads">Chapter</a>).</p>
+<h4>What happens if the computer turns off in the middle of the service?</h4>
+<p>Everything you saved is kept (songs and playlists are saved as you work). Turn it on, open Beacon Presenter, switch on the Audience screen, choose the playlist and click the item you were on.</p>
+</section>
+<section id="keys" data-title="Keyboard shortcuts (summary)" data-also="keyboard hotkeys">
+<h2>Keyboard shortcuts (summary)</h2>
+<table>
+  <tr><th class="w34">Key</th><th>What it does</th></tr>
+  <tr><td><kbd>→</kbd> <kbd>↓</kbd> Space, PageDown</td><td>Next slide</td></tr>
+  <tr><td><kbd>←</kbd> <kbd>↑</kbd> PageUp</td><td>Previous slide</td></tr>
+  <tr><td>Home / End</td><td>First / last slide</td></tr>
+  <tr><td><kbd>B</kbd></td><td>Clear the slide (the words go, the background stays)</td></tr>
+  <tr><td><kbd>Esc</kbd></td><td>Clear everything</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>N</kbd></td><td>New presentation (song)</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>F</kbd></td><td>Find a song</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>E</kbd></td><td>Edit slides (the slide editor)</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>S</kbd></td><td>Save (in the song editor)</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>Enter</kbd></td><td>New slide at the cursor (in the song editor)</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd></td><td>Import a file</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>P</kbd></td><td>Print the song or presentation</td></tr>
+  <tr><td><kbd>F1</kbd></td><td>This guide</td></tr>
+  <tr><td><kbd>F11</kbd></td><td>Full screen</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>R</kbd></td><td>Reload the window (the screens keep playing)</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd></td><td>Restart Beacon Presenter</td></tr>
+</table>
+<p class="muted">On a Mac use <kbd>Cmd</kbd> instead of <kbd>Ctrl</kbd>. <span class="ui">Settings ▸ Hotkeys</span> lets you change many of these keys.</p>
 </section>
 
-<section id="phones" data-title="Phones and tablets">
-  <h2>Phones and tablets</h2>
-  <p>Phones and tablets on the <b>same Wi-Fi</b> as this computer can show the song with its chords, the speaker’s notes, the live screen, or work as a remote. Nobody has to type an address: they <b>scan a QR code</b>.</p>
-  <figure><img src="img/phones.webp" alt="The Phones and tablets window with its QR codes"></figure>
-  <p>Click <b>Phones</b> in the toolbar (or <b>Window ▸ Phones and Tablets</b>, or <b>Settings ▸ Phones &amp; tablets ▸ Show the QR codes…</b>).</p>
-  <ol>
-    <li><b>Join the Wi-Fi (1):</b> the first time, type the name and password of the Wi-Fi this computer is on and click <b>Save</b>. They are kept only on this computer. A phone that scans this code joins the Wi-Fi by itself (iPhone, and Android 10 or newer). Anyone who scans it can join the Wi-Fi, so show it only to your team. A phone that is already on that Wi-Fi can skip this step.</li>
-    <li><b>Then the code for what they need (2):</b> tick <b>On</b> for what is needed today and a code appears.
-      <ul>
-        <li><b>Worship team:</b> the singers and musicians see the song on the screen, live, with its chords. Each one can change the key for their instrument or turn the chords off.</li>
-        <li><b>Speaker’s tablet:</b> the PowerPoint slide that is up, its notes in large letters, and the next slide.</li>
-        <li><b>Live screen:</b> what the congregation sees, PowerPoint included (for an overflow room or a helper).</li>
-        <li><b>Remote — the operator only:</b> Next, Previous and the playlist from a phone. This code carries the PIN, so show it only to the person running the slides.</li>
-      </ul></li>
-  </ol>
-  <p>To scan, open the phone’s <b>camera</b> and point it at the code (iPhone: tap the link that appears; Android: the Camera or Google Lens). <b>Show large</b> puts the Wi-Fi code and the codes that are on side by side, big enough to scan from a few steps away: the worship team and the speaker can scan at the same time. Click a single code to show only that one large. Esc closes it.</p>
-  <p>If a phone can’t open the page: check that it is on the same Wi-Fi (not mobile data), and if the window shows more than one <b>address</b> of this computer, choose the next one and scan again. Some guest Wi-Fi networks keep phones apart from each other; use the church’s main Wi-Fi.</p>
-  <figure><img src="img/settings.webp" alt="Settings, Phones and tablets"></figure>
-  <p>The same switches are in <b>Settings ▸ Phones &amp; tablets</b>, with the remote’s <b>PIN</b> (<b>New PIN</b> changes it) and <b>The speaker can turn the slides</b>, which lets the preacher move on from the tablet.</p>
-</section>
-
-<section id="livestream" data-title="Livestream: NDI and lower third">
-  <h2>Livestream: NDI and the lower third</h2>
-  <figure><img src="img/ndi.webp" alt="The NDI output window"></figure>
-  <ul>
-    <li><b>NDI</b> (toolbar) sends the screens over the network to OBS, vMix or Wirecast, without cables. In OBS add an <b>NDI Source</b>; in vMix <b>Add Input ▸ NDI</b>. The free NDI Tools must be installed on the computer. More about NDI and the NDI Tools: <a href="https://ndi.video/">ndi.video</a></li>
-    <li><b>Lower third:</b> <b>Settings ▸ Lower third ▸ Lower third server on</b> shows the words at the bottom of the livestream. In OBS add a <b>Browser Source</b> with the address shown there. Position, text size and the bar's opacity are set on the same page.</li>
-  </ul>
-</section>
-
-<section id="updates" data-title="Updates">
-  <h2>Updates</h2>
-  <figure><img src="img/updates.webp" alt="The Updates window with a new version ready"></figure>
-  <p>Half a minute after it opens (and twice a day), Beacon Presenter looks for a new version by itself. When there is one, a green <b>Update … ready</b> button appears in the menu bar; it never opens a window in the middle of a service.</p>
-  <ol class="steps">
-    <li>When nothing needs to be on the screen, choose <b>Help ▸ Check for Updates…</b> (or click the green button).</li>
-    <li>Read <b>What is new</b>, then click <b>Update now</b>. Beacon Presenter downloads the new version, closes, installs it and opens again (about a minute). The screens go dark while it installs.</li>
-  </ol>
-  <p>Your songs, playlists, pictures and settings stay. If the window says this copy cannot install updates by itself, install the new version once by hand from the page it opens; after that, <b>Update now</b> works.</p>
-  <p><b>On a Mac</b> the window tells you about the new version, but you install it yourself: click <b>Open the download page</b>, download the one for your Mac (Apple Silicon or Intel), open it and drag Beacon Presenter into <b>Applications</b> (click <b>Replace</b>). Your songs, playlists and settings stay.</p>
-</section>
-
-<section id="move" data-title="Moving to a new computer">
-  <h2>Moving to a new computer</h2>
-  <p>Everything can go to a new computer at once: the songs, playlists, themes, settings, Bibles and the pictures, videos and music they use.
-    It goes through <b>Google Drive</b> or on a <b>USB flash drive</b>.</p>
-  <p><b>Through Google Drive</b> (no flash drive): install <a href="https://www.google.com/drive/download/">Google Drive for desktop</a>
-    (free, from Google) on both computers and sign in with the same Google account. Beacon Presenter finds it by itself.</p>
-  <ol class="steps">
-    <li>On the old computer: <b>File ▸ Move to Another Computer ▸ Save Everything… ▸ Google Drive</b>. The copy goes to
-      <b>My Drive ▸ Beacon Presenter</b>. Keep the computer on and connected until Google Drive says it is up to date (videos take a while).</li>
-    <li>On the new computer: <b>File ▸ Move to Another Computer ▸ Bring Everything Here… ▸ From Google Drive</b>. Beacon Presenter
-      takes the newest copy by itself. If Google Drive has not brought all of it yet, it says so: wait a little, then try again.</li>
-  </ol>
-  <p><b>With a USB flash drive:</b></p>
-  <ol class="steps">
-    <li>On the old computer: <b>File ▸ Move to Another Computer ▸ Save Everything… ▸ Choose a Folder…</b>. Choose the flash drive and keep <b>Also the pictures, videos and music</b> ticked. A folder <b>Beacon Presenter backup …</b> is made there.</li>
-    <li>Take the flash drive to the new computer (or copy the folder there). Install Beacon Presenter and open it.</li>
-    <li>On the new computer: <b>File ▸ Move to Another Computer ▸ Bring Everything Here… ▸ Choose a Folder…</b> and choose that folder.</li>
-  </ol>
-  <p>Either way, the pictures, videos and music go to <b>Documents ▸ Beacon Presenter Media</b>, and Beacon Presenter starts again with everything in place.
-    Do it again whenever the other computer should have the newest songs.</p>
-  <p>What was on the new computer before is not deleted: it is kept in Beacon Presenter’s data folder (<b>before-restore …</b>). A Windows backup works on a Mac and a Mac backup on Windows.</p>
-  <div class="tip">Two things stay with the old computer: the <b>code</b> (public edition: on the new computer choose <b>Help ▸ License…</b>, type your code and <b>Activate</b>; it moves there) and the <b>Wi-Fi password</b> of the Phones window (type it again). Check <b>Settings ▸ Screens</b> too: the new computer may have other displays.</div>
-</section>
-
-<section id="licence" data-title="Free trial and codes">
-  <h2>Free trial and codes <span class="pill">public edition</span></h2>
-  <p>Beacon Christian Assembly's own copy needs no code: this page is only for the <b>public edition</b>.</p>
-  <figure><img src="img/trial-badge.webp" alt="The free trial button in the menu bar"></figure>
-  <p>Each computer gets a <b>free trial</b> the first time Beacon Presenter opens with the internet. Everything works during the trial, and the menu bar shows how many days are left. After the trial, Beacon Presenter needs a <b>code</b>.</p>
-  <div class="two">
-    <figure class="narrow"><img src="img/licence.webp" alt="The licence window during the free trial"></figure>
-    <div>
-      <ol class="steps">
-        <li>Choose <b>Help ▸ License…</b> (or click the trial button in the menu bar). When the trial has ended, this window opens by itself.</li>
-        <li>Type your code (for example <code>ABCD-EFGH-JKLM</code>) and click <b>Activate</b>. The computer needs the internet once.</li>
-        <li>If the code is already used on another computer, Beacon Presenter asks <b>Move it to this computer?</b> The other computer stops using it the next time it goes online. A code can move 3 times in 30 days.</li>
-      </ol>
-      <ul>
-        <li>Giving the computer away? <b>Help ▸ License… ▸ Deactivate this computer</b> frees the code for another computer.</li>
-        <li>Beacon Presenter works without the internet for 30 days after it was last online. It renews by itself whenever there is internet.</li>
-        <li>One code works on one computer (a code can also be made for more computers).</li>
-      </ul>
-    </div>
-  </div>
-  <h3>Getting a code</h3>
-  <ol class="steps">
-    <li>Choose <b>Help ▸ License… ▸ Request a code…</b>. The window shows the price for each computer.</li>
-    <li>Fill in your church, your name and your email, and how many computers: the window shows the <b>amount to send</b>.</li>
-    <li>Under <b>Pay</b>, choose how to send it (for example GCash or a bank). Scan the <b>QR</b> with GCash or your bank app: the
-      name and the amount are filled in. Or send to the number shown (the <b>Copy</b> buttons copy the number and the amount).</li>
-    <li>After you pay, type the <b>reference number</b> of the payment, or click <b>Choose a picture…</b> and choose a screenshot
-      of the receipt. Then click <b>Send request</b>.</li>
-    <li>The church that makes Beacon Presenter checks the payment and approves the request. The code then <b>comes to this computer by itself</b>: within a minute while the window is open, or the next time Beacon Presenter opens with the internet. Keep the code: you need it to move Beacon Presenter to another computer.</li>
-  </ol>
-  <p>If the request is not approved, the window says why, and you can send a new one. <b>Take back the request</b> cancels a request that is still waiting.</p>
-</section>
-
-<section id="keys" data-title="Keyboard shortcuts">
-  <h2>Keyboard shortcuts</h2>
-  <table class="keys">
-    <tr><td><kbd>→</kbd> <kbd>↓</kbd> <kbd>Space</kbd></td><td>Next slide</td></tr>
-    <tr><td><kbd>←</kbd> <kbd>↑</kbd></td><td>Previous slide</td></tr>
-    <tr><td><kbd>B</kbd></td><td>Clear the slide (the words go, the background stays)</td></tr>
-    <tr><td><kbd>Esc</kbd></td><td>Clear everything</td></tr>
-    <tr><td><kbd>Ctrl</kbd>+<kbd>N</kbd></td><td>New presentation (song)</td></tr>
-    <tr><td><kbd>Ctrl</kbd>+<kbd>F</kbd></td><td>Find a song</td></tr>
-    <tr><td><kbd>Ctrl</kbd>+<kbd>E</kbd></td><td>Edit slides</td></tr>
-    <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd></td><td>Import a file</td></tr>
-    <tr><td><kbd>Ctrl</kbd>+<kbd>P</kbd></td><td>Print the song or presentation</td></tr>
-    <tr><td><kbd>F1</kbd></td><td>This guide</td></tr>
-    <tr><td><kbd>F11</kbd></td><td>Full screen</td></tr>
-    <tr><td><kbd>Ctrl</kbd>+<kbd>R</kbd></td><td>Reload the window (the screens keep playing)</td></tr>
-    <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd></td><td>Restart Beacon Presenter</td></tr>
-  </table>
-  <p>On a Mac use <kbd>Cmd</kbd> instead of <kbd>Ctrl</kbd>. <b>Settings ▸ Hotkeys</b> lets you change many of these keys.</p>
-</section>
-
-<section id="help" data-title="When something goes wrong">
-  <h2>When something goes wrong</h2>
-  <figure class="small"><img src="img/help-menu.webp" alt="The Help menu"></figure>
-  <dl class="faq">
-    <dt>Nothing shows on the projector.</dt>
-    <dd>Check that the dot beside <b>Audience</b> (above the Live picture) is lit; click it to turn the screen on. Then check <b>Stage ▸ Screen configuration</b>: is the right <b>Output</b> chosen? <b>Identify: Screens</b> shows which screen is which.</dd>
-    <dt>The words are on the screen, but the background is gone.</dt>
-    <dd>The Clear Media button (the picture icon beside Clear All) may be on. Click it again to bring the background back.</dd>
-    <dt>The window stopped responding.</dt>
-    <dd><b>View ▸ Reload Window</b> (<kbd>Ctrl</kbd>+<kbd>R</kbd>) reloads only this window; the screens keep showing what they show. If that does not help, <b>View ▸ Restart Beacon</b> (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd>).</dd>
-    <dt>A Bible verse is not found.</dt>
-    <dd>Check the version chosen with <b>Version ▾</b>, and type the reference as book, space, chapter, space, verses (<code>john 3 16</code>).</dd>
-    <dt>Something else went wrong.</dt>
-    <dd><b>Help ▸ Show the Log File</b> opens the file where Beacon Presenter writes what happened. Send it to the person who helps you, with the time it happened.</dd>
-    <dt>What other software is inside Beacon Presenter?</dt>
-    <dd><b>Help ▸ About Beacon Presenter</b> names it: NDI® (to send the screens over the network), FFmpeg (free software under the GNU GPL licence, to change videos into MP4; its source code is on <a href="https://ffmpeg.org/download.html">ffmpeg.org</a>), and Electron. <b>Licences…</b> there opens the folder with their licences.</dd>
-  </dl>
-</section>
-<p class="foot">NDI® is a registered trademark of Vizrt NDI AB.</p>
+<p class="foot">Beacon Presenter is made by Beacon Christian Assembly, Tigbauan, Iloilo: presenter.beaconassembly.org. NDI® is a registered trademark of Vizrt NDI AB. The song words in the pictures are hymns in the public domain, and the Bible verses are from the King James Version. Names, accounts and addresses in the pictures are samples.</p>
 </main>
 
-<div id="zoom" class="hidden" role="dialog" aria-label="Picture"><img alt=""><p>Click anywhere or press Esc to close.</p></div>
+<button id="back" class="hidden" type="button"></button>
+<div id="zoom" class="hidden" role="dialog" aria-label="Picture"><img alt=""><p></p></div>
 <script src="guide.js"></script>
 </body>
 </html>

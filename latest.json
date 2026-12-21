@@ -1,17 +1,17 @@
 {
-  "updated": "2026-12-09T23:42:12Z",
+  "updated": "2026-12-21T15:48:15Z",
   "apps": [
     {
       "key": "presenter",
       "name": "Beacon Presenter",
-      "version": "0.2.46",
-      "tag": "v0.2.46",
+      "version": "0.2.48",
+      "tag": "v0.2.48",
       "file": "BeaconPresenter-Setup.zip",
-      "size": 154361276,
-      "sha256": "5c3ca4dfcd35e2465e22f3448c328e872162258cf1aed0443766e81dc9dd9489",
-      "date": "2026-12-09",
-      "url": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/download/v0.2.46/BeaconPresenter-Setup.zip",
-      "whats_new": "Beacon Presenter 0.2.46\n- Move to Another Computer through Google Drive: Save Everything puts the copy in Google Drive, and Bring Everything Here on the other computer takes the newest one from there",
+      "size": 156184619,
+      "sha256": "2f53ca3b7fdc6c83aeb6c84334c927b76df5d003f14a5d6da0d904507753999d",
+      "date": "2026-12-21",
+      "url": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/download/v0.2.48/BeaconPresenter-Setup.zip",
+      "whats_new": "Beacon Presenter 0.2.48\n- A smaller repair in how the setup is made\n- User Guide (F1): now the detailed tutorial, every feature step by step in 49 chapters with 60 pictures, and a better search\n- Help > Request a Feature: write what you wish Beacon Presenter could do, and the church that makes it can answer you by email\n- A requested code comes to the computer by itself, also when the licence window is closed; the window says so\n- Repaired: the choices in Transitions, Export slides and Timers were cut off at the edge, and the color pad window was too narrow",
       "ffmpeg_source": "https://github.com/FFmpeg/FFmpeg/commit/e38092ef93"
     },
     {

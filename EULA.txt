@@ -52,9 +52,10 @@ installs or uses it.
    that identifies the computer, the computer's name, the program's version, and the code you enter. When you request a
    code (Help > License > Request a code), it also sends what you type in that form: the church, your name, your email,
    your phone number if you give it, the number of computers, how you paid, the payment's reference number or the
-   picture of the receipt you choose, and your note. We use these only to run the trials and codes and to handle your
-   request. Beacon Presenter does not send your songs, playlists, media or other files. To look for updates it reads
-   its download page.
+   picture of the receipt you choose, and your note. When you ask for a Bible version (Bible > Get more Bibles) or for
+   a feature (Help > Request a Feature), it sends what you type there, with your email address so that we can answer
+   you. We use these only to run the trials and codes and to handle your requests. Beacon Presenter does not send your
+   songs, playlists, media or other files. To look for updates it reads its download page.
 
 6. No warranty
    Beacon Presenter is given "as is", without warranty of any kind, from us or from Vizrt NDI AB and its licensors, as
