@@ -1,17 +1,17 @@
 {
-  "updated": "2026-12-21T15:48:15Z",
+  "updated": "2026-12-22T01:17:32Z",
   "apps": [
     {
       "key": "presenter",
       "name": "Beacon Presenter",
-      "version": "0.2.48",
-      "tag": "v0.2.48",
+      "version": "0.2.49",
+      "tag": "v0.2.49",
       "file": "BeaconPresenter-Setup.zip",
-      "size": 156184619,
-      "sha256": "2f53ca3b7fdc6c83aeb6c84334c927b76df5d003f14a5d6da0d904507753999d",
-      "date": "2026-12-21",
-      "url": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/download/v0.2.48/BeaconPresenter-Setup.zip",
-      "whats_new": "Beacon Presenter 0.2.48\n- A smaller repair in how the setup is made\n- User Guide (F1): now the detailed tutorial, every feature step by step in 49 chapters with 60 pictures, and a better search\n- Help > Request a Feature: write what you wish Beacon Presenter could do, and the church that makes it can answer you by email\n- A requested code comes to the computer by itself, also when the licence window is closed; the window says so\n- Repaired: the choices in Transitions, Export slides and Timers were cut off at the edge, and the color pad window was too narrow",
+      "size": 156243663,
+      "sha256": "8c01aff22c283dd63b7f217c855c4a16c89377d42b0d4ba92b7e5bdc993cdb1f",
+      "date": "2026-12-22",
+      "url": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/download/v0.2.49/BeaconPresenter-Setup.zip",
+      "whats_new": "Beacon Presenter 0.2.49\n- The stage screen can show chords for the musicians (Screens ▸ the stage screen ▸ Stage Layout ▸ Show chords on this screen)",
       "ffmpeg_source": "https://github.com/FFmpeg/FFmpeg/commit/e38092ef93"
     },
     {
