@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T01:17:32Z",
+  "updated": "2026-12-22T01:20:50Z",
   "apps": [
     {
       "key": "presenter",
@@ -17,28 +17,28 @@
     {
       "key": "presenter-mac-arm64",
       "name": "Beacon Presenter for Mac (Apple Silicon)",
-      "version": "0.2.46",
-      "tag": "mac-v0.2.46",
-      "file": "BeaconPresenter-Mac-AppleSilicon-0.2.46.dmg",
-      "size": 161364753,
-      "sha256": "1cb0f7fc4af476f3c72499ea58b0e7407779678bcfeba01994f8c4a4fea05f5c",
-      "date": "2026-12-09",
-      "url": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/download/mac-v0.2.46/BeaconPresenter-Mac-AppleSilicon-0.2.46.dmg",
-      "whats_new": "Beacon Presenter 0.2.46\n- Move to Another Computer through Google Drive: Save Everything puts the copy in Google Drive, and Bring Everything Here on the other computer takes the newest one from there",
+      "version": "0.2.49",
+      "tag": "mac-v0.2.49",
+      "file": "BeaconPresenter-Mac-AppleSilicon-0.2.49.dmg",
+      "size": 163265073,
+      "sha256": "fc3a1b88d933820fb9847ed4d0b0c866cdb24cbe69eb3c5eaa567e443fd28478",
+      "date": "2026-12-22",
+      "url": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/download/mac-v0.2.49/BeaconPresenter-Mac-AppleSilicon-0.2.49.dmg",
+      "whats_new": "Beacon Presenter 0.2.49\n- The stage screen can show chords for the musicians (Screens ▸ the stage screen ▸ Stage Layout ▸ Show chords on this screen)",
       "macos": "12",
       "ffmpeg_source": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/tag/ffmpeg-mac-9.1"
     },
     {
       "key": "presenter-mac-x64",
       "name": "Beacon Presenter for Mac (Intel)",
-      "version": "0.2.46",
-      "tag": "mac-v0.2.46",
-      "file": "BeaconPresenter-Mac-Intel-0.2.46.dmg",
-      "size": 169454364,
-      "sha256": "f3b1f39639c6edc1c7fc32af3d77181048579022fe911428ff560c383190e1b4",
-      "date": "2026-12-09",
-      "url": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/download/mac-v0.2.46/BeaconPresenter-Mac-Intel-0.2.46.dmg",
-      "whats_new": "Beacon Presenter 0.2.46\n- Move to Another Computer through Google Drive: Save Everything puts the copy in Google Drive, and Bring Everything Here on the other computer takes the newest one from there",
+      "version": "0.2.49",
+      "tag": "mac-v0.2.49",
+      "file": "BeaconPresenter-Mac-Intel-0.2.49.dmg",
+      "size": 171381682,
+      "sha256": "dbeb3b75aae5e63f6673241250d3c6fc9e4a925ff8cae697ad9190b03b247ddb",
+      "date": "2026-12-22",
+      "url": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/download/mac-v0.2.49/BeaconPresenter-Mac-Intel-0.2.49.dmg",
+      "whats_new": "Beacon Presenter 0.2.49\n- The stage screen can show chords for the musicians (Screens ▸ the stage screen ▸ Stage Layout ▸ Show chords on this screen)",
       "macos": "12",
       "ffmpeg_source": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/tag/ffmpeg-mac-9.1"
     }
