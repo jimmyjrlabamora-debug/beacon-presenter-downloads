@@ -1,17 +1,17 @@
 {
-  "updated": "2026-12-22T01:20:50Z",
+  "updated": "2026-12-23T15:24:59Z",
   "apps": [
     {
       "key": "presenter",
       "name": "Beacon Presenter",
-      "version": "0.2.49",
-      "tag": "v0.2.49",
+      "version": "0.2.52",
+      "tag": "v0.2.52",
       "file": "BeaconPresenter-Setup.zip",
-      "size": 156243663,
-      "sha256": "8c01aff22c283dd63b7f217c855c4a16c89377d42b0d4ba92b7e5bdc993cdb1f",
-      "date": "2026-12-22",
-      "url": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/download/v0.2.49/BeaconPresenter-Setup.zip",
-      "whats_new": "Beacon Presenter 0.2.49\n- The stage screen can show chords for the musicians (Screens ▸ the stage screen ▸ Stage Layout ▸ Show chords on this screen)",
+      "size": 158072277,
+      "sha256": "b6e2427283fb6a86998b467e1790cb8138d81d03c53ae51bb22ca1ff2edd8ace",
+      "date": "2026-12-23",
+      "url": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/download/v0.2.52/BeaconPresenter-Setup.zip",
+      "whats_new": "Beacon Presenter 0.2.52\n- Double-clicking a video, picture or web page in Media takes a document page off the screens, so it can be seen\n- Clear All also pauses a web page or YouTube video that was on the screens, instead of leaving it playing unseen\n- Show PDF and Word documents page by page, and web pages and YouTube videos on the screens",
       "ffmpeg_source": "https://github.com/FFmpeg/FFmpeg/commit/e38092ef93"
     },
     {
