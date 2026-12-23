@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T15:24:59Z",
+  "updated": "2026-12-23T15:28:39Z",
   "apps": [
     {
       "key": "presenter",
@@ -17,28 +17,28 @@
     {
       "key": "presenter-mac-arm64",
       "name": "Beacon Presenter for Mac (Apple Silicon)",
-      "version": "0.2.49",
-      "tag": "mac-v0.2.49",
-      "file": "BeaconPresenter-Mac-AppleSilicon-0.2.49.dmg",
-      "size": 163265073,
-      "sha256": "fc3a1b88d933820fb9847ed4d0b0c866cdb24cbe69eb3c5eaa567e443fd28478",
-      "date": "2026-12-22",
-      "url": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/download/mac-v0.2.49/BeaconPresenter-Mac-AppleSilicon-0.2.49.dmg",
-      "whats_new": "Beacon Presenter 0.2.49\n- The stage screen can show chords for the musicians (Screens ▸ the stage screen ▸ Stage Layout ▸ Show chords on this screen)",
+      "version": "0.2.52",
+      "tag": "mac-v0.2.52",
+      "file": "BeaconPresenter-Mac-AppleSilicon-0.2.52.dmg",
+      "size": 165825396,
+      "sha256": "2a738a07810fb7295824c924e13c570b7dc10deeaebbc06f1ebd6facd4e8e548",
+      "date": "2026-12-23",
+      "url": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/download/mac-v0.2.52/BeaconPresenter-Mac-AppleSilicon-0.2.52.dmg",
+      "whats_new": "Beacon Presenter 0.2.52\n- Tests of Documents and Web also run on GitHub, before Electron is installed\n- Double-clicking a video, picture or web page in Media takes a document page off the screens, so it can be seen\n- Clear All also pauses a web page or YouTube video that was on the screens, instead of leaving it playing unseen\n- Show PDF and Word documents page by page, and web pages and YouTube videos on the screens",
       "macos": "12",
       "ffmpeg_source": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/tag/ffmpeg-mac-9.1"
     },
     {
       "key": "presenter-mac-x64",
       "name": "Beacon Presenter for Mac (Intel)",
-      "version": "0.2.49",
-      "tag": "mac-v0.2.49",
-      "file": "BeaconPresenter-Mac-Intel-0.2.49.dmg",
-      "size": 171381682,
-      "sha256": "dbeb3b75aae5e63f6673241250d3c6fc9e4a925ff8cae697ad9190b03b247ddb",
-      "date": "2026-12-22",
-      "url": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/download/mac-v0.2.49/BeaconPresenter-Mac-Intel-0.2.49.dmg",
-      "whats_new": "Beacon Presenter 0.2.49\n- The stage screen can show chords for the musicians (Screens ▸ the stage screen ▸ Stage Layout ▸ Show chords on this screen)",
+      "version": "0.2.52",
+      "tag": "mac-v0.2.52",
+      "file": "BeaconPresenter-Mac-Intel-0.2.52.dmg",
+      "size": 173961669,
+      "sha256": "3fbe2e55421910bf1f4a0a178b32c489ec6d403eb15b7e98bb81ffbd7c2a3f52",
+      "date": "2026-12-23",
+      "url": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/download/mac-v0.2.52/BeaconPresenter-Mac-Intel-0.2.52.dmg",
+      "whats_new": "Beacon Presenter 0.2.52\n- Tests of Documents and Web also run on GitHub, before Electron is installed\n- Double-clicking a video, picture or web page in Media takes a document page off the screens, so it can be seen\n- Clear All also pauses a web page or YouTube video that was on the screens, instead of leaving it playing unseen\n- Show PDF and Word documents page by page, and web pages and YouTube videos on the screens",
       "macos": "12",
       "ffmpeg_source": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/tag/ffmpeg-mac-9.1"
     }
