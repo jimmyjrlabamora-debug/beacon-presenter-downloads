@@ -1,17 +1,17 @@
 {
-  "updated": "2026-12-23T15:28:39Z",
+  "updated": "2026-12-24T00:03:05Z",
   "apps": [
     {
       "key": "presenter",
       "name": "Beacon Presenter",
-      "version": "0.2.52",
-      "tag": "v0.2.52",
+      "version": "0.2.53",
+      "tag": "v0.2.53",
       "file": "BeaconPresenter-Setup.zip",
-      "size": 158072277,
-      "sha256": "b6e2427283fb6a86998b467e1790cb8138d81d03c53ae51bb22ca1ff2edd8ace",
-      "date": "2026-12-23",
-      "url": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/download/v0.2.52/BeaconPresenter-Setup.zip",
-      "whats_new": "Beacon Presenter 0.2.52\n- Double-clicking a video, picture or web page in Media takes a document page off the screens, so it can be seen\n- Clear All also pauses a web page or YouTube video that was on the screens, instead of leaving it playing unseen\n- Show PDF and Word documents page by page, and web pages and YouTube videos on the screens",
+      "size": 158185232,
+      "sha256": "8a4bae756c42f032e2877ae5725dfc5dfd985798439ab2f5be1cac048807252c",
+      "date": "2026-12-24",
+      "url": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/download/v0.2.53/BeaconPresenter-Setup.zip",
+      "whats_new": "Beacon Presenter 0.2.53\n- Zoom in on a document page while it is live; web pages: Take off, the address bar or whole browser window on the screens, live typing, and a browser window you can move",
       "ffmpeg_source": "https://github.com/FFmpeg/FFmpeg/commit/e38092ef93"
     },
     {
