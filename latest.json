@@ -1,17 +1,17 @@
 {
-  "updated": "2026-12-24T01:11:05Z",
+  "updated": "2026-12-24T03:00:10Z",
   "apps": [
     {
       "key": "presenter",
       "name": "Beacon Presenter",
-      "version": "0.2.55",
-      "tag": "v0.2.55",
+      "version": "0.2.56",
+      "tag": "v0.2.56",
       "file": "BeaconPresenter-Setup.zip",
-      "size": 158202517,
-      "sha256": "26656479773cce94538879ee9485149e3301986a99fbfecf0c43674567960c0a",
+      "size": 158289644,
+      "sha256": "188fe40a8bfa41faffc2038bd57ed1c861308fa6999c1091c1ea42b7052ef313",
       "date": "2026-12-24",
-      "url": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/download/v0.2.55/BeaconPresenter-Setup.zip",
-      "whats_new": "Beacon Presenter 0.2.55\n- Zoom in on a live picture too (from Pictures, the playlist or a slideshow): buttons, mouse wheel or two fingers on a trackpad, then drag; a slideshow waits meanwhile",
+      "url": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/download/v0.2.56/BeaconPresenter-Setup.zip",
+      "whats_new": "Beacon Presenter 0.2.56\n- Speaker's tablet: pinch to zoom in on the live slide, page or picture, PowerPoint too; the pen works on the zoomed slide; slides turn only with Next and Previous",
       "ffmpeg_source": "https://github.com/FFmpeg/FFmpeg/commit/e38092ef93"
     },
     {
