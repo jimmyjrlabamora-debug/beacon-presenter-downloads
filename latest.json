@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T00:03:05Z",
+  "updated": "2026-12-24T00:06:08Z",
   "apps": [
     {
       "key": "presenter",
@@ -17,28 +17,28 @@
     {
       "key": "presenter-mac-arm64",
       "name": "Beacon Presenter for Mac (Apple Silicon)",
-      "version": "0.2.52",
-      "tag": "mac-v0.2.52",
-      "file": "BeaconPresenter-Mac-AppleSilicon-0.2.52.dmg",
-      "size": 165825396,
-      "sha256": "2a738a07810fb7295824c924e13c570b7dc10deeaebbc06f1ebd6facd4e8e548",
-      "date": "2026-12-23",
-      "url": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/download/mac-v0.2.52/BeaconPresenter-Mac-AppleSilicon-0.2.52.dmg",
-      "whats_new": "Beacon Presenter 0.2.52\n- Tests of Documents and Web also run on GitHub, before Electron is installed\n- Double-clicking a video, picture or web page in Media takes a document page off the screens, so it can be seen\n- Clear All also pauses a web page or YouTube video that was on the screens, instead of leaving it playing unseen\n- Show PDF and Word documents page by page, and web pages and YouTube videos on the screens",
+      "version": "0.2.53",
+      "tag": "mac-v0.2.53",
+      "file": "BeaconPresenter-Mac-AppleSilicon-0.2.53.dmg",
+      "size": 165946018,
+      "sha256": "4390ad2bd9e6dfc3c11a4f8011dbcd0b99bfd9c3f3866b06a2d6e98902711d18",
+      "date": "2026-12-24",
+      "url": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/download/mac-v0.2.53/BeaconPresenter-Mac-AppleSilicon-0.2.53.dmg",
+      "whats_new": "Beacon Presenter 0.2.53\n- Zoom in on a document page while it is live; web pages: Take off, the address bar or whole browser window on the screens, live typing, and a browser window you can move",
       "macos": "12",
       "ffmpeg_source": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/tag/ffmpeg-mac-9.1"
     },
     {
       "key": "presenter-mac-x64",
       "name": "Beacon Presenter for Mac (Intel)",
-      "version": "0.2.52",
-      "tag": "mac-v0.2.52",
-      "file": "BeaconPresenter-Mac-Intel-0.2.52.dmg",
-      "size": 173961669,
-      "sha256": "3fbe2e55421910bf1f4a0a178b32c489ec6d403eb15b7e98bb81ffbd7c2a3f52",
-      "date": "2026-12-23",
-      "url": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/download/mac-v0.2.52/BeaconPresenter-Mac-Intel-0.2.52.dmg",
-      "whats_new": "Beacon Presenter 0.2.52\n- Tests of Documents and Web also run on GitHub, before Electron is installed\n- Double-clicking a video, picture or web page in Media takes a document page off the screens, so it can be seen\n- Clear All also pauses a web page or YouTube video that was on the screens, instead of leaving it playing unseen\n- Show PDF and Word documents page by page, and web pages and YouTube videos on the screens",
+      "version": "0.2.53",
+      "tag": "mac-v0.2.53",
+      "file": "BeaconPresenter-Mac-Intel-0.2.53.dmg",
+      "size": 174071185,
+      "sha256": "deb7fb676947c8eaa8e6177bc0588ff268c32981d43fdfca9d2ad9541fddc40b",
+      "date": "2026-12-24",
+      "url": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/download/mac-v0.2.53/BeaconPresenter-Mac-Intel-0.2.53.dmg",
+      "whats_new": "Beacon Presenter 0.2.53\n- Zoom in on a document page while it is live; web pages: Take off, the address bar or whole browser window on the screens, live typing, and a browser window you can move",
       "macos": "12",
       "ffmpeg_source": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/tag/ffmpeg-mac-9.1"
     }
