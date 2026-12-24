@@ -1,17 +1,17 @@
 {
-  "updated": "2026-12-24T00:06:08Z",
+  "updated": "2026-12-24T00:28:24Z",
   "apps": [
     {
       "key": "presenter",
       "name": "Beacon Presenter",
-      "version": "0.2.53",
-      "tag": "v0.2.53",
+      "version": "0.2.54",
+      "tag": "v0.2.54",
       "file": "BeaconPresenter-Setup.zip",
-      "size": 158185232,
-      "sha256": "8a4bae756c42f032e2877ae5725dfc5dfd985798439ab2f5be1cac048807252c",
+      "size": 158185938,
+      "sha256": "745569812571ad82d89baaa82419ab16be330229ae2a1f0a95f00400e9db4f14",
       "date": "2026-12-24",
-      "url": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/download/v0.2.53/BeaconPresenter-Setup.zip",
-      "whats_new": "Beacon Presenter 0.2.53\n- Zoom in on a document page while it is live; web pages: Take off, the address bar or whole browser window on the screens, live typing, and a browser window you can move",
+      "url": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/download/v0.2.54/BeaconPresenter-Setup.zip",
+      "whats_new": "Beacon Presenter 0.2.54\n- Pictures, videos and other backgrounds are shown at full brightness when no words are over them; the live picture shows the same brightness as the screens",
       "ffmpeg_source": "https://github.com/FFmpeg/FFmpeg/commit/e38092ef93"
     },
     {
