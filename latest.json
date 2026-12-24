@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T03:00:10Z",
+  "updated": "2026-12-24T07:35:44Z",
   "apps": [
     {
       "key": "presenter",
@@ -17,28 +17,28 @@
     {
       "key": "presenter-mac-arm64",
       "name": "Beacon Presenter for Mac (Apple Silicon)",
-      "version": "0.2.53",
-      "tag": "mac-v0.2.53",
-      "file": "BeaconPresenter-Mac-AppleSilicon-0.2.53.dmg",
-      "size": 165946018,
-      "sha256": "4390ad2bd9e6dfc3c11a4f8011dbcd0b99bfd9c3f3866b06a2d6e98902711d18",
+      "version": "0.2.56",
+      "tag": "mac-v0.2.56",
+      "file": "BeaconPresenter-Mac-AppleSilicon-0.2.56.dmg",
+      "size": 166126679,
+      "sha256": "d688fbee5d1bc8ee80b3934f14c5ad014fd7ee49b8bf4b3ddd672e69bce92a62",
       "date": "2026-12-24",
-      "url": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/download/mac-v0.2.53/BeaconPresenter-Mac-AppleSilicon-0.2.53.dmg",
-      "whats_new": "Beacon Presenter 0.2.53\n- Zoom in on a document page while it is live; web pages: Take off, the address bar or whole browser window on the screens, live typing, and a browser window you can move",
+      "url": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/download/mac-v0.2.56/BeaconPresenter-Mac-AppleSilicon-0.2.56.dmg",
+      "whats_new": "Beacon Presenter 0.2.56\n- Speaker's tablet: pinch to zoom in on the live slide, page or picture, PowerPoint too; the pen works on the zoomed slide; slides turn only with Next and Previous",
       "macos": "12",
       "ffmpeg_source": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/tag/ffmpeg-mac-9.1"
     },
     {
       "key": "presenter-mac-x64",
       "name": "Beacon Presenter for Mac (Intel)",
-      "version": "0.2.53",
-      "tag": "mac-v0.2.53",
-      "file": "BeaconPresenter-Mac-Intel-0.2.53.dmg",
-      "size": 174071185,
-      "sha256": "deb7fb676947c8eaa8e6177bc0588ff268c32981d43fdfca9d2ad9541fddc40b",
+      "version": "0.2.56",
+      "tag": "mac-v0.2.56",
+      "file": "BeaconPresenter-Mac-Intel-0.2.56.dmg",
+      "size": 174198386,
+      "sha256": "91b0ab1a77ab700be9e370eb621efab556c68fade0208070494a820ac7a5bd43",
       "date": "2026-12-24",
-      "url": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/download/mac-v0.2.53/BeaconPresenter-Mac-Intel-0.2.53.dmg",
-      "whats_new": "Beacon Presenter 0.2.53\n- Zoom in on a document page while it is live; web pages: Take off, the address bar or whole browser window on the screens, live typing, and a browser window you can move",
+      "url": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/download/mac-v0.2.56/BeaconPresenter-Mac-Intel-0.2.56.dmg",
+      "whats_new": "Beacon Presenter 0.2.56\n- Speaker's tablet: pinch to zoom in on the live slide, page or picture, PowerPoint too; the pen works on the zoomed slide; slides turn only with Next and Previous",
       "macos": "12",
       "ffmpeg_source": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/tag/ffmpeg-mac-9.1"
     }
