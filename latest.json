@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T01:43:35Z",
+  "updated": "2026-12-25T06:10:38Z",
   "apps": [
     {
       "key": "presenter",
@@ -17,28 +17,28 @@
     {
       "key": "presenter-mac-arm64",
       "name": "Beacon Presenter for Mac (Apple Silicon)",
-      "version": "0.2.56",
-      "tag": "mac-v0.2.56",
-      "file": "BeaconPresenter-Mac-AppleSilicon-0.2.56.dmg",
-      "size": 166126679,
-      "sha256": "d688fbee5d1bc8ee80b3934f14c5ad014fd7ee49b8bf4b3ddd672e69bce92a62",
-      "date": "2026-12-24",
-      "url": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/download/mac-v0.2.56/BeaconPresenter-Mac-AppleSilicon-0.2.56.dmg",
-      "whats_new": "Beacon Presenter 0.2.56\n- Speaker's tablet: pinch to zoom in on the live slide, page or picture, PowerPoint too; the pen works on the zoomed slide; slides turn only with Next and Previous",
+      "version": "0.2.58",
+      "tag": "mac-v0.2.58",
+      "file": "BeaconPresenter-Mac-AppleSilicon-0.2.58.dmg",
+      "size": 166213783,
+      "sha256": "089bc84f3c87c6b55b7ec769b5118ba7c8055ffdd7747b976abeb63a56b115c0",
+      "date": "2026-12-25",
+      "url": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/download/mac-v0.2.58/BeaconPresenter-Mac-AppleSilicon-0.2.58.dmg",
+      "whats_new": "Beacon Presenter 0.2.58\n- User Guide and the notes in Media corrected: color pads, motion loops, documents and web pages are used with a right-click; the old words spoke of buttons that are not there\n- The Media list shows all its twelve names at once (Audio, Documents, Web and Text were hidden below), and its icons no longer cover the first letters\n- Repaired: in the stage editor the words Background, Bold and CAPS, and the background's colour box, were pushed out of sight",
       "macos": "12",
       "ffmpeg_source": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/tag/ffmpeg-mac-9.1"
     },
     {
       "key": "presenter-mac-x64",
       "name": "Beacon Presenter for Mac (Intel)",
-      "version": "0.2.56",
-      "tag": "mac-v0.2.56",
-      "file": "BeaconPresenter-Mac-Intel-0.2.56.dmg",
-      "size": 174198386,
-      "sha256": "91b0ab1a77ab700be9e370eb621efab556c68fade0208070494a820ac7a5bd43",
-      "date": "2026-12-24",
-      "url": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/download/mac-v0.2.56/BeaconPresenter-Mac-Intel-0.2.56.dmg",
-      "whats_new": "Beacon Presenter 0.2.56\n- Speaker's tablet: pinch to zoom in on the live slide, page or picture, PowerPoint too; the pen works on the zoomed slide; slides turn only with Next and Previous",
+      "version": "0.2.58",
+      "tag": "mac-v0.2.58",
+      "file": "BeaconPresenter-Mac-Intel-0.2.58.dmg",
+      "size": 174338040,
+      "sha256": "df4d02f82c2f6c62b10dec1a0c6f77149ef47037e1ebc211ee7c6849af66bb02",
+      "date": "2026-12-25",
+      "url": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/download/mac-v0.2.58/BeaconPresenter-Mac-Intel-0.2.58.dmg",
+      "whats_new": "Beacon Presenter 0.2.58\n- User Guide and the notes in Media corrected: color pads, motion loops, documents and web pages are used with a right-click; the old words spoke of buttons that are not there\n- The Media list shows all its twelve names at once (Audio, Documents, Web and Text were hidden below), and its icons no longer cover the first letters\n- Repaired: in the stage editor the words Background, Bold and CAPS, and the background's colour box, were pushed out of sight",
       "macos": "12",
       "ffmpeg_source": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/tag/ffmpeg-mac-9.1"
     }
