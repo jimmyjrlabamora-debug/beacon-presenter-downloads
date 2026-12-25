@@ -1,17 +1,17 @@
 {
-  "updated": "2026-12-24T07:35:44Z",
+  "updated": "2026-12-25T00:24:24Z",
   "apps": [
     {
       "key": "presenter",
       "name": "Beacon Presenter",
-      "version": "0.2.56",
-      "tag": "v0.2.56",
+      "version": "0.2.57",
+      "tag": "v0.2.57",
       "file": "BeaconPresenter-Setup.zip",
-      "size": 158289644,
-      "sha256": "188fe40a8bfa41faffc2038bd57ed1c861308fa6999c1091c1ea42b7052ef313",
-      "date": "2026-12-24",
-      "url": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/download/v0.2.56/BeaconPresenter-Setup.zip",
-      "whats_new": "Beacon Presenter 0.2.56\n- Speaker's tablet: pinch to zoom in on the live slide, page or picture, PowerPoint too; the pen works on the zoomed slide; slides turn only with Next and Previous",
+      "size": 158290882,
+      "sha256": "ebb023f46ea8a3e6e82883906b79a269cb3a6b84e32904d201bcc0f0854b29a9",
+      "date": "2026-12-25",
+      "url": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/download/v0.2.57/BeaconPresenter-Setup.zip",
+      "whats_new": "Beacon Presenter 0.2.57\n- The computer's screen stays on while people see something: no screen saver and no dark projector when the slides are turned from a phone",
       "ffmpeg_source": "https://github.com/FFmpeg/FFmpeg/commit/e38092ef93"
     },
     {
