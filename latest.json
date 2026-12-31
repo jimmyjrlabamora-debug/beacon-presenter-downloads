@@ -1,17 +1,17 @@
 {
-  "updated": "2026-12-25T06:10:38Z",
+  "updated": "2026-12-31T08:44:08Z",
   "apps": [
     {
       "key": "presenter",
       "name": "Beacon Presenter",
-      "version": "0.2.58",
-      "tag": "v0.2.58",
+      "version": "0.2.59",
+      "tag": "v0.2.59",
       "file": "BeaconPresenter-Setup.zip",
-      "size": 158428014,
-      "sha256": "f14f3adb1691e4a3db2a1c11eee1c0687ca01052f88c446fd62c8306862d12a3",
-      "date": "2026-12-25",
-      "url": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/download/v0.2.58/BeaconPresenter-Setup.zip",
-      "whats_new": "Beacon Presenter 0.2.58\n- User Guide and the notes in Media corrected: color pads, motion loops, documents and web pages are used with a right-click; the old words spoke of buttons that are not there\n- The Media list shows all its twelve names at once (Audio, Documents, Web and Text were hidden below), and its icons no longer cover the first letters\n- Repaired: in the stage editor the words Background, Bold and CAPS, and the background's colour box, were pushed out of sight",
+      "size": 158507211,
+      "sha256": "d224a10e123eab4e7d0bcdb7af360be3a1d9d82baaf47edb9239a66cf6343cdb",
+      "date": "2026-12-31",
+      "url": "https://github.com/jimmyjrlabamora-debug/beacon-presenter-downloads/releases/download/v0.2.59/BeaconPresenter-Setup.zip",
+      "whats_new": "Beacon Presenter 0.2.59\n- New in the Help menu, Report a Problem: write what went wrong and send it with the log, so we can find the cause; the names of files and people are left out, and it can be saved as a file when there is no internet",
       "ffmpeg_source": "https://github.com/FFmpeg/FFmpeg/commit/e38092ef93"
     },
     {
